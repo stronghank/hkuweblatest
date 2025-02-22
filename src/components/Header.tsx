@@ -37,7 +37,7 @@ const Header = () => {
   }, [status]);
 
   return (
-    <header className="px-4 py-2">
+    <header className="px-4 py-4">
       <nav className="flex justify-between">
         <Link href="/">
           {<Logo />}
