@@ -1,6 +1,6 @@
 import '../styles/global.css';
 import '../styles/collectionTbl.css';
-import AuthProvider from '../templates/AuthContext';
+import AuthProvider from '../components/AuthContext';
 
 import type { AppProps } from 'next/app';
 import Layout from '@/layout/Layout';

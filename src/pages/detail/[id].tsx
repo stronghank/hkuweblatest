@@ -1,12 +1,12 @@
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
-import DetailedPage from '@/templates/DetailedPage';
+import DetailedPage from '@/components/DetailedPage';
 
 import { Meta } from '../../layout/Meta';
-import { Banner } from '../../templates/Banner';
-import { Footer } from '../../templates/Footer';
-import { Hero } from '../../templates/Hero';
+import { Banner } from '../../components/Banner';
+import { Footer } from '../../components/Footer';
+import { Hero } from '../../components/Hero';
 import { AppConfig } from '../../utils/AppConfig';
 
 const Detail = () => {

@@ -37,11 +37,7 @@ const Hero = () => {
   };
 
   useEffect(() => {
-    if (status === "unauthenticated") {
-      setIsLoggedIn(false);;
-    }else{
-      setIsLoggedIn(true);
-    }
+    setIsLoggedIn(status === "authenticated");
   }, [status]);
 
   return (
@@ -51,7 +47,7 @@ const Hero = () => {
           {<Logo />}
         </Link>
         
-        <ul className="flex space-x-4 text-center items-center">
+        <ul className="flex space-x-4 text-center items-center text-sm">
             <li>
               <Link className="text-white" href="/">
                 Home

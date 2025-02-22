@@ -24,7 +24,7 @@ const BannerRow = (props: ILandingPageRowProps) => {
     <div className={verticalFeatureClass}>
       <div className="flex w-full items-center justify-center p-0">
         <img
-          className="h-auto w-3/4"
+          className="h-auto w-full"
           src={`${router.basePath}${props.image}`}
           alt={props.imageAlt}
         />

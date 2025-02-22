@@ -1,11 +1,7 @@
-import { Banner } from "@/templates/Banner";
-import CollectionTbl from "@/templates/CollectionTbl";
+import CollectionTbl from "@/components/CollectionTbl";
 
 const LibCollection = () => (
-  <div className="">
-  <Banner image="/assets/images/banner1.png" />
   <CollectionTbl />
-</div>
 )
 
 export default LibCollection;

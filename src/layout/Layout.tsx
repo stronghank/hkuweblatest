@@ -1,17 +1,22 @@
 import { Meta } from "./Meta";
-import { Hero } from "@/templates/Hero";
 import { AppConfig } from "@/utils/AppConfig";
-import { Footer } from "@/templates/Footer";
+import { Footer } from "@/components/Footer";
+import Banner from "@/components/Banner";
+import Header from "@/components/Header";
 
 export default function Layout({children}: {children: React.ReactNode}) {
   return (
-    <div className="bg-teal-700 p-6 text-gray-700 h-screen">
-      <div className="container mx-auto flex flex-col">
-        <Meta title={AppConfig.title} description={AppConfig.description} />
-        <Hero />
+    <main className="text-gray-700 h-screen">
+      <Meta title={AppConfig.title} description={AppConfig.description} />
+      <Header />
+      <Banner 
+        image="/assets/images/banner1.png"
+        imageAlt="Banner" 
+      />
+      <section className="p-6">
         {children}
-        <Footer />
-      </div>
-    </div>
+      </section>
+      <Footer />
+    </main>
   );
 }

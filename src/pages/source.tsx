@@ -1,4 +1,4 @@
-import { Source } from '../templates/Source';
+import { Source } from '../components/Source';
 
 const SourceMgt = () => <Source />;
 
