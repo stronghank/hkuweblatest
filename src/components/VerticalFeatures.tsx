@@ -1,6 +1,6 @@
-import { Background } from '@/background/Background';
+import { Background } from '@/components/Background';
 
-import { VerticalFeatureRow } from '../feature/VerticalFeatureRow';
+import { VerticalFeatureRow } from './VerticalFeatureRow';
 import { Section } from '../layout/Section';
 
 const VerticalFeatures = () => (

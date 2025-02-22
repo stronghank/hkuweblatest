@@ -1,9 +1,4 @@
 import { useEffect } from 'react';
-import { Meta } from '../../layout/Meta';
-import { Banner } from '../../components/Banner';
-import { Footer } from '../../components/Footer';
-import { Hero } from '../../components/Hero';
-import { AppConfig } from '../../utils/AppConfig';
 
 import { signOut } from "next-auth/react";
 import router from 'next/router';

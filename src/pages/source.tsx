@@ -1,5 +1,5 @@
-import { Source } from '../components/Source';
+import AddSource from '@/components/AddSource';
 
-const SourceMgt = () => <Source />;
+const SourceMgt = () => <AddSource />
 
 export default SourceMgt;

@@ -1,4 +1,4 @@
-import { FooterCopyright } from './FooterCopyright';
+import { FooterCopyright } from "./FooterCopyright";
 /*
 type ICenteredFooterProps = {
   logo: ReactNode;
