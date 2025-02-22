@@ -1,11 +1,7 @@
 const Banner = (props: any) => (
-  <div className="py-6 w-full relative">
+  <div className="w-full relative">
     <div className="relative">
-      <img
-        src={props.image}
-        alt={props.imageAlt}
-        className="w-full"
-      />
+      <img src={props.image} alt={props.imageAlt} className="w-full" />
       {/* 半透明黑色蒙版 */}
       <div className="absolute inset-0 bg-black bg-opacity-50"></div>
       <div className="absolute inset-0 flex items-center justify-center">
