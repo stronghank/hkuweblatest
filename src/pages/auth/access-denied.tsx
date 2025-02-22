@@ -1,15 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 import { signOut } from "next-auth/react";
-import router from 'next/router';
+import router from "next/router";
 
 const AccessDenied = () => {
   useEffect(() => {
     const handleSignOut = async () => {
       await signOut({ redirect: false });
-      router.push('/login');
+      router.push("/login");
     };
-    
+
     handleSignOut();
   }, []);
 
@@ -18,11 +18,11 @@ const AccessDenied = () => {
       <div className="flex-1 text-white">
         <h1>Access Denied.</h1>
         <h4>
-          You do not have the necessary permissions to access this page. Please login with the authorized account.
+          You do not have the necessary permissions to access this page. Please
+          login with the authorized account.
         </h4>
       </div>
     </>
-
   );
 };
 

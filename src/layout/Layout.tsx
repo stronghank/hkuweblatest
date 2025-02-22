@@ -2,7 +2,7 @@ import { Meta } from "./Meta";
 import { AppConfig } from "@/utils/AppConfig";
 import { Footer } from "@/components/Footer";
 import Banner from "@/components/Banner";
-import Header from "@/components/Header";
+import Header from "@/components/header/Header";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

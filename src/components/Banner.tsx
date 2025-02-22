@@ -5,7 +5,7 @@ const Banner = (props: any) => (
       {/* 半透明黑色蒙版 */}
       <div className="absolute inset-0 bg-black bg-opacity-50"></div>
       <div className="absolute inset-0 flex items-center justify-center">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl text-white text-center">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-white text-center">
           Research Data Collaboration Web Catalogue
         </h1>
       </div>

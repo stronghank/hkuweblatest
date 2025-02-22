@@ -1,13 +1,7 @@
-import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
-
-import DetailedPage from '@/components/DetailedPage';
-
-import { Meta } from '../../layout/Meta';
-import { Banner } from '../../components/Banner';
-import { Footer } from '../../components/Footer';
-import { Hero } from '../../components/Hero';
-import { AppConfig } from '../../utils/AppConfig';
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import DetailedPage from "@/components/DetailedPage";
+import Banner from "../../components/Banner";
 
 const Detail = () => {
   const router = useRouter();
@@ -17,23 +11,21 @@ const Detail = () => {
     if (router.isReady) {
       const { id } = router.query;
 
-      if (typeof id === 'string') {
+      if (typeof id === "string") {
         const convertedId = Number(id.trim());
         if (!Number.isNaN(convertedId)) {
           setNumericId(convertedId); // Set the state with the numeric ID
         } else {
-          console.error('Invalid ID:', id);
+          console.error("Invalid ID:", id);
         }
       } else if (Array.isArray(id)) {
-        console.error('ID is an array:', id);
+        console.error("ID is an array:", id);
       }
     }
   }, [router.isReady, router.query]);
 
   return (
     <div className="container mx-auto bg-teal-700 p-6 text-gray-700">
-      <Meta title={AppConfig.title} description={AppConfig.description} />
-      <Hero />
       <div className="flex-1 bg-teal-700">
         <Banner image="/assets/images/banner1.png" />
         {numericId !== null ? (
@@ -42,7 +34,6 @@ const Detail = () => {
           <p>Loading...</p>
         )}
       </div>
-      <Footer />
     </div>
   );
 };
