@@ -35,7 +35,7 @@ export default function Navbar() {
     <>
       <button
         onClick={toggleMenu}
-        className="block min-[860px]:hidden p-2 text-white focus:outline-none transition-transform duration-200 hover:scale-110"
+        className="block min-[860px]:hidden p-2 text-white focus:outline-none transition-transform duration-100 hover:scale-110"
         aria-label="Toggle menu"
       >
         <svg
@@ -61,7 +61,7 @@ export default function Navbar() {
         <ul className="flex flex-col space-y-2 min-[860px]:flex-row min-[860px]:space-x-4 min-[860px]:space-y-0 text-center items-center text-xs lg:text-sm">
           <li>
             <Link
-              className={`block w-full py-2 text-white transition-all duration-200 ${isActivePage("/") ? "font-bold border-b-2 border-white" : "hover:text-gray-300 hover:brightness-85"}`}
+              className={`${isActivePage("/") ? "active" : ""} link`}
               href="/"
             >
               Home
@@ -69,7 +69,7 @@ export default function Navbar() {
           </li>
           <li>
             <Link
-              className={`block w-full py-2 text-white transition-all duration-200 ${isActivePage("/collection") ? "font-bold border-b-2 border-white" : "hover:text-gray-300 hover:brightness-85"}`}
+              className={`${isActivePage("/collection") ? "active" : ""} link`}
               href="/collection"
             >
               Library Collection
@@ -77,7 +77,7 @@ export default function Navbar() {
           </li>
           <li>
             <Link
-              className={`block w-full py-2 text-white transition-all duration-200 ${isActivePage("/source") ? "font-bold border-b-2 border-white" : "hover:text-gray-300 hover:brightness-85"}`}
+              className={`${isActivePage("/source") ? "active" : ""} link`}
               href="/source"
             >
               Source Management
@@ -85,7 +85,7 @@ export default function Navbar() {
           </li>
           <li>
             <Link
-              className={`block w-full py-2 text-white transition-all duration-200 ${isActivePage("/guide") ? "font-bold border-b-2 border-white" : "hover:text-gray-300 hover:brightness-85"}`}
+              className={`${isActivePage("/guide") ? "active" : ""} link`}
               href="/guide"
             >
               Useful Materials
@@ -93,7 +93,7 @@ export default function Navbar() {
           </li>
           <li>
             <Link
-              className={`block w-full py-2 text-white transition-all duration-200 ${isActivePage("/contact") ? "font-bold border-b-2 border-white" : "hover:text-gray-300 hover:brightness-85"}`}
+              className={`${isActivePage("/contact") ? "active" : ""} link`}
               href="/contact"
             >
               Contact Us
@@ -102,13 +102,13 @@ export default function Navbar() {
           <div className="min-[860px]:h-8 min-[860px]:w-px min-[860px]:bg-gray-300 min-[860px]:mx-4 min-[860px]:opacity-30" />
           <li className="md:ml-auto">
             {isLoggedIn ? (
-              <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 bg-teal-600 rounded-lg px-4 py-2 transition-colors duration-200 hover:bg-teal-500">
+              <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 bg-teal-600 rounded-lg px-4 py-2 transition-colors duration-100 hover:bg-teal-500">
                 <span className="text-white font-medium">
                   Hi, {session?.user?.name}!
                 </span>
                 <button
                   onClick={handleLogout}
-                  className="text-white md:ml-4 hover:text-gray-300 transition-colors duration-200"
+                  className="text-white md:ml-4 hover:text-gray-300 transition-colors duration-100"
                 >
                   Logout
                 </button>
@@ -116,7 +116,7 @@ export default function Navbar() {
             ) : (
               <button
                 onClick={handleLogin}
-                className="bg-teal-600 text-white px-6 py-2 rounded-lg transition-all duration-200 hover:bg-teal-500 hover:shadow-lg active:transform active:translate-y-0.5"
+                className="bg-teal-600 text-white px-6 py-2 rounded-lg transition-all duration-100 hover:bg-teal-500 hover:shadow-lg active:transform active:translate-y-0.5"
               >
                 Login
               </button>
