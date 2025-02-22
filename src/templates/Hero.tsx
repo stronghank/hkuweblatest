@@ -12,7 +12,18 @@ import { useSession } from 'next-auth/react';
 import { useEffect } from 'react';
 
 const Hero = () => {
-  const { data: session, status } = useSession();
+  const { data: session, status } = {
+    data: {
+      user: {
+        name: "Test User",
+        email: "test@example.com",
+        image: "https://example.com/avatar.jpg"
+      },
+      expires: "2024-12-31T23:59:59.999Z"
+    },
+    status: "authenticated"  // 可以设置为 "authenticated" 或 "unauthenticated"
+  } as const;
+
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const router = useRouter();
 
@@ -34,10 +45,13 @@ const Hero = () => {
   }, [status]);
 
   return (
-    <Background color="bg-teal-700">
-      <Section yPadding="py-0">
-        <NavbarTwoColumns logo={<Logo xl />}>
-          <ul className="flex space-x-4">
+    <header>
+      <nav className="flex justify-between">
+        <Link href="/">
+          {<Logo />}
+        </Link>
+        
+        <ul className="flex space-x-4 text-center items-center">
             <li>
               <Link className="text-white" href="/">
                 Home
@@ -74,10 +88,9 @@ const Hero = () => {
                 </button>
               )}
             </li>
-          </ul>
-        </NavbarTwoColumns>
-      </Section>
-    </Background>
+        </ul>
+      </nav>
+    </header>
   );
 };
 

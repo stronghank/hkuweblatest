@@ -3,11 +3,14 @@ import '../styles/collectionTbl.css';
 import AuthProvider from '../templates/AuthContext';
 
 import type { AppProps } from 'next/app';
+import Layout from '@/layout/Layout';
 
 const MyApp = ({ Component, pageProps }: AppProps) => (
-      <AuthProvider>
-        <Component {...pageProps} />
-      </AuthProvider>
+  <AuthProvider>
+    <Layout>
+      <Component {...pageProps} />
+    </Layout>
+  </AuthProvider>
 );
 
 export default MyApp;
