@@ -1,7 +1,5 @@
-import GuideTabs from '@/components/GuideTabs';
+import GuideTabs from "@/components/GuideTabs";
 
-const UsefulGuide = () => (
-    <GuideTabs />
-)
+const UsefulGuide = () => <GuideTabs />;
 
 export default UsefulGuide;

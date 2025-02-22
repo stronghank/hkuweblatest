@@ -1,7 +1,6 @@
-import CollectionTblMngt from '@/components/CollectionTblMngt';
+import CollectionTblMngt from "@/components/CollectionTblMngt";
+import WithAuth from "@/components/WithAuth";
 
-const LibCollection = () => (
-    <CollectionTblMngt />
-)
+const LibCollection = () => <CollectionTblMngt />;
 
-export default LibCollection;
+export default WithAuth(LibCollection);

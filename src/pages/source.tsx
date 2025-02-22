@@ -1,5 +1,6 @@
-import AddSource from '@/components/AddSource';
+import AddSource from "@/components/AddSource";
+import WithAuth from "@/components/WithAuth";
 
-const SourceMgt = () => <AddSource />
+const SourceMgt = () => <AddSource />;
 
-export default SourceMgt;
+export default WithAuth(SourceMgt);
