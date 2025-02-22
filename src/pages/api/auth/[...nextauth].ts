@@ -77,6 +77,17 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async jwt({ token, account, profile }) {
+      // TODO 用于测试的模拟数据
+      if (process.env.NODE_ENV === 'development') {
+        return {
+          uid: 'test_user',
+          hkuno: 'test123',
+          name: 'Test User',
+          roles: ['Role_Webcatalog_Library_Admin'],
+          isAdmin: true
+        };
+      }
+
       if (account && profile) {
         const keycloakProfile = profile as KeycloakProfile;
         token.uid = keycloakProfile.preferred_username || '';
@@ -129,6 +140,18 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
     async session({ session, token }) {
+      // TODO 用于测试的模拟数据
+      if (process.env.NODE_ENV === 'development') {
+        if (session.user) {
+          session.user.uid = 'test_user';
+          session.user.hkuno = 'test123';
+          session.user.name = 'Test User';
+          session.user.roles = ['Role_Webcatalog_Library_Admin'];
+          session.user.isAdmin = true;
+        }
+        return session;
+      }
+
       if (session.user) {
         (session.user as any).uid = token.uid as string;
         (session.user as any).hkuno = token.hkuno as string;
@@ -140,6 +163,11 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
     async signIn({ user, account, profile, email, credentials }) {
+      // TODO 用于测试的模拟数据
+      if (process.env.NODE_ENV === 'development') {
+        return true;
+      }
+
       const keycloakProfile = profile as KeycloakProfile;
       console.log(user, account, profile, email, credentials);
       if (keycloakProfile.sub) {
@@ -167,8 +195,8 @@ export const authOptions: NextAuthOptions = {
     },
   },
   pages: {
-    error: `${process.env.NEXT_PUBLIC_SUB_PATH}/api/auth/error`,
-    signIn: `${process.env.NEXT_PUBLIC_SUB_PATH}/api/auth/signin`,
+    error: `/auth/error`,
+    signIn: `/auth/signin`,
   },
 };
 

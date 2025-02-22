@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 // Define the data structure type
 interface ResearchData {
@@ -28,24 +28,24 @@ interface DetailedPageProps {
 
 const DetailedPage: React.FC<DetailedPageProps> = ({ id }) => {
   const [data, setData] = useState<ResearchData | null>(null);
-  const {data: session, status } = useSession();
-  const router = useRouter(); 
-    useEffect(() => {
-        if (status === "unauthenticated") {
-          router.push("/auth/access-denied");
-        }
-      }, [router, status]);
+  const { data: session, status } = useSession();
+  const router = useRouter();
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.push("/auth/access-denied");
+    }
+  }, [router, status]);
   useEffect(() => {
     if (id) {
       const fetchData = async () => {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/getcollection/${id}`,
+          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/getcollection/${id}`
         );
         if (response.ok) {
           const result = await response.json();
           setData(result[0]);
         } else {
-          console.error('Failed to fetch data');
+          console.error("Failed to fetch data");
         }
       };
 
@@ -67,14 +67,14 @@ const DetailedPage: React.FC<DetailedPageProps> = ({ id }) => {
 
       <div className="mb-4">
         <p className="text-gray-700">
-          <strong>Principal Investigator (PI):</strong>{' '}
+          <strong>Principal Investigator (PI):</strong>{" "}
           {data.PrincipalInvestigator}
         </p>
         <p className="text-gray-700">
           <strong>PI Department:</strong> {data.PIDepartment}
         </p>
         <p className="text-gray-700">
-          <strong>Journal:</strong> {data.Journal}{' '}
+          <strong>Journal:</strong> {data.Journal}{" "}
           <span className="text-gray-500">({data.Year})</span>
         </p>
         <p className="text-gray-700">
@@ -88,11 +88,11 @@ const DetailedPage: React.FC<DetailedPageProps> = ({ id }) => {
         </p>
         {data.Authors && JSON.parse(data.Authors).length > 0 && (
           <p className="text-gray-700">
-            <strong>Authors:</strong>{' '}
+            <strong>Authors:</strong>{" "}
             {JSON.parse(data.Authors).map((author: any, index: any) => (
               <span key={index}>
                 {author.name} ({author.email})
-                {index < JSON.parse(data.Authors).length - 1 ? ', ' : ''}
+                {index < JSON.parse(data.Authors).length - 1 ? ", " : ""}
               </span>
             ))}
           </p>

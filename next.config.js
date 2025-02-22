@@ -27,18 +27,20 @@
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  basePath: "/hkuwebcatalog",
+
   // 开启 React 严格模式
   reactStrictMode: true,
 
   // 页面输出配置
-  output: 'standalone',
+  output: "standalone",
 
   // API 路由重写
   async rewrites() {
     return [
       {
-        source: '/api/:path*',
-        destination: '/api/:path*',
+        source: "/api/:path*",
+        destination: "/api/:path*",
       },
     ];
   },

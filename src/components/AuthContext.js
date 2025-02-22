@@ -1,17 +1,18 @@
-'use client';
+"use client";
 
-import { SessionProvider } from 'next-auth/react';
+import { SessionProvider } from "next-auth/react";
 
-export default function AuthProvider({ children }) {
-    const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '/hkuwebcatalog';
-    
-    return (
-        <SessionProvider
-            basePath={`${basePath}/api/auth`}
-            refetchInterval={0}
-            refetchWhenOffline={false}
-        >
-            {children}
-        </SessionProvider>
-    );
+export default function AuthProvider({ session, children }) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "/hkuwebcatalog";
+
+  return (
+    <SessionProvider
+      // basePath={`${basePath}/api/auth`}
+      // refetchInterval={0}
+      // refetchWhenOffline={false}
+      session={session}
+    >
+      {children}
+    </SessionProvider>
+  );
 }

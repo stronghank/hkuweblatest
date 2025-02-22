@@ -1,12 +1,15 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import Image from "next/image";
+import router, { useRouter } from "next/router";
 
 const Logo = () => {
+  const router = useRouter();
+
   return (
     <Link href="/" className="flex-shrink-0">
       <Image
-        src="/assets/images/logo.png"
+        src={`${router.basePath}/assets/images/logo.png`}
         alt="Logo"
         width={2510}
         height={386}

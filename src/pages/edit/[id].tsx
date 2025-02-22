@@ -19,7 +19,7 @@ const Edit = () => {
   return (
     <div className="container mx-auto bg-teal-700 p-6 text-gray-700">
       <div className="flex-1 bg-teal-700">
-        <Banner image="/assets/images/banner1.png" />
+        <Banner image={`${router.basePath}/assets/images/banner1.png`} />
         {colId !== null ? <EditSource id={colId} /> : <p>Loading...</p>}
       </div>
     </div>

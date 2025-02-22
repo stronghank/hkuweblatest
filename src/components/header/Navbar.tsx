@@ -2,26 +2,17 @@ import { signOut } from "next-auth/react";
 import Link from "next/link";
 import router, { useRouter } from "next/router";
 import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
 
 export default function Navbar() {
-  const { data: session, status } = {
-    data: {
-      user: {
-        name: "Test User",
-        email: "test@example.com",
-        image: "https://example.com/avatar.jpg",
-      },
-      expires: "2024-12-31T23:59:59.999Z",
-    },
-    status: "authenticated", // 可以设置为 "authenticated" 或 "unauthenticated"
-  } as const;
+  const { data: session, status } = useSession();
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const router = useRouter();
 
   const handleLogin = () => {
-    router.push("/auth/login");
+    router.push(`/auth/login`);
   };
 
   const handleLogout = async () => {
