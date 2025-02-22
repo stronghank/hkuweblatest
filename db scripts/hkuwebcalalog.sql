@@ -1,5 +1,9 @@
+-- 创建数据库
+CREATE DATABASE hkuwebcatalog;
+GO
+
 -- Create Schema hkuwebcatalog
-CREATE SCHEMA `hkuwebcatalog` ;
+CREATE SCHEMA [hkuwebcatalog];
 
 -- Create Table collection in MSSQL
 CREATE TABLE [collection] (

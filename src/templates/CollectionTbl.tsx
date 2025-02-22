@@ -31,7 +31,7 @@ const DataPage: React.FC = () => {
     principalInvestigator: '',
     pidDepartment: '',
   });
-
+  
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -135,9 +135,9 @@ const DataPage: React.FC = () => {
       alert(`Please enter a valid page number between 1 and ${totalPages}`);
     }
   }; */
-  if (status === "unauthenticated") {
+  /* if (status === "unauthenticated") {
     return null;
-  }
+  } */
   
   return (
     <div className="container mx-auto bg-gray-50 p-6 text-gray-700">

@@ -9,7 +9,6 @@ import { signOut } from "next-auth/react";
 import router from 'next/router';
 
 const AccessDenied = () => {
-  /*
   useEffect(() => {
     const handleSignOut = async () => {
       await signOut({ redirect: false });
@@ -18,7 +17,7 @@ const AccessDenied = () => {
     
     handleSignOut();
   }, []);
-*/
+
   return (
     <div className="container mx-auto bg-teal-700 p-6 text-gray-700">
       <Meta title={AppConfig.title} description={AppConfig.description} />

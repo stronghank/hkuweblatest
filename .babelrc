@@ -1,4 +1,5 @@
 {
+  // 用于 babel/preset-env 配置
   "presets": [
     [
       "next/babel",

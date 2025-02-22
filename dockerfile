@@ -4,6 +4,8 @@ FROM node:22.11.0-alpine
 # Set the working directory in the container
 WORKDIR /app
 
+RUN chown -R node:node /app
+
 # Copy package.json and package-lock.json to the working directory
 COPY package.json package-lock.json ./
 

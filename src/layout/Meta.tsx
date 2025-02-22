@@ -47,6 +47,7 @@ const Meta = (props: IMetaProps) => {
           key="favicon"
         />
       </Head>
+      
       <NextSeo
         title={props.title}
         description={props.description}

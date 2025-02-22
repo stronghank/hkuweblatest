@@ -1,26 +1,47 @@
-/* eslint-disable import/no-extraneous-dependencies */
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
-  enabled: process.env.ANALYZE === 'true',
-});
+// /* eslint-disable import/no-extraneous-dependencies */
+// const withBundleAnalyzer = require('@next/bundle-analyzer')({
+//   enabled: process.env.ANALYZE === 'true',
+// });
 
-module.exports = withBundleAnalyzer({
-  eslint: {
-    dirs: ['.'],
-  },
-  poweredByHeader: false,
-  trailingSlash: true,
-  basePath: '/hkuwebcatalog',
+// module.exports = withBundleAnalyzer({
+//   eslint: {
+//     dirs: ['.'],
+//   },
+//   poweredByHeader: false,
+//   trailingSlash: true,
+//   basePath: '/hkuwebcatalog',
 
-  // The starter code load resources from `public` folder with `router.basePath` in React components.
-  // So, the source code is "basePath-ready".
-  // You can remove `basePath` if you don't need it.
+//   // The starter code load resources from `public` folder with `router.basePath` in React components.
+//   // So, the source code is "basePath-ready".
+//   // You can remove `basePath` if you don't need it.
+//   reactStrictMode: true,
+//   async rewrites() {
+//     return [
+//         {
+//             source: '/callback/:path*',
+//             destination: '/api/auth/callback/:path*',
+//         }
+//     ];
+// }
+// });
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // 开启 React 严格模式
   reactStrictMode: true,
+
+  // 页面输出配置
+  output: 'standalone',
+
+  // API 路由重写
   async rewrites() {
     return [
-        {
-            source: '/callback/:path*',
-            destination: '/api/auth/callback/:path*',
-        }
+      {
+        source: '/api/:path*',
+        destination: '/api/:path*',
+      },
     ];
-}
-});
+  },
+};
+
+module.exports = nextConfig;
