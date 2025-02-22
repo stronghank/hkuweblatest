@@ -1,6 +1,6 @@
-import { CenteredFooter } from '@/components/CenteredFooter';
+import { CenteredFooter } from '@/components/footer/CenteredFooter';
 
-import { Background } from './Background';
+import { Background } from './background/Background';
 import { Section } from '../layout/Section';
 
 const Footer = () => (
