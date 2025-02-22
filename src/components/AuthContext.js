@@ -3,11 +3,11 @@
 import { SessionProvider } from "next-auth/react";
 
 export default function AuthProvider({ session, children }) {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "/hkuwebcatalog";
+  const basePath = process.env.NEXT_PUBLIC_SUB_PATH || "/hkuwebcatalog";
 
   return (
     <SessionProvider
-      // basePath={`${basePath}/api/auth`}
+      basePath={`${basePath}/api/auth`}
       // refetchInterval={0}
       // refetchWhenOffline={false}
       session={session}

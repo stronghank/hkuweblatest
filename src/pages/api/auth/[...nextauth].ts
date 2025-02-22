@@ -1,5 +1,6 @@
 
 import axios from 'axios';
+import { debug } from 'console';
 import type { NextAuthOptions, Profile } from 'next-auth';
 import NextAuth from 'next-auth';
 import KeycloakProvider from 'next-auth/providers/keycloak';
@@ -75,6 +76,8 @@ export const authOptions: NextAuthOptions = {
       },
     }),
   ],
+  // TODO 开启debug模式
+  debug: true,
   callbacks: {
     async jwt({ token, account, profile }) {
       // TODO 用于测试的模拟数据
@@ -193,7 +196,7 @@ export const authOptions: NextAuthOptions = {
       }
       return true;
     },
-  },
+},
   pages: {
     error: `/auth/error`,
     signIn: `/auth/signin`,
