@@ -129,4 +129,7 @@ basePath 就是 `app1` 或者 `app2`
 打开数据库控制面板, 开启TCP/IP协议
 C:\Windows\SysWOW64\SQLServerManager16.msc
 
+## Nextjs 中的 @
+- @ 指代 src 目录, 用于快捷导入文件
+
 ## 项目目录

@@ -16,6 +16,6 @@ const config: sql.config = {
 }
 
 const pool = new sql.ConnectionPool(config);
-const connection = pool.connect();
+const poolConnect = pool.connect();
 
-export { sql, pool, connection }
+export { sql, pool, poolConnect }

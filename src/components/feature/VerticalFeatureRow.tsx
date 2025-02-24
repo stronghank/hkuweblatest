@@ -1,6 +1,6 @@
-import classNames from 'classnames';
-import { useRouter } from 'next/router';
-import { useState } from 'react';
+import classNames from "classnames";
+import { useRouter } from "next/router";
+import { useState } from "react";
 
 type IVerticalFeatureRowProps = {
   title?: string;
@@ -19,19 +19,18 @@ const VerticalFeatureRow = (props: IVerticalFeatureRowProps) => {
 
   const prevImage = () => {
     setCurrentIndex(
-      (prevIndex) =>
-        (prevIndex - 1 + props.images.length) % props.images.length,
+      (prevIndex) => (prevIndex - 1 + props.images.length) % props.images.length
     );
   };
 
   const verticalFeatureClass = classNames(
-    'mt-1',
-    'flex',
-    'flex-wrap',
-    'items-center',
+    "mt-1",
+    "flex",
+    "flex-wrap",
+    "items-center",
     {
-      'flex-row-reverse': props.reverse,
-    },
+      "flex-row-reverse": props.reverse,
+    }
   );
 
   return (
@@ -45,10 +44,10 @@ const VerticalFeatureRow = (props: IVerticalFeatureRowProps) => {
         <img
           src={
             props.images[currentIndex]?.src
-              ? `${router.basePath}${props.images[currentIndex]?.src}`
-              : ''
+              ? `${props.images[currentIndex]?.src}`
+              : ""
           }
-          alt={props.images[currentIndex]?.alt || ''}
+          alt={props.images[currentIndex]?.alt || ""}
           className="h-auto w-full"
         />
         <div className="absolute left-0 top-1/2 -translate-y-1/2">
