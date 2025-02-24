@@ -1,22 +1,29 @@
-import { Background } from '@/components/background/Background';
+import { Section } from "./layout/Section";
+import { VerticalFeatureRow } from "./feature/VerticalFeatureRow";
+import { Router, useRouter } from "next/router";
 
-import { VerticalFeatureRow } from './feature/VerticalFeatureRow';
-import { Section } from '../layout/Section';
+const VerticalFeatures = () => {
+  const router = useRouter();
 
-const VerticalFeatures = () => (
-  <div className="flex-1 bg-teal-700">
-    <Background color="bg-teal-700">
+  return (
+    <div className="flex-1 bg-teal-700">
       <Section yPadding="py-1">
         <VerticalFeatureRow
           title="Research Data Collaboration Web Catalogue"
           images={[
-            { src: '/assets/images/landing2.png', alt: 'image 1' },
-            { src: '/assets/images/landing3.png', alt: 'image 2' },
+            {
+              src: `${router.basePath}/assets/images/landing2.png`,
+              alt: "image 1",
+            },
+            {
+              src: `${router.basePath}/assets/images/landing3.png`,
+              alt: "image 2",
+            },
           ]}
         />
       </Section>
-    </Background>
-  </div>
-);
+    </div>
+  );
+};
 
 export { VerticalFeatures };

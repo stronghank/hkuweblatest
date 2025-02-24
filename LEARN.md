@@ -123,3 +123,10 @@ basePath 就是 `app1` 或者 `app2`
 
 - Next.js 开发工具（如错误页面、编译信息等）都会在正确的 basePath 下工作
 - React 开发工具也能正常使用
+
+
+## MSSQL 数据库连接问题, 需要前往
+打开数据库控制面板, 开启TCP/IP协议
+C:\Windows\SysWOW64\SQLServerManager16.msc
+
+## 项目目录

@@ -1,19 +1,18 @@
 import "../styles/global.css";
 import "../styles/collectionTbl.css";
-import AuthProvider from "../components/AuthContext";
-
 import type { AppProps } from "next/app";
-import Layout from "@/layout/Layout";
+import Layout from "@/components/layout/Layout";
+import { SessionProvider } from "next-auth/react";
 
 const MyApp = ({
   Component,
   pageProps: { session, ...pageProps },
 }: AppProps) => (
-  <AuthProvider session={session}>
+  <SessionProvider session={session}>
     <Layout>
       <Component {...pageProps} />
     </Layout>
-  </AuthProvider>
+  </SessionProvider>
 );
 
 export default MyApp;

@@ -1,6 +1,6 @@
 import { Meta } from "./Meta";
 import { AppConfig } from "@/utils/AppConfig";
-import { Footer } from "@/components/Footer";
+import { Footer } from "@/components/footer/Footer";
 import Banner from "@/components/Banner";
 import Header from "@/components/header/Header";
 import { useRouter } from "next/router";

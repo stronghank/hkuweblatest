@@ -1,12 +1,12 @@
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable react/no-unescaped-entities */
-import 'react-toastify/dist/ReactToastify.css';
+import "react-toastify/dist/ReactToastify.css";
 
-import React, { useEffect, useState } from 'react';
-import { toast, ToastContainer } from 'react-toastify';
+import React, { useEffect, useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
 
-import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 // Define the type for authors
 interface Author {
@@ -44,52 +44,52 @@ const AddDataPage: React.FC = () => {
   const [departments, setDepartments] = useState<Department[]>([]);
   const { data: session, status } = useSession();
   const router = useRouter();
-  useEffect(() => {
-    if (status === "unauthenticated" || session?.user?.isAdmin === false) {
-      router.push("/auth/access-denied");
-    }
-  }, [router, session?.user?.isAdmin, status]);
+  // useEffect(() => {
+  //   if (status === "unauthenticated" || session?.user?.isAdmin === false) {
+  //     router.push("/auth/access-denied");
+  //   }
+  // }, [router, session?.user?.isAdmin, status]);
   useEffect(() => {
     const fetchDepartments = async () => {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/getDepartment`,
+          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/getDepartment`
         ); // Adjust the API endpoint as needed
         if (!response.ok) {
-          throw new Error('Network response was not ok');
+          throw new Error("Network response was not ok");
         }
         const data: Department[] = await response.json();
         setDepartments(data);
       } catch (error) {
-        console.error('Error fetching departments:', error);
+        console.error("Error fetching departments:", error);
       }
     };
 
     fetchDepartments();
   }, []);
   const [data, setData] = useState<FormData>({
-    index: '',
-    journal: '',
-    title: '',
-    year: '',
-    abstract: '',
-    principalInvestigator: '',
-    piDepartment: '',
-    piRemarks: '',
-    dataSource: '',
-    population: '',
-    sampleSize: '',
-    remark: '',
-    doi: '',
-    authorName: '',
-    authorEmail: '',
+    index: "",
+    journal: "",
+    title: "",
+    year: "",
+    abstract: "",
+    principalInvestigator: "",
+    piDepartment: "",
+    piRemarks: "",
+    dataSource: "",
+    population: "",
+    sampleSize: "",
+    remark: "",
+    doi: "",
+    authorName: "",
+    authorEmail: "",
     authorsList: [],
   });
 
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
+    >
   ) => {
     const { name, value } = e.target;
     setData((prevData) => ({
@@ -97,7 +97,7 @@ const AddDataPage: React.FC = () => {
       [name]: value,
     }));
   };
-  const [emailError, setEmailError] = useState('');
+  const [emailError, setEmailError] = useState("");
   function validateEmail(email: string) {
     const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return re.test(String(email).toLowerCase());
@@ -107,20 +107,20 @@ const AddDataPage: React.FC = () => {
       // Validate email format
       if (data.authorEmail && !validateEmail(data.authorEmail)) {
         // Set the email error message
-        setEmailError('Please enter a valid email address.');
+        setEmailError("Please enter a valid email address.");
         return;
       }
 
       // Clear email error message if email format is valid
-      setEmailError('');
+      setEmailError("");
       setData((prevData) => ({
         ...prevData,
         authorsList: [
           ...prevData.authorsList,
           { name: data.authorName, email: data.authorEmail },
         ],
-        authorName: '',
-        authorEmail: '',
+        authorName: "",
+        authorEmail: "",
       }));
     }
   };
@@ -132,9 +132,9 @@ const AddDataPage: React.FC = () => {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_SUB_PATH}/api/addcollection`,
         {
-          method: 'POST',
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
           },
           body: JSON.stringify({
             index: data.index,
@@ -152,42 +152,42 @@ const AddDataPage: React.FC = () => {
             doi: data.doi,
             authors: data.authorsList,
           }),
-        },
+        }
       );
 
       if (response.ok) {
         const result = await response.json();
-        console.log('Data saved successfully:', result);
-        toast.success('Data saved successfully!'); // Show success message
+        console.log("Data saved successfully:", result);
+        toast.success("Data saved successfully!"); // Show success message
         // Optionally reset the form or show a success message
         setData({
-          index: '',
-          journal: '',
-          title: '',
-          year: '',
-          abstract: '',
-          principalInvestigator: '',
-          piDepartment: '',
-          piRemarks: '',
-          dataSource: '',
-          population: '',
-          sampleSize: '',
-          remark: '',
-          doi: '',
-          authorName: '',
-          authorEmail: '',
+          index: "",
+          journal: "",
+          title: "",
+          year: "",
+          abstract: "",
+          principalInvestigator: "",
+          piDepartment: "",
+          piRemarks: "",
+          dataSource: "",
+          population: "",
+          sampleSize: "",
+          remark: "",
+          doi: "",
+          authorName: "",
+          authorEmail: "",
           authorsList: [],
         });
       } else {
         console.error(
-          'Failed to save data',
+          "Failed to save data",
           response.status,
-          response.statusText,
+          response.statusText
         );
-        toast.error('Failed to save data. Please try again.'); // Show error message
+        toast.error("Failed to save data. Please try again."); // Show error message
       }
     } catch (error) {
-      console.error('Error while saving data:', error);
+      console.error("Error while saving data:", error);
     }
   };
   if (status === "unauthenticated" || session?.user?.isAdmin === false) {

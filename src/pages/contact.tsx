@@ -1,6 +1,4 @@
-import ContactDetail from '@/components/ContactDetail';
+import ContactDetail from "@/components/ContactDetail";
 
-const Contactus = () => (
-    <ContactDetail />
-)
+const Contactus = () => <ContactDetail />;
 export default Contactus;

@@ -8,8 +8,8 @@ export default function AuthProvider({ session, children }) {
   return (
     <SessionProvider
       basePath={`${basePath}/api/auth`}
-      // refetchInterval={0}
-      // refetchWhenOffline={false}
+      refetchInterval={0}
+      refetchWhenOffline={false}
       session={session}
     >
       {children}

@@ -7,6 +7,15 @@ export default function WithAuth<T extends object>(
   return function WithAuthComponent(props: T) {
     const { status } = useSession();
 
+    if (status === "loading") {
+      return (
+        <div className="flex-1 text-white text-center">
+          <h1>Loading...</h1>
+          <h4>Please wait while we check your authentication status.</h4>
+        </div>
+      );
+    }
+
     if (status === "unauthenticated") {
       return (
         <div className="flex-1 text-white text-center">
