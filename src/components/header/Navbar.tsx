@@ -1,19 +1,23 @@
-import { signOut } from "next-auth/react";
+import { signIn, signOut } from "next-auth/react";
 import Link from "next/link";
 import router, { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 
 export default function Navbar() {
-  const { data: session, status } = useSession();
+  // const { data: session, status } = useSession();
+  const session = {
+    user: {
+      isAdmin: true,
+    },
+  };
+  const status = "authenticated";
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const router = useRouter();
 
-  const handleLogin = () => {
-    if (status === "unauthenticated") {
-      router.push(`/auth/login`);
-    }
+  const handleLogin = async () => {
+    signIn();
   };
 
   const handleLogout = async () => {

@@ -5,7 +5,13 @@ export default function WithAuth<T extends object>(
   WrappedComponent: ComponentType<T>
 ) {
   return function WithAuthComponent(props: T) {
-    const { status } = useSession();
+    // const { status } = useSession();
+    const session = {
+      user: {
+        isAdmin: false,
+      },
+    };
+    const status = "authenticated";
 
     if (status === "loading") {
       return (

@@ -8,11 +8,11 @@ const MyApp = ({
   Component,
   pageProps: { session, ...pageProps },
 }: AppProps) => (
-  <SessionProvider session={session}>
-    <Layout>
-      <Component {...pageProps} />
-    </Layout>
-  </SessionProvider>
+  // <SessionProvider session={session}>
+  <Layout>
+    <Component {...pageProps} />
+  </Layout>
+  // </SessionProvider>
 );
 
 export default MyApp;

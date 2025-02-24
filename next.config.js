@@ -39,11 +39,39 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: "/api/:path*",
-        destination: "/api/:path*",
+        source: "/api/auth/:path*",
+        destination: "/api/auth/:path*",
       },
     ];
   },
+  // async rewrites() {
+  //   return [
+  //     {
+  //       source: "/hkuwebcatalog/api/auth/:path*",
+  //       destination: "/api/auth/:path*",
+  //     },
+  //     {
+  //       source: "/api/auth/:path*",
+  //       destination: "/api/auth/:path*",
+  //     },
+  //     {
+  //       source: "/hkuwebcatalog/auth/:path*",
+  //       destination: "/auth/:path*",
+  //     },
+  //     {
+  //       source: "/error",
+  //       destination: "/auth/error",
+  //     },
+  //     {
+  //       source: "/session",
+  //       destination: "/api/auth/session",
+  //     },
+  //     {
+  //       source: "/api/auth/_log",
+  //       destination: "/api/auth/log",
+  //     },
+  //   ];
+  // },
 };
 
 module.exports = nextConfig;

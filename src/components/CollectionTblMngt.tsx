@@ -1,9 +1,9 @@
-import 'react-confirm-alert/src/react-confirm-alert.css';
+import "react-confirm-alert/src/react-confirm-alert.css";
 
-import { useEffect, useState } from 'react';
-import { confirmAlert } from 'react-confirm-alert';
-import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from "react";
+import { confirmAlert } from "react-confirm-alert";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 interface ResearchData {
   Id: number;
@@ -22,17 +22,22 @@ const DataPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 10;
-  const [searchTerm, setSearchTerm] = useState<string>('');
-  const { data: session, status } = useSession();
+  const [searchTerm, setSearchTerm] = useState<string>("");
+  // const { data: session, status } = useSession();
+  const session = {
+    user: {
+      isAdmin: true,
+    },
+  };
   const router = useRouter();
   const [filters, setFilters] = useState({
-    title: '',
-    dataSource: '',
-    journal: '',
-    year: '',
-    sampleSize: '',
-    principalInvestigator: '',
-    pidDepartment: '',
+    title: "",
+    dataSource: "",
+    journal: "",
+    year: "",
+    sampleSize: "",
+    principalInvestigator: "",
+    pidDepartment: "",
   });
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
@@ -47,14 +52,14 @@ const DataPage: React.FC = () => {
     const fetchData = async () => {
       try {
         const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
-        const response = await fetch(`${subPath}/api/getcollections`);
+        const response = await fetch(`${subPath}/api/collection`);
         if (!response.ok) {
-          throw new Error('Network response was not ok');
+          throw new Error("Network response was not ok");
         }
         const result = await response.json();
         setData(result);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
+        setError(err instanceof Error ? err.message : "An error occurred");
       }
     };
 
@@ -76,35 +81,35 @@ const DataPage: React.FC = () => {
           item.SampleSize.toLowerCase().includes(searchTerm.toLowerCase())) ||
         (item.PrincipalInvestigator &&
           item.PrincipalInvestigator.toLowerCase().includes(
-            searchTerm.toLowerCase(),
+            searchTerm.toLowerCase()
           )) ||
         item.PIDepartment.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        searchTerm === '') &&
+        searchTerm === "") &&
       (item.Title.toLowerCase().includes(filters.title.toLowerCase()) ||
-        filters.title === '') &&
+        filters.title === "") &&
       ((item.DataSource &&
         item.DataSource.toLowerCase().includes(
-          filters.dataSource.toLowerCase(),
+          filters.dataSource.toLowerCase()
         )) ||
-        filters.dataSource === '') &&
+        filters.dataSource === "") &&
       (item.Journal.toLowerCase().includes(filters.journal.toLowerCase()) ||
-        filters.journal === '') &&
+        filters.journal === "") &&
       ((item.Year && item.Year.toString().includes(filters.year)) ||
-        filters.year === '') &&
+        filters.year === "") &&
       ((item.SampleSize &&
         item.SampleSize.toLowerCase().includes(
-          filters.sampleSize.toLowerCase(),
+          filters.sampleSize.toLowerCase()
         )) ||
-        filters.sampleSize === '') &&
+        filters.sampleSize === "") &&
       ((item.PrincipalInvestigator &&
         item.PrincipalInvestigator.toLowerCase().includes(
-          filters.principalInvestigator.toLowerCase(),
+          filters.principalInvestigator.toLowerCase()
         )) ||
-        filters.principalInvestigator === '') &&
+        filters.principalInvestigator === "") &&
       (item.PIDepartment.toLowerCase().includes(
-        filters.pidDepartment.toLowerCase(),
+        filters.pidDepartment.toLowerCase()
       ) ||
-        filters.pidDepartment === '')
+        filters.pidDepartment === "")
     );
   });
 
@@ -143,33 +148,33 @@ const DataPage: React.FC = () => {
   const handleDeleteSelected = async () => {
     if (selectedIds.size === 0) return;
     confirmAlert({
-      title: 'Confirm Delete',
+      title: "Confirm Delete",
       message:
-        'Are you sure you want to delete the selected items? This action cannot be undone.',
+        "Are you sure you want to delete the selected items? This action cannot be undone.",
       buttons: [
         {
-          label: 'Yes',
+          label: "Yes",
           onClick: async () => {
             const idsToDelete = Array.from(selectedIds);
             try {
               const response = await fetch(
                 `${process.env.NEXT_PUBLIC_SUB_PATH}/api/delcollections`,
                 {
-                  method: 'POST',
+                  method: "POST",
                   headers: {
-                    'Content-Type': 'application/json',
+                    "Content-Type": "application/json",
                   },
                   body: JSON.stringify({ ids: idsToDelete }),
-                },
+                }
               );
 
               if (!response.ok) {
-                throw new Error('Failed to delete selected items');
+                throw new Error("Failed to delete selected items");
               }
 
               // Update local state to remove deleted items
               setData((prevData) =>
-                prevData.filter((item) => !selectedIds.has(item.Id)),
+                prevData.filter((item) => !selectedIds.has(item.Id))
               );
               setSelectedIds(new Set()); // Clear selected IDs after deletion
             } catch (err) {
@@ -177,13 +182,13 @@ const DataPage: React.FC = () => {
               setError(
                 err instanceof Error
                   ? err.message
-                  : 'An error occurred during deletion',
+                  : "An error occurred during deletion"
               );
             }
           },
         },
         {
-          label: 'No',
+          label: "No",
           onClick: () => {
             // Do nothing on cancel
           },
@@ -277,8 +282,8 @@ const DataPage: React.FC = () => {
                       const { checked } = e.target;
                       setSelectedIds(
                         new Set(
-                          checked ? currentData.map((item) => item.Id) : [],
-                        ),
+                          checked ? currentData.map((item) => item.Id) : []
+                        )
                       );
                     }}
                     checked={selectedIds.size === currentData.length}
@@ -375,7 +380,7 @@ const DataPage: React.FC = () => {
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className={`rounded px-3 py-1 ${currentPage === 1 ? 'bg-gray-300 text-gray-700' : 'bg-blue-500 text-white transition hover:bg-blue-400'}`}
+              className={`rounded px-3 py-1 ${currentPage === 1 ? "bg-gray-300 text-gray-700" : "bg-blue-500 text-white transition hover:bg-blue-400"}`}
             >
               Previous
             </button>
@@ -402,7 +407,7 @@ const DataPage: React.FC = () => {
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className={`rounded px-3 py-1 ${currentPage === totalPages ? 'bg-gray-300 text-gray-700' : 'bg-blue-500 text-white transition hover:bg-blue-400'}`}
+              className={`rounded px-3 py-1 ${currentPage === totalPages ? "bg-gray-300 text-gray-700" : "bg-blue-500 text-white transition hover:bg-blue-400"}`}
             >
               Next
             </button>

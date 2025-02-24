@@ -28,7 +28,7 @@ interface DetailedPageProps {
 
 const DetailedPage: React.FC<DetailedPageProps> = ({ id }) => {
   const [data, setData] = useState<ResearchData | null>(null);
-  const { data: session, status } = useSession();
+  // const { data: session, status } = useSession();
   const router = useRouter();
   useEffect(() => {
     if (status === "unauthenticated") {

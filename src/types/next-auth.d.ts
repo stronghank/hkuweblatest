@@ -1,4 +1,11 @@
 export declare module 'next-auth' {
+  interface User {
+    id: string;
+    name?: string | null;
+    email?: string | null;
+    roles: Role[];  // 添加 roles 属性
+  }
+
   interface Session {
     accessToken?: string;
     user: {

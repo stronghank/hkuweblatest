@@ -42,7 +42,14 @@ interface Department {
 
 const AddDataPage: React.FC = () => {
   const [departments, setDepartments] = useState<Department[]>([]);
-  const { data: session, status } = useSession();
+  // const { data: session, status } = useSession();
+  // TODO
+  const session = {
+    user: {
+      isAdmin: true,
+    },
+  };
+  const status = "authenticated";
   const router = useRouter();
   // useEffect(() => {
   //   if (status === "unauthenticated" || session?.user?.isAdmin === false) {
@@ -53,12 +60,13 @@ const AddDataPage: React.FC = () => {
     const fetchDepartments = async () => {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/getDepartment`
+          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/department`
         ); // Adjust the API endpoint as needed
         if (!response.ok) {
           throw new Error("Network response was not ok");
         }
         const data: Department[] = await response.json();
+        console.log(data);
         setDepartments(data);
       } catch (error) {
         console.error("Error fetching departments:", error);
