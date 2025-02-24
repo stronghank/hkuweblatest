@@ -36,14 +36,14 @@ const nextConfig = {
   output: "standalone",
 
   // API 路由重写
-  async rewrites() {
-    return [
-      {
-        source: "/api/auth/:path*",
-        destination: "/api/auth/:path*",
-      },
-    ];
-  },
+  // async rewrites() {
+  //   return [
+  //     {
+  //       source: "/api/auth/:path*",
+  //       destination: "/api/auth/:path*",
+  //     },
+  //   ];
+  // },
   // async rewrites() {
   //   return [
   //     {

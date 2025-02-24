@@ -5,19 +5,13 @@ import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 
 export default function Navbar() {
-  // const { data: session, status } = useSession();
-  const session = {
-    user: {
-      isAdmin: true,
-    },
-  };
-  const status = "authenticated";
+  const { data: session, status } = useSession();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const router = useRouter();
 
   const handleLogin = async () => {
-    signIn();
+    signIn(undefined, { callbackUrl: "/hkuwebcatalog" });
   };
 
   const handleLogout = async () => {

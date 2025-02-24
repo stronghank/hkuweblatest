@@ -198,6 +198,8 @@ const AddDataPage: React.FC = () => {
       console.error("Error while saving data:", error);
     }
   };
+
+  // @ts-ignore
   if (status === "unauthenticated" || session?.user?.isAdmin === false) {
     return null;
   }

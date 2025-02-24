@@ -13,6 +13,7 @@ export default function WithAuth<T extends object>(
     };
     const status = "authenticated";
 
+    // @ts-ignore
     if (status === "loading") {
       return (
         <div className="flex-1 text-white text-center">
@@ -22,6 +23,7 @@ export default function WithAuth<T extends object>(
       );
     }
 
+    // @ts-ignore
     if (status === "unauthenticated") {
       return (
         <div className="flex-1 text-white text-center">
