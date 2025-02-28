@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 interface ResearchData {
@@ -199,7 +200,8 @@ const DataPage: React.FC = () => {
                     {item.Title}
                   </td> */}
                   <td className="border border-gray-300 p-2 text-gray-800">
-                    {item.Title.charAt(0).toUpperCase() + item.Title.slice(1).toLowerCase()}
+                    {item.Title.charAt(0).toUpperCase() +
+                      item.Title.slice(1).toLowerCase()}
                   </td>
                   <td className="border border-gray-300 p-2 text-gray-800">
                     {item.Journal}
@@ -220,8 +222,8 @@ const DataPage: React.FC = () => {
                     {item.PIDepartment}
                   </td>
                   <td className="border border-gray-300 p-2 text-center text-gray-800">
-                    <a
-                      href={`${process.env.NEXT_PUBLIC_SUB_PATH}/detail/${item.Id}`}
+                    <Link
+                      href={`/collection/${item.Id}`}
                       className="text-blue-600 hover:text-blue-800"
                     >
                       <svg
@@ -244,7 +246,7 @@ const DataPage: React.FC = () => {
                           d="M8 4v16m8-16v16"
                         />
                       </svg>
-                    </a>
+                    </Link>
                   </td>
                 </tr>
               ))}
