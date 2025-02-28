@@ -2,6 +2,7 @@ import { signIn, useSession } from "next-auth/react";
 import { ComponentType, useEffect } from "react";
 import { useRouter } from "next/router";
 import { Role } from "@/pages/api/auth/[...nextauth]";
+import AccessDenied from "../AccessDenied";
 
 
 export default function WithAuth<T extends object>(
@@ -56,13 +57,7 @@ export default function WithAuth<T extends object>(
 
     if (status === "authenticated" && !hasRequiredRole()) {
       return (
-        <div className="flex-1 text-white text-center">
-          <h1>Access Denied.</h1>
-          <h4>
-            You do not have the necessary permissions to access this page.
-            Please login with the authorized account.
-          </h4>
-        </div>
+        <AccessDenied />
       );
     }
 

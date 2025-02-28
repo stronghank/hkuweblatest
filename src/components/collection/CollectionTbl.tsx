@@ -1,4 +1,3 @@
-import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 
 interface ResearchData {
@@ -182,9 +181,9 @@ const DataPage: React.FC = () => {
               <tr className="bg-blue-100 text-gray-700">
                 <th className="border border-gray-300 p-2">Title</th>
                 <th className="border border-gray-300 p-2">Journal</th>
-                <th className="border border-gray-300 p-2">Data Source</th>
+                {/* <th className="border border-gray-300 p-2">Data Source</th> */}
                 <th className="border border-gray-300 p-2">Year</th>
-                <th className="border border-gray-300 p-2">Sample Size</th>
+                {/* <th className="border border-gray-300 p-2">Sample Size</th> */}
                 <th className="border border-gray-300 p-2">
                   Principal Investigator (PI)
                 </th>
@@ -195,21 +194,25 @@ const DataPage: React.FC = () => {
             <tbody>
               {currentData.map((item, index) => (
                 <tr key={index} className="hover:bg-gray-100">
-                  <td className="border border-gray-300 p-2 text-gray-800 capitalize">
+                  {/* TODO: 全部首字母大写 or 单个首字母大写 */}
+                  {/* <td className="border border-gray-300 p-2 text-gray-800 capitalize">
                     {item.Title}
+                  </td> */}
+                  <td className="border border-gray-300 p-2 text-gray-800">
+                    {item.Title.charAt(0).toUpperCase() + item.Title.slice(1).toLowerCase()}
                   </td>
                   <td className="border border-gray-300 p-2 text-gray-800">
                     {item.Journal}
                   </td>
-                  <td className="border border-gray-300 p-2 text-gray-800">
+                  {/* <td className="border border-gray-300 p-2 text-gray-800">
                     {item.DataSource}
-                  </td>
+                  </td> */}
                   <td className="border border-gray-300 p-2 text-gray-800">
                     {item.Year}
                   </td>
-                  <td className="border border-gray-300 p-2 text-gray-800">
+                  {/* <td className="border border-gray-300 p-2 text-gray-800">
                     {item.SampleSize}
-                  </td>
+                  </td> */}
                   <td className="border border-gray-300 p-2 text-gray-800">
                     {item.PrincipalInvestigator}
                   </td>
