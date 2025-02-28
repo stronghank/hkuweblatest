@@ -1,16 +1,17 @@
-import { signIn } from "next-auth/react";
+import { getProviders, signIn } from "next-auth/react";
 import { useState } from "react";
 import { ReactElement } from "react";
 import Image from "next/image";
 import { useRouter } from "next/router";
 
 export default function SignIn() {
-  const [username, setUsername] = useState("\n");
-  const [password, setPassword] = useState("\n");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const router = useRouter();
+  const { callbackUrl } = router.query;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,12 +26,16 @@ export default function SignIn() {
       const result = await signIn("credentials", {
         username,
         password,
-        callbackUrl: "/hkuwebcatalog",
         redirect: false,
+        callbackUrl: (callbackUrl as string) || "/hkubwebcatalog"
       });
+
+      console.log("SignIn result:", result); // 添加调试日志
 
       if (result?.error) {
         setError("用户名或密码错误");
+      } else if (result?.ok) {
+        router.push(result.url || "/hkubwebcatalog");
       }
     } catch (error) {
       setError("登录过程中发生错误，请重试");

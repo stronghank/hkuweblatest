@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 interface ResearchData {
   Id: number;
@@ -20,14 +19,6 @@ const DataPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 10;
   const [searchTerm, setSearchTerm] = useState<string>("");
-  // const { data: session, status } = useSession();
-  const status = "authenticated"; // TODO 用于测试
-  const session = {
-    user: {
-      isAdmin: true,
-    },
-  };
-  const router = useRouter();
   const [filters, setFilters] = useState({
     title: "",
     dataSource: "",
@@ -56,10 +47,6 @@ const DataPage: React.FC = () => {
     };
     fetchData();
   }, []);
-
-  if (error) {
-    return <div className="text-red-500">{error}</div>;
-  }
 
   const filteredData = data.filter((item) => {
     return (
@@ -127,18 +114,6 @@ const DataPage: React.FC = () => {
       setCurrentPage(1);
     }
   };
-  /*
-  const goToPage = () => {
-    const pageNumber = currentPage;
-    if (pageNumber >= 1 && pageNumber <= totalPages) {
-      handlePageChange(pageNumber);
-    } else {
-      alert(`Please enter a valid page number between 1 and ${totalPages}`);
-    }
-  }; */
-  /* if (status === "unauthenticated") {
-    return null;
-  } */
 
   return (
     <div className="container mx-auto bg-gray-50 p-6 text-gray-700">
@@ -214,7 +189,6 @@ const DataPage: React.FC = () => {
                   Principal Investigator (PI)
                 </th>
                 <th className="border border-gray-300 p-2">PI Department</th>
-                {/* <th className="border border-gray-300 p-2">DOI</th> */}
                 <th className="border border-gray-300 p-2">Detailed Page</th>
               </tr>
             </thead>
@@ -242,16 +216,6 @@ const DataPage: React.FC = () => {
                   <td className="border border-gray-300 p-2 text-gray-800">
                     {item.PIDepartment}
                   </td>
-                  {/* <td className="border border-gray-300 p-2 text-gray-800">
-                    <a
-                      href={item.DOI}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline"
-                    >
-                      {item.DOI}
-                    </a>
-                  </td> */}
                   <td className="border border-gray-300 p-2 text-center text-gray-800">
                     <a
                       href={`${process.env.NEXT_PUBLIC_SUB_PATH}/detail/${item.Id}`}
@@ -303,15 +267,6 @@ const DataPage: React.FC = () => {
               min="1"
               max={totalPages}
             />
-            {/* }
-            <button
-              onClick={goToPage}
-              className="mx-2 rounded bg-blue-500 px-3 py-1 text-white transition hover:bg-blue-400"
-            >
-              Go
-            </button>
-            */}
-
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}

@@ -23,13 +23,6 @@ const DataPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 10;
   const [searchTerm, setSearchTerm] = useState<string>("");
-  // const { data: session, status } = useSession();
-  const session = {
-    user: {
-      isAdmin: true,
-    },
-  };
-  const router = useRouter();
   const [filters, setFilters] = useState({
     title: "",
     dataSource: "",
@@ -41,12 +34,6 @@ const DataPage: React.FC = () => {
   });
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
-
-  useEffect(() => {
-    if (status === "unauthenticated" || session?.user?.isAdmin === false) {
-      router.push("/auth/access-denied");
-    }
-  }, [router, session?.user?.isAdmin, status]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -62,14 +49,10 @@ const DataPage: React.FC = () => {
         setError(err instanceof Error ? err.message : "An error occurred");
       }
     };
-
+    
     fetchData();
   }, []);
-
-  if (error) {
-    return <div className="text-red-500">{error}</div>;
-  }
-
+  
   const filteredData = data.filter((item) => {
     return (
       (item.Title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -200,9 +183,7 @@ const DataPage: React.FC = () => {
   const handleEditClick = (id: number) => {
     window.location.href = `${process.env.NEXT_PUBLIC_SUB_PATH}/edit/${id}`; // Navigate to the edit page
   };
-  if (status === "unauthenticated" || session?.user?.isAdmin === false) {
-    return null;
-  }
+
   return (
     <div className="container mx-auto bg-gray-50 p-6 text-gray-700">
       <h1 className="mb-4 text-4xl font-bold text-gray-800">
@@ -333,7 +314,7 @@ const DataPage: React.FC = () => {
                   <td className="border border-gray-300 p-2 text-gray-800">
                     {item.PIDepartment}
                   </td>
-                  {/*
+                  {/* 
                   <td className="border border-gray-300 p-2 text-gray-800">
                     <a
                       href={item.DOI}

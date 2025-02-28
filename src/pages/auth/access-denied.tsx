@@ -1,18 +1,4 @@
-import { useEffect } from "react";
-
-import { signOut } from "next-auth/react";
-import router from "next/router";
-
 const AccessDenied = () => {
-  useEffect(() => {
-    const handleSignOut = async () => {
-      await signOut({ redirect: false });
-      router.push("/auth/login");
-    };
-
-    handleSignOut();
-  }, []);
-
   return (
     <>
       <div className="flex-1 text-white">

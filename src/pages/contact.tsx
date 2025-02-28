@@ -1,4 +1,5 @@
-import ContactDetail from "@/components/ContactDetail";
+import ContactDetail from "@/components/contact/ContactDetail";
+import WithAuth from "@/components/hoc/WithAuth";
 
 const Contactus = () => <ContactDetail />;
-export default Contactus;
+export default WithAuth(Contactus);

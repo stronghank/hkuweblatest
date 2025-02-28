@@ -28,13 +28,15 @@ interface DetailedPageProps {
 
 const DetailedPage: React.FC<DetailedPageProps> = ({ id }) => {
   const [data, setData] = useState<ResearchData | null>(null);
-  // const { data: session, status } = useSession();
+  const { data: session, status } = useSession();
   const router = useRouter();
+  
   useEffect(() => {
     if (status === "unauthenticated") {
-      router.push("/auth/access-denied");
+      router.push("/auth/login");
     }
   }, [router, status]);
+
   useEffect(() => {
     if (id) {
       const fetchData = async () => {
@@ -53,12 +55,14 @@ const DetailedPage: React.FC<DetailedPageProps> = ({ id }) => {
     }
   }, [id]);
 
-  if (!data) {
+  if (status === "loading" || !data) {
     return <div className="text-center">Loading...</div>;
   }
+  
   if (status === "unauthenticated") {
     return null;
   }
+  
   return (
     <div className="mx-auto max-w-5xl rounded-lg border border-gray-300 bg-white p-6 text-gray-700 shadow-md">
       <div className="mb-4 text-center">

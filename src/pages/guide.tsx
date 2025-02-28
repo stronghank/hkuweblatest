@@ -1,5 +1,6 @@
-import GuideTabs from "@/components/GuideTabs";
+import GuideTabs from "@/components/guide/GuideTabs";
+import WithAuth from "@/components/hoc/WithAuth";
 
 const UsefulGuide = () => <GuideTabs />;
 
-export default UsefulGuide;
+export default WithAuth(UsefulGuide);

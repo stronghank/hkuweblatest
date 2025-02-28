@@ -7,7 +7,6 @@ import React, { useEffect, useState } from "react";
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { toast, ToastContainer } from "react-toastify";
 import { useSession } from "next-auth/react";
-import { error } from "console";
 // Define the type for authors
 interface Author {
   name: string;
@@ -61,18 +60,17 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
   });
 
   const [departments, setDepartments] = useState<Department[]>([]);
-  // const { data: session, status } = useSession();
-  const session = {
-    user: {
-      isAdmin: true,
-    },
-  };
+  const { data: session, status } = useSession();
   const router = useRouter();
+  
   useEffect(() => {
-    if (status === "unauthenticated" || session?.user?.isAdmin === false) {
+    if (status === "unauthenticated") {
+      router.push("/auth/login");
+    } else if (status === "authenticated" && !session?.user?.isAdmin) {
       router.push("/auth/access-denied");
     }
-  }, [router, session?.user?.isAdmin, status]);
+  }, [router, session, status]);
+
   useEffect(() => {
     const fetchDepartments = async () => {
       try {
@@ -230,9 +228,15 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
       toast.error("Error while saving data. Please check your connection."); // Show error notification
     }
   };
-  if (status === "unauthenticated" || session?.user?.isAdmin === false) {
+
+  if (status === "loading") {
+    return <div className="mx-auto max-w-5xl p-6 text-white">Loading...</div>;
+  }
+  
+  if (status === "unauthenticated" || !session?.user?.isAdmin) {
     return null;
   }
+  
   return (
     <div className="mx-auto max-w-5xl p-6 text-white">
       <ToastContainer /> {/* Container for toast notifications */}

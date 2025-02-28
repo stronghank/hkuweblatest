@@ -1,8 +1,7 @@
-import { signIn, signOut } from "next-auth/react";
+import { signIn, signOut, useSession } from "next-auth/react";
 import Link from "next/link";
-import router, { useRouter } from "next/router";
+import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
-import { useSession } from "next-auth/react";
 
 export default function Navbar() {
   const { data: session, status } = useSession();
@@ -11,12 +10,11 @@ export default function Navbar() {
   const router = useRouter();
 
   const handleLogin = async () => {
-    signIn(undefined, { callbackUrl: "/hkuwebcatalog" });
+    await signIn(undefined, { callbackUrl: "/hkuwebcatalog" });
   };
 
   const handleLogout = async () => {
-    await signOut({ redirect: false });
-    router.push("/");
+    await signOut({ redirect: true, callbackUrl: "/hkuwebcatalog" });
   };
 
   const toggleMenu = () => {

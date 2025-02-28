@@ -18,7 +18,6 @@ const MyApp = ({
   return (
     <SessionProvider
       session={session}
-      // basePath={`${process.env.NEXT_PUBLIC_SUB_PATH}/api/auth`}
       basePath="/hkuwebcatalog/api/auth"
     >
       <Layout>
