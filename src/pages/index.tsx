@@ -3,6 +3,7 @@ import WithAuth from '@/components/WithAuth';
 import { signIn } from 'next-auth/react';
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import Button from '@/components/Button';
 
 const Index = () => {
   const router = useRouter();
@@ -61,18 +62,12 @@ const Index = () => {
               Discover, Share, and Innovate with Centralized Research Data
             </p>
             <div className="flex flex-col md:flex-row justify-center gap-4 mb-8">
-              <button 
-                onClick={handleExploreDatasets}
-                className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl"
-              >
+              <Button variant="primary" onClick={handleExploreDatasets}>
                 Explore Datasets Now
-              </button>
-              <button 
-                onClick={handleJoinCollaboration}
-                className="bg-white hover:bg-gray-100 text-teal-800 font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl"
-              >
+              </Button>
+              <Button variant="secondary" onClick={handleJoinCollaboration}>
                 Join the Collaboration
-              </button>
+              </Button>
             </div>
           </div>
         </div>

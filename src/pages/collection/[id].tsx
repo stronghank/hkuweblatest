@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ErrorPage from "@/components/ErrorPage";
 import { useRouter } from "next/router";
+import Button from "@/components/Button";
 
 // Define the data structure type
 interface ResearchData {
@@ -113,12 +114,9 @@ const DetailedPage: React.FC<DetailedPageProps> = () => {
             </div>
           )}
           <div className="mt-12 flex justify-center">
-            <button 
-                onClick={() => router.push('/collection')}
-                className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl"
-              >
-                Back to Library Collection
-              </button>
+            <Button variant="primary" onClick={() => router.push("/collection")}>
+              Back to Library Collection
+            </Button>
           </div>
       </div>
     ) : (
