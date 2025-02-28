@@ -1,44 +1,130 @@
-import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import DetailedPage from "@/components/DetailedPage";
-import Banner from "../../components/Banner";
+import ErrorPage from "@/components/ErrorPage";
+import { useRouter } from "next/router";
 
-const Detail = () => {
-  // const router = useRouter();
-  // const [numericId, setNumericId] = useState<number | null>(null); // State for numeric ID
+// Define the data structure type
+interface ResearchData {
+  Id: number;
+  Index: number;
+  Journal: string;
+  Title: string;
+  Year: number;
+  Abstract: string;
+  PrincipalInvestigator: string;
+  PIDepartment: string;
+  PIRemarks: string;
+  DataSource: string;
+  Population: string;
+  SampleSize: string;
+  Remark: string;
+  DOI: string;
+  Authors: string; // Added for better visualization
+  Status: string; // Added for better visualization
+}
 
-  // useEffect(() => {
-  //   if (router.isReady) {
-  //     const { id } = router.query;
+interface DetailedPageProps {
+  id: number; // Expecting a number
+}
 
-  //     if (typeof id === "string") {
-  //       const convertedId = Number(id.trim());
-  //       if (!Number.isNaN(convertedId)) {
-  //         setNumericId(convertedId); // Set the state with the numeric ID
-  //       } else {
-  //         console.error("Invalid ID:", id);
-  //       }
-  //     } else if (Array.isArray(id)) {
-  //       console.error("ID is an array:", id);
-  //     }
-  //   }
-  // }, [router.isReady, router.query]);
+const DetailedPage: React.FC<DetailedPageProps> = () => {
+  const [data, setData] = useState<ResearchData | null>(null);
+  const router = useRouter();
+  const id = Number(router.query.id);
 
-  // return (
-  //   <div className="container mx-auto bg-teal-700 p-6 text-gray-700">
-  //     <div className="flex-1 bg-teal-700">
-  //       <Banner />
-  //       {numericId !== null ? (
-  //         <DetailedPage id={numericId} />
-  //       ) : (
-  //         <p>Loading...</p>
-  //       )}
-  //     </div>
-  //   </div>
-  // );
+  useEffect(() => {
+    if (id) {
+      const fetchData = async () => {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/collection/${id}`
+        );
+        if (response.ok) {
+          const result = await response.json();
+          setData(result[0]);
+        } else {
+          console.error("Failed to fetch data");
+        }
+      };
+
+      fetchData();
+    }
+  }, [id]);
+  
   return (
-    <h1>detail</h1>
-  )
+    data ? (
+      <div className="px-32 py-8 mx-auto border border-gray-300 bg-white text-gray-700 shadow-md">
+          <div className="mb-8 text-center">
+            <h1 className="text-3xl font-bold">{data.Title}</h1>
+          </div>
+
+          <div className="mb-4 text-gray-700 flex flex-col gap-2">
+            <p>
+              <strong>Principal Investigator (PI):</strong>{" "}
+              {data.PrincipalInvestigator}
+            </p>
+            <p>
+              <strong>PI Department:</strong> {data.PIDepartment}
+            </p>
+            <p>
+              <strong>Journal:</strong> {data.Journal}{" "}
+              <span className="text-gray-500">({data.Year})</span>
+            </p>
+            <p>
+              <strong>Data Source:</strong> {data.DataSource}
+            </p>
+            <p>
+              <strong>Sample Size:</strong> {data.SampleSize}
+            </p>
+            <p>
+              <strong>Polulation:</strong> {data.Population}
+            </p>
+            {data.Authors && JSON.parse(data.Authors).length > 0 && (
+              <p>
+                <strong>Authors:</strong>{" "}
+                {JSON.parse(data.Authors).map((author: any, index: any) => (
+                  <span key={index}>
+                    {author.name} ({author.email})
+                    {index < JSON.parse(data.Authors).length - 1 ? ", " : ""}
+                  </span>
+                ))}
+              </p>
+            )}
+            <p className="text-gray-700">
+              <strong>PIRemarks:</strong> {data.PIRemarks}
+            </p>
+            <p className="text-gray-700">
+              <strong>Feasibility of sharing:</strong> {data.Remark}
+            </p>
+          </div>
+
+          <h2 className="mb-2 mt-6 text-xl font-semibold">Abstract</h2>
+          <p className="mb-4 text-gray-700">{data.Abstract}</p>
+
+          {data.Authors && (
+            <div className="mt-6">
+              <span className="font-semibold">DOI:</span>
+              <a
+                href={data.DOI}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-1 text-blue-600 hover:underline"
+              >
+                {data.DOI}
+              </a>
+            </div>
+          )}
+          <div className="mt-12 flex justify-center">
+            <button 
+                onClick={() => router.push('/collection')}
+                className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl"
+              >
+                Back to Library Collection
+              </button>
+          </div>
+      </div>
+    ) : (
+      <ErrorPage errorMsg={`failed to load data on item: ${id}`} />
+    )
+  );
 };
 
-export default Detail;
+export default DetailedPage;
