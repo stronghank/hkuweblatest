@@ -1,6 +1,7 @@
 import WithAuth from "@/components/WithAuth";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Role } from "../api/auth/[...nextauth]";
 
 interface ResearchData {
   Id: number;
@@ -387,4 +388,4 @@ const LibraryCollection: React.FC = () => {
   );
 };
 
-export default WithAuth(LibraryCollection);
+export default WithAuth(LibraryCollection, [Role.LibraryAdmin, Role.SystemAdmin]);

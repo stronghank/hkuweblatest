@@ -4,6 +4,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 import React, { useEffect, useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
+import { useRouter } from "next/router";
 
 // Define the type for authors
 interface Author {
@@ -39,7 +40,8 @@ interface Department {
 
 const SourceManagement = () => {
   const [departments, setDepartments] = useState<Department[]>([]);
-  
+  const router = useRouter();
+
   useEffect(() => {
     const fetchDepartments = async () => {
       try {
@@ -183,238 +185,353 @@ const SourceManagement = () => {
     }
   };
   
+  const removeAuthor = (index: number) => {
+    const updatedAuthors = [...data.authorsList];
+    updatedAuthors.splice(index, 1);
+    setData(prev => ({...prev, authorsList: updatedAuthors}));
+  };
+  
   return (
-    <div className="mx-auto max-w-5xl p-6 text-white">
-      <div className="flex items-center justify-between">
-        <h1 className="mb-4 text-2xl font-bold">Add Research Data</h1>
-        <button
-          type="button"
-          className="rounded bg-green-500 px-4 py-2 text-white"
-          // eslint-disable-next-line no-return-assign
-          onClick={() =>
-            (window.location.href = `${process.env.NEXT_PUBLIC_SUB_PATH}/managesource`)
-          }
-        >
-          Manage Your Source
-        </button>
-      </div>
-      <form onSubmit={handleSubmit} className="space-y-4 ">
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="mb-1 block">Principal Investigator (PI) *</label>
-            <input
-              type="text"
-              name="principalInvestigator"
-              value={data.principalInvestigator}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-              required
-            />
-          </div>
-          <div>
-            <label className="mb-1 block">PI Department *</label>
-            <select
-              name="piDepartment"
-              value={data.piDepartment}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-              required
+    <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto">
+        {/* Header */}
+        <div className="bg-white shadow rounded-lg mb-8 px-6 py-5">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-800">Add Research Data</h1>
+              <p className="text-gray-500 mt-1">Submit new research data to the database</p>
+            </div>
+            <button
+              type="button"
+              className="mt-4 md:mt-0 inline-flex items-center justify-center px-5 py-2.5 bg-teal-600 hover:bg-teal-700 rounded-md text-white font-medium shadow-sm transition-colors"
+              onClick={() => router.push("/error")}
             >
-              <option value="">Please Select</option>
-              {departments.map((department) => (
-                <option key={department.ID} value={department.Name}>
-                  {department.Name}
-                </option>
-              ))}
-            </select>
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
+              </svg>
+              Manage Your Sources
+            </button>
           </div>
-          <div>
-            <label className="mb-1 block">Title *</label>
-            <input
-              type="text"
-              name="title"
-              value={data.title}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-              required
-            />
-          </div>
-          <div>
-            <label className="mb-1 block">Year *</label>
-            <input
-              type="text"
-              name="year"
-              value={data.year}
-              onChange={handleChange}
-              placeholder="YYYY"
-              maxLength={4}
-              pattern="\d{4}"
-              title="Please enter a valid year (YYYY)"
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-              required
-            />
+        </div>
+
+        {/* Main Form */}
+        <form onSubmit={handleSubmit} className="bg-white shadow rounded-lg overflow-hidden">
+          <div className="px-6 py-5 border-b border-gray-200">
+            <h2 className="text-lg font-medium text-gray-800">Research Information</h2>
+            <p className="mt-1 text-sm text-gray-500">Fields marked with an asterisk (*) are required</p>
           </div>
 
-          <div>
-            <label className="mb-1 block">Journal *</label>
-            <input
-              type="text"
-              name="journal"
-              value={data.journal}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-              required
-            />
-          </div>
-          <div>
-            <label className="mb-1 block">Data Source</label>
-            <input
-              type="text"
-              name="dataSource"
-              value={data.dataSource}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-            />
-          </div>
-          <div>
-            <label className="mb-1 block">Sample Size</label>
-            <input
-              type="text"
-              name="sampleSize"
-              value={data.sampleSize}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-            />
-          </div>
-          <div>
-            <label className="mb-1 block">Polulation</label>
-            <input
-              type="text"
-              name="population"
-              value={data.population}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-            />
-          </div>
-          <div>
-            <label className="mb-1 block">Index</label>
-            <input
-              type="text"
-              name="index"
-              value={data.index}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-            />
-          </div>
-          <div>
-            <label className="mb-1 block">PIRemarks</label>
-            <input
-              type="text"
-              name="piRemarks"
-              value={data.piRemarks}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-            />
-          </div>
-          <div>
-            <label className="mb-1 block">DOI</label>
-            <input
-              type="text"
-              name="doi"
-              value={data.doi}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-            />
-          </div>
-          <div>
-            <label className="mb-1 block">Feasibility of sharing:</label>
-            <input
-              type="text"
-              name="remark"
-              value={data.remark}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-            />
-          </div>
-          <div className="col-span-2">
-            <label className="mb-1 block">Abstract</label>
-            <textarea
-              name="abstract"
-              value={data.abstract}
-              onChange={handleChange}
-              className="w-full rounded border border-gray-300 p-2 text-gray-700"
-              rows={5}
-            />
-          </div>
-          <div className="col-span-2 rounded border border-gray-200 p-4">
-            <div className="flex justify-between">
-              <div>
-                <h2 className="text-lg font-semibold">Authors&apos; List</h2>
-                {data.authorsList.length > 0 ? (
-                  <ul className="rounded border border-gray-300 p-2">
-                    {data.authorsList.map((author, index) => (
-                      <li key={index} className="flex justify-between">
-                        <span>
-                          {author.name} {author.email}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-gray-500">No authors added yet.</p>
-                )}
+          {/* Research Information Section */}
+          <div className="px-6 py-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Title */}
+              <div className="col-span-2">
+                <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
+                  Title <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="title"
+                  name="title"
+                  value={data.title}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                  required
+                />
               </div>
+              
+              {/* Principal Investigator */}
               <div>
+                <label htmlFor="pi" className="block text-sm font-medium text-gray-700 mb-1">
+                  Principal Investigator (PI) <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="pi"
+                  name="principalInvestigator"
+                  value={data.principalInvestigator}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                  required
+                />
+              </div>
+
+              {/* PI Department */}
+              <div>
+                <label htmlFor="piDep" className="block text-sm font-medium text-gray-700 mb-1">
+                  PI Department <span className="text-red-500">*</span>
+                </label>
+                <div className="relative">
+                  <select
+                    id="piDep"
+                    name="piDepartment"
+                    value={data.piDepartment}
+                    onChange={handleChange}
+                    className="w-full appearance-none rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                    required
+                  >
+                    <option value="">Please Select</option>
+                    {departments.map((department) => (
+                      <option key={department.ID} value={department.Name}>
+                        {department.Name}
+                      </option>
+                    ))}
+                  </select>
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                    <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                      <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              {/* Year */}
+              <div>
+                <label htmlFor="year" className="block text-sm font-medium text-gray-700 mb-1">
+                  Year <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="year"
+                  name="year"
+                  value={data.year}
+                  onChange={handleChange}
+                  placeholder="YYYY"
+                  maxLength={4}
+                  pattern="\d{4}"
+                  title="Please enter a valid year (YYYY)"
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                  required
+                />
+              </div>
+
+              {/* Journal */}
+              <div>
+                <label htmlFor="journal" className="block text-sm font-medium text-gray-700 mb-1">
+                  Journal <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="journal"
+                  name="journal"
+                  value={data.journal}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                  required
+                />
+              </div>
+
+              {/* Data Source */}
+              <div>
+                <label htmlFor="dataSource" className="block text-sm font-medium text-gray-700 mb-1">
+                  Data Source
+                </label>
+                <input
+                  type="text"
+                  id="dataSource"
+                  name="dataSource"
+                  value={data.dataSource}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                />
+              </div>
+
+              {/* Sample Size */}
+              <div>
+                <label htmlFor="sampleSize" className="block text-sm font-medium text-gray-700 mb-1">
+                  Sample Size
+                </label>
+                <input
+                  type="text"
+                  id="sampleSize"
+                  name="sampleSize"
+                  value={data.sampleSize}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                />
+              </div>
+
+              {/* Population */}
+              <div>
+                <label htmlFor="population" className="block text-sm font-medium text-gray-700 mb-1">
+                  Population
+                </label>
+                <input
+                  type="text"
+                  id="population"
+                  name="population"
+                  value={data.population}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                />
+              </div>
+
+              {/* Index */}
+              <div>
+                <label htmlFor="index" className="block text-sm font-medium text-gray-700 mb-1">
+                  Index
+                </label>
+                <input
+                  type="text"
+                  id="index"
+                  name="index"
+                  value={data.index}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                />
+              </div>
+
+              {/* PI Remarks */}
+              <div>
+                <label htmlFor="piRemarks" className="block text-sm font-medium text-gray-700 mb-1">
+                  PI Remarks
+                </label>
+                <input
+                  type="text"
+                  id="piRemarks"
+                  name="piRemarks"
+                  value={data.piRemarks}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                />
+              </div>
+
+              {/* DOI */}
+              <div>
+                <label htmlFor="doi" className="block text-sm font-medium text-gray-700 mb-1">
+                  DOI
+                </label>
+                <input
+                  type="text"
+                  id="doi"
+                  name="doi"
+                  value={data.doi}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                />
+              </div>
+
+              {/* Feasibility of Sharing */}
+              <div>
+                <label htmlFor="remark" className="block text-sm font-medium text-gray-700 mb-1">
+                  Feasibility of Sharing
+                </label>
+                <input
+                  type="text"
+                  id="remark"
+                  name="remark"
+                  value={data.remark}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                />
+              </div>
+
+              {/* Abstract */}
+              <div className="col-span-2">
+                <label htmlFor="abstract" className="block text-sm font-medium text-gray-700 mb-1">
+                  Abstract
+                </label>
+                <textarea
+                  id="abstract"
+                  name="abstract"
+                  value={data.abstract}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                  rows={5}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Authors Section */}
+          <div className="px-6 py-5 border-t border-gray-200">
+            <h2 className="text-lg font-medium text-gray-800">Authors</h2>
+            <p className="mt-1 text-sm text-gray-500">Add authors to the research data</p>
+            <div className="mt-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Author Name */}
+                <div>
+                  <label htmlFor="authorName" className="block text-sm font-medium text-gray-700 mb-1">
+                    Author Name
+                  </label>
+                  <input
+                    type="text"
+                    id="authorName"
+                    name="authorName"
+                    value={data.authorName}
+                    onChange={handleChange}
+                    className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                  />
+                </div>
+
+                {/* Author Email */}
+                <div>
+                  <label htmlFor="authorEmail" className="block text-sm font-medium text-gray-700 mb-1">
+                    Author`&apos;`s Email Address
+                  </label>
+                  <input
+                    type="email"
+                    id="authorEmail"
+                    name="authorEmail"
+                    value={data.authorEmail}
+                    onChange={handleChange}
+                    pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                    title="Please enter a valid email address"
+                    className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                  />
+                  {emailError && (
+                    <p className="text-sm text-red-500">{emailError}</p>
+                  )}
+                </div>
+              </div>
+              <div className="mt-4 flex justify-end">
                 <button
                   type="button"
                   onClick={addAuthor}
-                  className="mt-2 rounded bg-blue-600 px-4 py-2 text-white"
+                  className="inline-flex items-center justify-center px-5 py-2.5 bg-teal-600 hover:bg-teal-700 rounded-md text-white font-medium shadow-sm transition-colors"
                 >
                   Add Author
                 </button>
               </div>
             </div>
-
-            <div className="flex flex-wrap">
-              <div className="w-full px-2 md:w-1/2">
-                <label className="mb-1 block">Author Name</label>
-                <input
-                  type="text"
-                  name="authorName"
-                  value={data.authorName}
-                  onChange={handleChange}
-                  className="w-full rounded border border-gray-300 p-2 text-gray-700"
-                />
-              </div>
-
-              <div className="w-full px-2 md:w-1/2">
-                <label className="mb-1 block">Author&apos;s Email Address</label>
-                <input
-                  type="email"
-                  name="authorEmail"
-                  value={data.authorEmail}
-                  onChange={handleChange}
-                  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
-                  title="Please enter a valid email address"
-                  className="w-full rounded border border-gray-300 p-2 text-gray-700"
-                />
-                {emailError && (
-                  <p className="text-sm text-red-500">{emailError}</p>
-                )}
-              </div>
+            <div className="mt-6">
+              {data.authorsList.length > 0 ? (
+                <ul className="space-y-4">
+                  {data.authorsList.map((author, index) => (
+                    <li key={index} className="flex items-center justify-between bg-gray-100 rounded-md px-4 py-3">
+                      <div>
+                        <p className="text-gray-800 font-medium">{author.name}</p>
+                        <p className="text-gray-500">{author.email}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => removeAuthor(index)}
+                        className="inline-flex items-center justify-center px-3 py-1.5 bg-red-600 hover:bg-red-700 rounded-md text-white font-medium shadow-sm transition-colors"
+                      >
+                        Remove
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-gray-500">No authors added yet.</p>
+              )}
             </div>
           </div>
-        </div>
 
-        <div className="mt-6 flex justify-center">
-          <button
-            type="submit"
-            className="rounded bg-green-500 px-12 py-2 text-lg text-white"
-          >
-            Save
-          </button>
-        </div>
-      </form>
+          {/* Submit Button */}
+          <div className="px-6 py-5 border-t border-gray-200">
+            <div className="flex justify-center">
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center px-12 py-3 bg-teal-600 hover:bg-teal-700 rounded-md text-white font-medium shadow-sm transition-colors"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
       <ToastContainer />
     </div>
   );

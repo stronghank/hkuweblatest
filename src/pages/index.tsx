@@ -30,7 +30,7 @@ const Index = () => {
   };
 
   const handleJoinCollaboration = () => {
-    signIn(undefined, { callbackUrl: "/hkuwebcatalog" });
+    router.push("/contact");
   };
 
   return (

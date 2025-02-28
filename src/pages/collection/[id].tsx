@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import ErrorPage from "@/components/ErrorPage";
+import ErrorPage from "../error";
 import { useRouter } from "next/router";
 import Button from "@/components/Button";
 
@@ -120,7 +120,7 @@ const DetailedPage: React.FC<DetailedPageProps> = () => {
           </div>
       </div>
     ) : (
-      <ErrorPage errorMsg={`failed to load data on item: ${id}`} />
+      <ErrorPage statusCode={404} />
     )
   );
 };

@@ -2,7 +2,7 @@ import { signIn, useSession } from "next-auth/react";
 import { ComponentType, useEffect } from "react";
 import { useRouter } from "next/router";
 import { Role } from "@/pages/api/auth/[...nextauth]";
-import AccessDenied from "./AccessDenied";
+import ErrorPage from "@/pages/error";
 
 
 export default function WithAuth<T extends object>(
@@ -28,12 +28,6 @@ export default function WithAuth<T extends object>(
       return allowedRoles.some((role) => userRole.includes(role));
     }
 
-    useEffect(() => {
-      if (status === "unauthenticated" && allowedRoles.length > 0) {
-        signIn();
-      }
-    }, [session, status]);
-
     if (status === "loading") {
       return (
         <div className="flex-1 text-white text-center">
@@ -45,19 +39,13 @@ export default function WithAuth<T extends object>(
 
     if (status === "unauthenticated" && allowedRoles.length > 0) {
       return (
-        <div className="flex-1 text-white text-center">
-          <h1>Authentication Required</h1>
-          <h4>
-            You need to be logged in to view this page.
-            Redirecting to login...
-          </h4>
-        </div>
+        <ErrorPage errorCode="unauthorized" />
       );
     }
 
     if (status === "authenticated" && !hasRequiredRole()) {
       return (
-        <AccessDenied />
+        <ErrorPage errorCode="forbidden" />
       );
     }
 
