@@ -62,14 +62,7 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
   const [departments, setDepartments] = useState<Department[]>([]);
   const { data: session, status } = useSession();
   const router = useRouter();
-  
-  useEffect(() => {
-    if (status === "unauthenticated") {
-      router.push("/auth/login");
-    } else if (status === "authenticated" && !session?.user?.isAdmin) {
-      router.push("/auth/access-denied");
-    }
-  }, [router, session, status]);
+
 
   useEffect(() => {
     const fetchDepartments = async () => {
@@ -228,14 +221,6 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
       toast.error("Error while saving data. Please check your connection."); // Show error notification
     }
   };
-
-  if (status === "loading") {
-    return <div className="mx-auto max-w-5xl p-6 text-white">Loading...</div>;
-  }
-  
-  if (status === "unauthenticated" || !session?.user?.isAdmin) {
-    return null;
-  }
   
   return (
     <div className="mx-auto max-w-5xl p-6 text-white">

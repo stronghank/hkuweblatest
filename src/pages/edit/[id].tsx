@@ -1,7 +1,6 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import EditSource from "@/components/EditSource";
-import Banner from "@/components/Banner";
 
 const Edit = () => {
   const router = useRouter();
@@ -19,7 +18,6 @@ const Edit = () => {
   return (
     <div className="container mx-auto bg-teal-700 p-6 text-gray-700">
       <div className="flex-1 bg-teal-700">
-        <Banner />
         {colId !== null ? <EditSource id={colId} /> : <p>Loading...</p>}
       </div>
     </div>

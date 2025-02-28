@@ -115,7 +115,7 @@ const DataPage: React.FC = () => {
   };
 
   return (
-    <div className="container mx-auto bg-gray-50 p-6 text-gray-700">
+    <div className="mx-auto bg-gray-50 p-6 text-gray-700">
       <h1 className="mb-4 text-4xl font-bold text-gray-800">
         Library Collection
       </h1>
