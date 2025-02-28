@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import WithAuth from '@/components/hoc/WithAuth';
+import WithAuth from '@/components/WithAuth';
 import { signIn } from 'next-auth/react';
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';

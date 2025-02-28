@@ -2,7 +2,7 @@ import { signIn, useSession } from "next-auth/react";
 import { ComponentType, useEffect } from "react";
 import { useRouter } from "next/router";
 import { Role } from "@/pages/api/auth/[...nextauth]";
-import AccessDenied from "../AccessDenied";
+import AccessDenied from "./AccessDenied";
 
 
 export default function WithAuth<T extends object>(
