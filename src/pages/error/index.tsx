@@ -71,15 +71,19 @@ const ErrorPage: React.FC<ErrorProps> = ({
     const queryErrorCode = router.query.code as string;
     const code = errorCode || queryErrorCode || "default";
     
+    const queryMessage = router.query.message as string;
+    const queryTitle = router.query.title as string;
+    const queryStatusCode = Number(router.query.status);
+
     // Get the error type or default if not found
     const errorType = errorTypes[code as keyof typeof errorTypes] || errorTypes.default;
     
     // Use custom message/title if provided
     setError({
       ...errorType,
-      title: customTitle || errorType.title,
-      message: customMessage || errorType.message,
-      statusCode: statusCode || errorType.statusCode
+      title: customTitle || queryTitle || errorType.title,
+      message: customMessage || queryMessage || errorType.message,
+      statusCode: statusCode || queryStatusCode || errorType.statusCode
     });
     
     // Set the countdown for auto-redirect

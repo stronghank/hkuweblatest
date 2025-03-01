@@ -13,7 +13,7 @@ const ActiveFilters: React.FC<ActiveFiltersProps> = ({ filters, removeFilter, cl
   if (!hasActiveFilters) return null;
 
   return (
-    <div className="mt-4 flex flex-wrap gap-4 px-4">
+    <div className="my-4 flex flex-wrap gap-4 px-4">
       {Object.entries(filters).map(([key, value]) => {
         if (!value) return null;
         return (

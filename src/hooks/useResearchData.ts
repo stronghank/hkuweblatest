@@ -1,4 +1,6 @@
 import { FilterValues, ResearchData } from '@/types/collection';
+import { handleError } from '@/utils/errorHandler';
+import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
 export const useResearchData = (initialSearchTerm: string = '') => {

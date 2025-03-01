@@ -2,6 +2,8 @@ import WithAuth from "@/components/WithAuth";
 import { useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
+import FAQItem from "@/components/guide/FAQItem";
+import RecommendationTip from "@/components/guide/RecommendationTip";
 
 const UsefulGuide = () => {
   const [activeTab, setActiveTab] = useState<string>('researcher');
@@ -298,43 +300,11 @@ const UsefulGuide = () => {
           <h2 className="text-2xl font-bold text-gray-800 mb-6">Frequently Asked Questions for Researchers</h2>
           <div className="space-y-4">
             {researcherFaqs.map((faq, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden">
-                <button
-                  className="w-full px-6 py-4 text-left focus:outline-none"
-                  onClick={() => setFaqIndex(faqIndex === index ? null : index)}
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-medium text-gray-800">{faq.question}</h3>
-                    <div className={`transition-transform duration-200 ${faqIndex === index ? 'rotate-180 transform' : ''}`}>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </div>
-                  </div>
-                </button>
-                <div className={`transition-all duration-200 ease-in-out ${faqIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
-                  <div className="px-6 pb-4 text-gray-600 bg-gray-50 border-t border-gray-100">
-                    <p className="pt-4">{faq.answer}</p>
-                  </div>
-                </div>
-              </div>
+              <FAQItem key={index} index={index} faq={faq} faqIndex={faqIndex} setFaqIndex={setFaqIndex} />
             ))}
           </div>
           
-          <div className="mt-8 bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
-            <div className="flex">
-              <div className="flex-shrink-0">
-                <svg className="h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2h-1V9z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div className="ml-3">
-                <p className="text-sm text-blue-800">
-                  Can&apos;t find what you&apos;re looking for? Please <Link href="/contact" className="font-medium underline">contact us</Link> for further assistance.
-                </p>
-              </div>
-            </div>
-          </div>
+          <RecommendationTip />
         </div>
       ),
     },
@@ -506,46 +476,14 @@ const UsefulGuide = () => {
           <h2 className="text-2xl font-bold text-gray-800 mb-6">Frequently Asked Questions for Administrators</h2>
           <div className="space-y-4">
             {adminFaqs.map((faq, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden">
-                <button
-                  className="w-full px-6 py-4 text-left focus:outline-none"
-                  onClick={() => setFaqIndex(faqIndex === index ? null : index)}
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-medium text-gray-800">{faq.question}</h3>
-                    <div className={`transition-transform duration-200 ${faqIndex === index ? 'rotate-180 transform' : ''}`}>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </div>
-                  </div>
-                </button>
-                <div className={`transition-all duration-200 ease-in-out ${faqIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
-                  <div className="px-6 pb-4 text-gray-600 bg-gray-50 border-t border-gray-100">
-                    <p className="pt-4">{faq.answer}</p>
-                  </div>
-                </div>
-              </div>
+              <FAQItem key={index} index={index} faq={faq} faqIndex={faqIndex} setFaqIndex={setFaqIndex} />
             ))}
           </div>
           
-          <div className="mt-8 bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
-            <div className="flex">
-              <div className="flex-shrink-0">
-                <svg className="h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2h-1V9z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div className="ml-3">
-                <p className="text-sm text-blue-800">
-                  Can&apos;t find what you&apos;re looking for? Please <Link href="/contact" className="font-medium underline">contact us</Link> for further assistance.
-                </p>
-              </div>
-            </div>
-          </div>
+          <RecommendationTip />
         </div>
       ),
-    },
+    },  
   };
 
   return (
