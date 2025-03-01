@@ -4,6 +4,7 @@ import Head from "next/head";
 import Link from "next/link";
 import FAQItem from "@/components/guide/FAQItem";
 import RecommendationTip from "@/components/guide/RecommendationTip";
+import VideoCard from "@/components/guide/VideoCard";
 
 const UsefulGuide = () => {
   const [activeTab, setActiveTab] = useState<string>('researcher');
@@ -131,77 +132,69 @@ const UsefulGuide = () => {
     },
   ];
 
+  const researcherTutorialVideoLinks = [
+    {
+      title: "Searching Datasets",
+      subtitle: "Learn how to find and filter data effectively",
+      description: "This tutorial demonstrates the advanced search features and filtering options available for finding relevant research data quickly.",
+      videoUrl: "path_to_your_video_1.mp4",
+      duration: "5:23",
+      updated: "Jan 2023",
+    },
+    {
+      title: "Data Management",
+      subtitle: "How to manage your research data properly",
+      description: "Learn best practices for organizing, documenting, and sharing your research data with colleagues and the broader scientific community.",
+      videoUrl: "path_to_your_video_2.mp4",
+      duration: "8:47",
+      updated: "Mar 2023",
+    },
+    {
+      title: "Citation & Attribution",
+      subtitle: "Properly cite and attribute research data",
+      description: "This tutorial covers how to correctly cite datasets in your publications and ensure proper attribution for data creators.",
+      videoUrl: "path_to_your_video_3.mp4",
+      duration: "4:15",
+      updated: "Feb 2023",
+    },
+  ]
+
+  const adminTutorialVideoLinks = [
+    {
+      title: "User Management",
+      subtitle: "Managing user accounts and permissions",
+      description: "Learn how to create, manage, and monitor user accounts, assign roles, and handle permission requests effectively.",
+      videoUrl: "path_to_your_video_4.mp4",
+      duration: "6:34",
+      updated: "May 2023",
+    },
+    {
+      title: "System Reports",
+      subtitle: "Generating and analyzing system reports",
+      description: "This tutorial demonstrates how to generate various system reports, interpret usage analytics, and export data for further analysis.",
+      videoUrl: "path_to_your_video_5.mp4",
+      duration: "5:48",
+      updated: "Mar 2023",
+    },
+    {
+      title: "Metadata Management",
+      subtitle: "Updating and maintaining dataset metadata",
+      description: "Learn how to edit metadata fields, update descriptions, and ensure accurate information for all datasets in the repository.",
+      videoUrl: "path_to_your_video_6.mp4",
+      duration: "7:12",
+      updated: "Apr 2023",
+    },
+  ]
+
   const content: Record<string, Record<string, JSX.Element>> = {
     researcher: {
       tutorialVideos: (
         <div>
           <h2 className="text-2xl font-bold text-gray-800 mb-6">Tutorial Videos for Researchers</h2>
           <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div className="overflow-hidden rounded-lg shadow-md bg-white">
-              <div className="px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 ">
-                <h3 className="font-bold text-lg">Searching Datasets</h3>
-                <p className="text-sm opacity-80">Learn how to find and filter data effectively</p>
-              </div>
-              <div className="p-6">
-                <div className="aspect-w-16 aspect-h-9 bg-gray-100 rounded-lg overflow-hidden">
-                  <video controls className="w-full h-full object-cover">
-                    <source src="path_to_your_video_1.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-                <p className="mt-4 text-sm text-gray-600">
-                  This tutorial demonstrates the advanced search features and filtering options available for finding relevant research data quickly.
-                </p>
-                <div className="mt-4 flex items-center">
-                  <span className="text-xs text-gray-500 mr-4">Duration: 5:23</span>
-                  <span className="text-xs bg-teal-100 text-teal-800 px-2 py-1 rounded">Updated: Jan 2023</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="overflow-hidden rounded-lg shadow-md bg-white">
-              <div className="px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 ">
-                <h3 className="font-bold text-lg">Data Management</h3>
-                <p className="text-sm opacity-80">How to manage your research data properly</p>
-              </div>
-              <div className="p-6">
-                <div className="aspect-w-16 aspect-h-9 bg-gray-100 rounded-lg overflow-hidden">
-                  <video controls className="w-full h-full object-cover">
-                    <source src="path_to_your_video_2.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-                <p className="mt-4 text-sm text-gray-600">
-                  Learn best practices for organizing, documenting, and sharing your research data with colleagues and the broader scientific community.
-                </p>
-                <div className="mt-4 flex items-center">
-                  <span className="text-xs text-gray-500 mr-4">Duration: 8:47</span>
-                  <span className="text-xs bg-teal-100 text-teal-800 px-2 py-1 rounded">Updated: Mar 2023</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="overflow-hidden rounded-lg shadow-md bg-white">
-              <div className="px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 ">
-                <h3 className="font-bold text-lg">Citation & Attribution</h3>
-                <p className="text-sm opacity-80">Properly cite and attribute research data</p>
-              </div>
-              <div className="p-6">
-                <div className="aspect-w-16 aspect-h-9 bg-gray-100 rounded-lg overflow-hidden">
-                  <video controls className="w-full h-full object-cover">
-                    <source src="path_to_your_video_3.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-                <p className="mt-4 text-sm text-gray-600">
-                  This tutorial covers how to correctly cite datasets in your publications and ensure proper attribution for data creators.
-                </p>
-                <div className="mt-4 flex items-center">
-                  <span className="text-xs text-gray-500 mr-4">Duration: 4:15</span>
-                  <span className="text-xs bg-teal-100 text-teal-800 px-2 py-1 rounded">Updated: Feb 2023</span>
-                </div>
-              </div>
-            </div>
+            {researcherTutorialVideoLinks.map((video, index) => (
+              <VideoCard key={index} {...video} />
+            ))}
           </div>
         </div>
       ),
@@ -313,71 +306,9 @@ const UsefulGuide = () => {
         <div>
           <h2 className="text-2xl font-bold text-gray-800 mb-6">Tutorial Videos for Administrators</h2>
           <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div className="overflow-hidden rounded-lg shadow-md bg-white">
-              <div className="px-8 py-4 bg-gradient-to-r from-purple-500 to-indigo-600 ">
-                <h3 className="font-bold text-lg">System Administration</h3>
-                <p className="text-sm opacity-80">Learn key administrative functions</p>
-              </div>
-              <div className="p-6">
-                <div className="aspect-w-16 aspect-h-9 bg-gray-100 rounded-lg overflow-hidden">
-                  <video controls className="w-full h-full object-cover">
-                    <source src="path_to_admin_video_1.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-                <p className="mt-4 text-sm text-gray-600">
-                  This video walks through the main administrative functions available to system administrators, including user management and permission settings.
-                </p>
-                <div className="mt-4 flex items-center">
-                  <span className="text-xs text-gray-500 mr-4">Duration: 7:12</span>
-                  <span className="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded">Updated: Apr 2023</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="overflow-hidden rounded-lg shadow-md bg-white">
-              <div className="px-8 py-4 bg-gradient-to-r from-purple-500 to-indigo-600 ">
-                <h3 className="font-bold text-lg">User Management</h3>
-                <p className="text-sm opacity-80">Managing user accounts and permissions</p>
-              </div>
-              <div className="p-6">
-                <div className="aspect-w-16 aspect-h-9 bg-gray-100 rounded-lg overflow-hidden">
-                  <video controls className="w-full h-full object-cover">
-                    <source src="path_to_admin_video_2.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-                <p className="mt-4 text-sm text-gray-600">
-                  Learn how to create, manage, and monitor user accounts, assign roles, and handle permission requests effectively.
-                </p>
-                <div className="mt-4 flex items-center">
-                  <span className="text-xs text-gray-500 mr-4">Duration: 6:34</span>
-                  <span className="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded">Updated: May 2023</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="overflow-hidden rounded-lg shadow-md bg-white">
-              <div className="px-8 py-4 bg-gradient-to-r from-purple-500 to-indigo-600 ">
-                <h3 className="font-bold text-lg">System Reports</h3>
-                <p className="text-sm opacity-80">Generating and analyzing system reports</p>
-              </div>
-              <div className="p-6">
-                <div className="aspect-w-16 aspect-h-9 bg-gray-100 rounded-lg overflow-hidden">
-                  <video controls className="w-full h-full object-cover">
-                    <source src="path_to_admin_video_3.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-                <p className="mt-4 text-sm text-gray-600">
-                  This tutorial demonstrates how to generate various system reports, interpret usage analytics, and export data for further analysis.
-                </p>
-                <div className="mt-4 flex items-center">
-                  <span className="text-xs text-gray-500 mr-4">Duration: 5:48</span>
-                  <span className="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded">Updated: Mar 2023</span>
-                </div>
-              </div>
-            </div>
+            {adminTutorialVideoLinks.map((video, index) => (
+              <VideoCard key={index} {...video} />
+            ))}
           </div>
         </div>
       ),
