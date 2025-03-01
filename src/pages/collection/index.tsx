@@ -6,6 +6,7 @@ import { capitalizeTitle } from "@/utils/utils";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useSearchParams } from "next/navigation";
+import _ from "lodash";
 
 interface ResearchData {
   Id: number;
@@ -21,7 +22,6 @@ interface ResearchData {
 
 const LibraryCollection: React.FC = () => {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const [data, setData] = useState<ResearchData[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -67,6 +67,15 @@ const LibraryCollection: React.FC = () => {
     };
     fetchData();
   }, []);
+
+  const hasActiveFilters = () => {
+    return Object.values(filters).some((value) => value !== "");
+  }
+
+  const removeFilter = (key: keyof typeof filters) => {
+    setFilters((prev) => ({ ...prev, [key]: "" }));
+    setCurrentPage(1);
+  }
 
   const filteredData = data.filter((item) => {
     const includesIgnoreCase = (field: any, searchValue: string) => {
@@ -434,6 +443,28 @@ const LibraryCollection: React.FC = () => {
             <p className="mt-4 text-lg text-gray-500">
               No results match your search criteria.
             </p>
+            {
+              hasActiveFilters() &&
+                <div className="mt-4 flex flex-wrap gap-4 px-4">
+                  {Object.entries(filters).map(([key, value]) => {
+                    if (!value) return null;
+                    return (
+                      <div key={key} className="flex items-center bg-teal-50 border border-teal-200 rounded-full px-3 py-1 text-sm text-teal-800">
+                        <span className="mr-1 font-medium capitalize">{key}:</span>
+                        <span>{value}</span>
+                        <button
+                          onClick={() => removeFilter(key as keyof typeof filters)}
+                          className="ml-2 text-teal-600 hover:text-teal-800"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                          </svg>
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>   
+            }
             <button
               onClick={() => {
                 setSearchTerm("");
