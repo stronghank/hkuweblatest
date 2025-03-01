@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router';
 import WithAuth from '@/components/WithAuth';
 import { signIn } from 'next-auth/react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Button from '@/components/Button';
 
@@ -9,6 +9,7 @@ const Index = () => {
   const router = useRouter();
   const parallaxRef = useRef<HTMLDivElement>(null);
   const parallaxEfficiency = 0.5; // parallax effect efficiency [0 - 1]
+  const [searchTerm, setSearchTerm] = useState('');
 
   // 处理视差滚动效果
   useEffect(() => {
@@ -32,6 +33,17 @@ const Index = () => {
   const handleJoinCollaboration = () => {
     router.push("/contact");
   };
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(e.target.value);
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      router.push(`/collection?search=${encodeURIComponent(searchTerm)}`);    
+    }
+  }
 
   return (
     <div className="landing-page">
@@ -148,8 +160,14 @@ const Index = () => {
               type="text" 
               placeholder="Search datasets by keyword, PI, or department..." 
               className="text-xs sm:text-base w-full py-4 px-6 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent shadow-md"
+              onChange={handleSearchChange}
+              onKeyDown={handleKeyDown}
+              value={searchTerm}
             />
-            <button className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-teal-600 hover:bg-teal-700 text-white text-sm sm:text-base font-medium py-2 px-2 sm:px-6 rounded-full transition duration-300">
+            <button 
+              className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-teal-600 hover:bg-teal-700 text-white text-sm sm:text-base font-medium py-2 px-2 sm:px-6 rounded-full transition duration-300"
+              onClick={() => router.push(`/collection?search=${encodeURIComponent(searchTerm)}`)}
+            >
               Search
             </button>
           </div>
