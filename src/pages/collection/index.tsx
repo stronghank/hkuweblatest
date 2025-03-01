@@ -2,6 +2,8 @@ import WithAuth from "@/components/WithAuth";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Role } from "../api/auth/[...nextauth]";
+import { capitalizeTitle } from "@/utils/utils";
+import { useSession } from "next-auth/react";
 
 interface ResearchData {
   Id: number;
@@ -30,8 +32,16 @@ const LibraryCollection: React.FC = () => {
     principalInvestigator: "",
     pidDepartment: "",
   });
-
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+  // New state for selected items and deletion
+  const [selectedItems, setSelectedItems] = useState<number[]>([]);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  
+  // Get user session to check role
+  const { data: session } = useSession();
+  const isAdmin = session?.user?.roles.includes(Role.LibraryAdmin) || session?.user?.roles.includes(Role.SystemAdmin);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -51,46 +61,35 @@ const LibraryCollection: React.FC = () => {
   }, []);
 
   const filteredData = data.filter((item) => {
-    return (
-      (item.Title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (item.DataSource &&
-          item.DataSource.toLowerCase().includes(searchTerm.toLowerCase())) ||
-        item.Journal.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (item.Year && item.Year.toString().includes(searchTerm)) ||
-        (item.SampleSize &&
-          item.SampleSize.toLowerCase().includes(searchTerm.toLowerCase())) ||
-        (item.PrincipalInvestigator &&
-          item.PrincipalInvestigator.toLowerCase().includes(
-            searchTerm.toLowerCase()
-          )) ||
-        item.PIDepartment.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        searchTerm === "") &&
-      (item.Title.toLowerCase().includes(filters.title.toLowerCase()) ||
-        filters.title === "") &&
-      ((item.DataSource &&
-        item.DataSource.toLowerCase().includes(
-          filters.dataSource.toLowerCase()
-        )) ||
-        filters.dataSource === "") &&
-      (item.Journal.toLowerCase().includes(filters.journal.toLowerCase()) ||
-        filters.journal === "") &&
-      ((item.Year && item.Year.toString().includes(filters.year)) ||
-        filters.year === "") &&
-      ((item.SampleSize &&
-        item.SampleSize.toLowerCase().includes(
-          filters.sampleSize.toLowerCase()
-        )) ||
-        filters.sampleSize === "") &&
-      ((item.PrincipalInvestigator &&
-        item.PrincipalInvestigator.toLowerCase().includes(
-          filters.principalInvestigator.toLowerCase()
-        )) ||
-        filters.principalInvestigator === "") &&
-      (item.PIDepartment.toLowerCase().includes(
-        filters.pidDepartment.toLowerCase()
-      ) ||
-        filters.pidDepartment === "")
-    );
+    const includesIgnoreCase = (field: any, searchValue: string) => {
+      if (searchValue === "") return true;
+      if (field === null || field === undefined) return false;
+
+      const fieldStr = typeof field === "number" ? field.toString() : field.toLowerCase();
+      return fieldStr.includes(searchValue.toLowerCase());
+    }
+
+    const matchesSearchTerm = searchTerm === "" || [
+      item.Title,
+      item.DataSource,
+      item.Journal,
+      item.Year,
+      item.SampleSize,
+      item.PrincipalInvestigator,
+      item.PIDepartment
+    ].some((field) => includesIgnoreCase(field, searchTerm));
+
+    const matchesTitle =includesIgnoreCase(item.Title, filters.title);
+    const matchesDataSource = includesIgnoreCase(item.DataSource, filters.dataSource);
+    const matchesJournal = includesIgnoreCase(item.Journal, filters.journal);
+    const matchesYear = includesIgnoreCase(item.Year, filters.year);
+    const matchesSampleSize = includesIgnoreCase(item.SampleSize, filters.sampleSize);
+    const matchesPI = includesIgnoreCase(item.PrincipalInvestigator, filters.principalInvestigator);
+    const matchesDepartment = includesIgnoreCase(item.PIDepartment, filters.pidDepartment);
+
+    return matchesSearchTerm && matchesTitle && matchesDataSource && 
+            matchesJournal && matchesYear && matchesSampleSize && 
+            matchesPI && matchesDepartment;
   });
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -120,6 +119,66 @@ const LibraryCollection: React.FC = () => {
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
     setCurrentPage(1);
+  };
+
+  // Handle checkbox selection
+  const handleSelectItem = (id: number) => {
+    setSelectedItems(prev => 
+      prev.includes(id) 
+        ? prev.filter(itemId => itemId !== id) 
+        : [...prev, id]
+    );
+  };
+
+  // Select all visible items on current page
+  const handleSelectAllOnPage = () => {
+    const currentIds = currentData.map(item => item.Id);
+    
+    if (currentIds.every(id => selectedItems.includes(id))) {
+      // If all are selected, deselect all
+      setSelectedItems(prev => prev.filter(id => !currentIds.includes(id)));
+    } else {
+      // Otherwise select all
+      const newSelectedItems = [...selectedItems];
+      currentIds.forEach(id => {
+        if (!newSelectedItems.includes(id)) {
+          newSelectedItems.push(id);
+        }
+      });
+      setSelectedItems(newSelectedItems);
+    }
+  };
+
+  // Delete selected items
+  const handleDeleteSelected = async () => {
+    if (selectedItems.length === 0) return;
+    
+    setIsDeleting(true);
+    setDeleteError(null);
+    
+    try {
+      const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
+      const response = await fetch(`${subPath}/api/collection/batch-delete`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ids: selectedItems }),
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to delete selected items');
+      }
+      
+      // Remove deleted items from the data
+      setData(prev => prev.filter(item => !selectedItems.includes(item.Id)));
+      setSelectedItems([]);
+      setIsDeleteModalOpen(false);
+    } catch (err) {
+      setDeleteError(err instanceof Error ? err.message : "An error occurred during deletion");
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
@@ -239,9 +298,24 @@ const LibraryCollection: React.FC = () => {
       <div className="bg-white rounded-xl shadow-md p-6">
         <div className="mb-4 flex justify-between items-center">
           <h2 className="text-xl font-semibold text-gray-800">Results</h2>
-          <span className="text-gray-500 text-sm">
-            {filteredData.length} {filteredData.length === 1 ? 'entry' : 'entries'} found
-          </span>
+          <div className="flex items-center">
+            <span className="text-gray-500 text-sm mr-4">
+              {filteredData.length} {filteredData.length === 1 ? 'entry' : 'entries'} found
+            </span>
+            
+            {/* Delete Button for admins */}
+            {isAdmin && selectedItems.length > 0 && (
+              <button 
+                onClick={() => setIsDeleteModalOpen(true)}
+                className="ml-2 bg-red-600 hover:bg-red-700 text-white py-1 px-3 rounded-md text-sm flex items-center"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                Delete Selected ({selectedItems.length})
+              </button>
+            )}
+          </div>
         </div>
 
         {error && (
@@ -280,6 +354,16 @@ const LibraryCollection: React.FC = () => {
               <table className="min-w-full rounded-lg border-collapse">
                 <thead>
                   <tr className="bg-gray-100 text-left text-gray-700">
+                    {isAdmin && (
+                      <th className="p-3 w-12">
+                        <input 
+                          type="checkbox" 
+                          checked={currentData.length > 0 && currentData.every(item => selectedItems.includes(item.Id))}
+                          onChange={handleSelectAllOnPage}
+                          className="rounded text-teal-600 focus:ring-teal-500 h-4 w-4 cursor-pointer"
+                        />
+                      </th>
+                    )}
                     <th className="p-3 font-semibold">Title</th>
                     <th className="p-3 font-semibold">Journal</th>
                     <th className="p-3 font-semibold">Year</th>
@@ -291,8 +375,18 @@ const LibraryCollection: React.FC = () => {
                 <tbody className="divide-y divide-gray-200">
                   {currentData.map((item, index) => (
                     <tr key={index} className="hover:bg-gray-50 transition">
+                      {isAdmin && (
+                        <td className="p-3">
+                          <input 
+                            type="checkbox" 
+                            checked={selectedItems.includes(item.Id)} 
+                            onChange={() => handleSelectItem(item.Id)}
+                            className="rounded text-teal-600 focus:ring-teal-500 h-4 w-4 cursor-pointer"
+                          />
+                        </td>
+                      )}
                       <td className="p-3 text-gray-800">
-                        {item.Title.charAt(0).toUpperCase() + item.Title.slice(1).toLowerCase()}
+                        {capitalizeTitle(item.Title)}
                       </td>
                       <td className="p-3 text-gray-800">{item.Journal}</td>
                       <td className="p-3 text-gray-800">{item.Year}</td>
@@ -384,6 +478,51 @@ const LibraryCollection: React.FC = () => {
           </>
         )}
       </div>
+
+      {/* Delete Confirmation Modal */}
+      {isDeleteModalOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full">
+            <h3 className="text-xl font-bold text-gray-800 mb-4">Confirm Deletion</h3>
+            <p className="text-gray-600 mb-6">
+              Are you sure you want to delete {selectedItems.length} selected {selectedItems.length === 1 ? 'item' : 'items'}? This action cannot be undone.
+            </p>
+            
+            {deleteError && (
+              <div className="p-3 mb-4 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+                {deleteError}
+              </div>
+            )}
+            
+            <div className="flex justify-end space-x-3">
+              <button
+                onClick={() => setIsDeleteModalOpen(false)}
+                className="px-4 py-2 text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md transition"
+                disabled={isDeleting}
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleDeleteSelected}
+                className="px-4 py-2 text-white bg-red-600 hover:bg-red-700 rounded-md transition flex items-center"
+                disabled={isDeleting}
+              >
+                {isDeleting ? (
+                  <>
+                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Deleting...
+                  </>
+                ) : (
+                  "Delete"
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ErrorPage from "../error";
 import { useRouter } from "next/router";
 import Button from "@/components/Button";
+import { capitalizeTitle } from "@/utils/utils";
 
 // Define the data structure type
 interface ResearchData {
@@ -54,7 +55,7 @@ const DetailedPage: React.FC<DetailedPageProps> = () => {
     data ? (
       <div className="px-32 py-8 mx-auto border border-gray-300 bg-white text-gray-700 shadow-md">
           <div className="mb-8 text-center">
-            <h1 className="text-3xl font-bold">{data.Title}</h1>
+            <h1 className="text-3xl font-bold">{capitalizeTitle(data.Title)}</h1>
           </div>
 
           <div className="mb-4 text-gray-700 flex flex-col gap-2">
