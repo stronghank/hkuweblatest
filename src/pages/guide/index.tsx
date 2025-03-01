@@ -431,7 +431,7 @@ const UsefulGuide = () => {
           {mainTabs.map((tab) => (
             <button
               key={tab.value}
-              aria-selected={activeTab === tab.value}
+              aria-pressed={activeTab === tab.value}
               className={`px-4 py-2 rounded-md hover:text-teal-200 transition-colors duration-200 ${
                 activeTab === tab.value ? 'border-b-2 border-teal-200' : ''
               }`}
@@ -453,7 +453,7 @@ const UsefulGuide = () => {
           {subTabs[activeTab]?.map((subTab) => (
             <button
               key={subTab.value}
-              aria-selected={activeSubTab === subTab.value}
+              aria-pressed={activeSubTab === subTab.value}
               className={`px-4 py-2 rounded-md hover:text-teal-200 transition-colors duration-200 ${
                 activeSubTab === subTab.value ? 'border-b-2 border-teal-200' : ''
               }`}
