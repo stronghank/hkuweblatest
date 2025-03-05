@@ -10,7 +10,7 @@ export default function Navbar() {
   const router = useRouter();
 
   const handleLogin = async () => {
-    await signIn(undefined, { callbackUrl: "/hkuwebcatalog" });
+    router.push("/auth/login");
   };
 
   const handleLogout = async () => {

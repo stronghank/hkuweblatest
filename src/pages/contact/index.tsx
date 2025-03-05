@@ -126,13 +126,13 @@ const Contact = () => {
                       </div>
                       <div>
                         <h3 className="text-lg font-semibold text-gray-800">Office Hours</h3>
-                        <p className="text-gray-600 mt-2">Monday - Friday<br />9:00 AM - 5:00 PM</p>
+                        <p className="text-gray-600 mt-2">Monday - Friday<br />9:00 AM - 5:45 PM</p>
                       </div>
                     </div>
                   </div>
                 </div>
                 
-                {/* Social Media Links */}
+                {/* Social Media Links 
                 <div className="bg-gray-50 px-6 py-4">
                   <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-3">Connect with us</h3>
                   <div className="flex space-x-4">
@@ -155,10 +155,10 @@ const Contact = () => {
                       </svg>
                     </a>
                   </div>
-                </div>
+                </div>*/}
               </div>
               
-              {/* Map */}
+              {/* Map 
               <div className="mt-6 bg-white rounded-lg shadow-md overflow-hidden">
                 <div className="aspect-w-16 aspect-h-9">
                   <iframe 
@@ -170,11 +170,12 @@ const Contact = () => {
                     title="HKU Medical Faculty Location"
                   ></iframe>
                 </div>
-              </div>
+              </div>*/}
             </div>
             
-            {/* Contact Form */}
+            
             <div className="lg:col-span-2">
+              {/* Contact Form 
               <div className="bg-white rounded-lg shadow-md p-8">
                 <h2 className="text-2xl font-bold text-gray-800 mb-6">Get in Touch</h2>
                 
@@ -279,7 +280,7 @@ const Contact = () => {
                     </button>
                   </div>
                 </form>
-              </div>
+              </div>*/}
               
               {/* FAQs Section */}
               <div className="mt-8 bg-white rounded-lg shadow-md p-8">
