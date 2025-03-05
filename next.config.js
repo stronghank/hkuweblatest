@@ -14,7 +14,7 @@ const nextConfig = {
       {
         source: '/callback/:path*',
         destination: '/api/auth/callback/:path*',
-      },
+      }/*,
       {
         source: "/api/auth/:path*",
         destination: "/api/auth/:path*",
@@ -22,7 +22,7 @@ const nextConfig = {
       {
         source: "/hkuwebcatalog/api/auth/:path*",
         destination: "/api/auth/:path*",
-      },
+      },*/
     ];
   },
 };
