@@ -12,6 +12,10 @@ const nextConfig = {
   async rewrites() {
     return [
       {
+        source: '/callback/:path*',
+        destination: '/api/auth/callback/:path*',
+      },
+      {
         source: "/api/auth/:path*",
         destination: "/api/auth/:path*",
       },
