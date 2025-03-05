@@ -5,7 +5,7 @@ import { signIn } from "next-auth/react";
 export default function SignIn() {
     useEffect(() => {
         signIn("keycloak", {
-            callbackUrl: "/hkuwebcatalog/collection"
+            callbackUrl: "/hkuwebcatalog"
         });
     }, []);
 
