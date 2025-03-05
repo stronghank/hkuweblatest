@@ -22,7 +22,11 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    setIsLoggedIn(status === "authenticated");
+    if (status === "unauthenticated") {
+      setIsLoggedIn(false);;
+    }else{
+      setIsLoggedIn(true);
+    }
   }, [status]);
 
   const isActivePage = (path: string) => router.pathname === path;
