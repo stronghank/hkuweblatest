@@ -17,17 +17,16 @@ export default function SignIn() {
     e.preventDefault();
     setError("");
     setIsLoading(true);
-    
+
     console.log("username: ", username);
     console.log("password: ", password);
 
     try {
-
       const result = await signIn("credentials", {
         username,
         password,
         redirect: false,
-        callbackUrl: (callbackUrl as string) || "/hkubwebcatalog"
+        callbackUrl: (callbackUrl as string) || "/hkubwebcatalog",
       });
 
       console.log("SignIn result:", result); // 添加调试日志

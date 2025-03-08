@@ -46,7 +46,7 @@ const SourceManagement = () => {
     const fetchDepartments = async () => {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/department`
+          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/department`,
         ); // Adjust the API endpoint as needed
         if (!response.ok) {
           throw new Error("Network response was not ok");
@@ -83,7 +83,7 @@ const SourceManagement = () => {
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     setData((prevData) => ({
@@ -146,7 +146,7 @@ const SourceManagement = () => {
             doi: data.doi,
             authors: data.authorsList,
           }),
-        }
+        },
       );
 
       if (response.ok) {
@@ -176,7 +176,7 @@ const SourceManagement = () => {
         console.error(
           "Failed to save data",
           response.status,
-          response.statusText
+          response.statusText,
         );
         toast.error("Failed to save data. Please try again."); // Show error message
       }
@@ -184,13 +184,13 @@ const SourceManagement = () => {
       console.error("Error while saving data:", error);
     }
   };
-  
+
   const removeAuthor = (index: number) => {
     const updatedAuthors = [...data.authorsList];
     updatedAuthors.splice(index, 1);
-    setData(prev => ({...prev, authorsList: updatedAuthors}));
+    setData((prev) => ({ ...prev, authorsList: updatedAuthors }));
   };
-  
+
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
@@ -198,16 +198,29 @@ const SourceManagement = () => {
         <div className="bg-white shadow rounded-lg mb-8 px-6 py-5">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-800">Add Research Data</h1>
-              <p className="text-gray-500 mt-1">Submit new research data to the database</p>
+              <h1 className="text-2xl font-bold text-gray-800">
+                Add Research Data
+              </h1>
+              <p className="text-gray-500 mt-1">
+                Submit new research data to the database
+              </p>
             </div>
             <button
               type="button"
               className="mt-4 md:mt-0 inline-flex items-center justify-center px-5 py-2.5 bg-teal-600 hover:bg-teal-700 rounded-md text-white font-medium shadow-sm transition-colors"
               onClick={() => router.push("/collection")}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5 mr-2"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
+                  clipRule="evenodd"
+                />
               </svg>
               Manage Sources
             </button>
@@ -215,10 +228,17 @@ const SourceManagement = () => {
         </div>
 
         {/* Main Form */}
-        <form onSubmit={handleSubmit} className="bg-white shadow rounded-lg overflow-hidden">
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white shadow rounded-lg overflow-hidden"
+        >
           <div className="px-6 py-5 border-b border-gray-200">
-            <h2 className="text-lg font-medium text-gray-800">Research Information</h2>
-            <p className="mt-1 text-sm text-gray-500">Fields marked with an asterisk (*) are required</p>
+            <h2 className="text-lg font-medium text-gray-800">
+              Research Information
+            </h2>
+            <p className="mt-1 text-sm text-gray-500">
+              Fields marked with an asterisk (*) are required
+            </p>
           </div>
 
           {/* Research Information Section */}
@@ -226,7 +246,10 @@ const SourceManagement = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Title */}
               <div className="col-span-2">
-                <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="title"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Title <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -239,11 +262,15 @@ const SourceManagement = () => {
                   required
                 />
               </div>
-              
+
               {/* Principal Investigator */}
               <div>
-                <label htmlFor="pi" className="block text-sm font-medium text-gray-700 mb-1">
-                  Principal Investigator (PI) <span className="text-red-500">*</span>
+                <label
+                  htmlFor="pi"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
+                  Principal Investigator (PI){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -258,7 +285,10 @@ const SourceManagement = () => {
 
               {/* PI Department */}
               <div>
-                <label htmlFor="piDep" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="piDep"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   PI Department <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -278,8 +308,17 @@ const SourceManagement = () => {
                     ))}
                   </select>
                   <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
-                    <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                    <svg
+                      className="h-5 w-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                        clipRule="evenodd"
+                      />
                     </svg>
                   </div>
                 </div>
@@ -287,7 +326,10 @@ const SourceManagement = () => {
 
               {/* Year */}
               <div>
-                <label htmlFor="year" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="year"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Year <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -307,7 +349,10 @@ const SourceManagement = () => {
 
               {/* Journal */}
               <div>
-                <label htmlFor="journal" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="journal"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Journal <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -323,7 +368,10 @@ const SourceManagement = () => {
 
               {/* Data Source */}
               <div>
-                <label htmlFor="dataSource" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="dataSource"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Data Source
                 </label>
                 <input
@@ -338,7 +386,10 @@ const SourceManagement = () => {
 
               {/* Sample Size */}
               <div>
-                <label htmlFor="sampleSize" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="sampleSize"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Sample Size
                 </label>
                 <input
@@ -353,7 +404,10 @@ const SourceManagement = () => {
 
               {/* Population */}
               <div>
-                <label htmlFor="population" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="population"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Population
                 </label>
                 <input
@@ -368,7 +422,10 @@ const SourceManagement = () => {
 
               {/* Index */}
               <div>
-                <label htmlFor="index" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="index"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Index
                 </label>
                 <input
@@ -383,7 +440,10 @@ const SourceManagement = () => {
 
               {/* PI Remarks */}
               <div>
-                <label htmlFor="piRemarks" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="piRemarks"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   PI Remarks
                 </label>
                 <input
@@ -398,7 +458,10 @@ const SourceManagement = () => {
 
               {/* DOI */}
               <div>
-                <label htmlFor="doi" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="doi"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   DOI
                 </label>
                 <input
@@ -413,7 +476,10 @@ const SourceManagement = () => {
 
               {/* Feasibility of Sharing */}
               <div>
-                <label htmlFor="remark" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="remark"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Feasibility of Sharing
                 </label>
                 <input
@@ -428,7 +494,10 @@ const SourceManagement = () => {
 
               {/* Abstract */}
               <div className="col-span-2">
-                <label htmlFor="abstract" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="abstract"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Abstract
                 </label>
                 <textarea
@@ -446,12 +515,17 @@ const SourceManagement = () => {
           {/* Authors Section */}
           <div className="px-6 py-5 border-t border-gray-200">
             <h2 className="text-lg font-medium text-gray-800">Authors</h2>
-            <p className="mt-1 text-sm text-gray-500">Add authors to the research data</p>
+            <p className="mt-1 text-sm text-gray-500">
+              Add authors to the research data
+            </p>
             <div className="mt-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Author Name */}
                 <div>
-                  <label htmlFor="authorName" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="authorName"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Author Name
                   </label>
                   <input
@@ -466,7 +540,10 @@ const SourceManagement = () => {
 
                 {/* Author Email */}
                 <div>
-                  <label htmlFor="authorEmail" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="authorEmail"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Author&apos;s Email Address
                   </label>
                   <input
@@ -498,9 +575,14 @@ const SourceManagement = () => {
               {data.authorsList.length > 0 ? (
                 <ul className="space-y-4">
                   {data.authorsList.map((author, index) => (
-                    <li key={index} className="flex items-center justify-between bg-gray-100 rounded-md px-4 py-3">
+                    <li
+                      key={index}
+                      className="flex items-center justify-between bg-gray-100 rounded-md px-4 py-3"
+                    >
                       <div>
-                        <p className="text-gray-800 font-medium">{author.name}</p>
+                        <p className="text-gray-800 font-medium">
+                          {author.name}
+                        </p>
                         <p className="text-gray-500">{author.email}</p>
                       </div>
                       <button
@@ -535,6 +617,9 @@ const SourceManagement = () => {
       <ToastContainer />
     </div>
   );
-}
+};
 
-export default WithAuth(SourceManagement, [Role.LibraryAdmin, Role.SystemAdmin]);
+export default WithAuth(SourceManagement, [
+  Role.LibraryAdmin,
+  Role.SystemAdmin,
+]);

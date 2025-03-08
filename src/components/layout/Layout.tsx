@@ -14,9 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <Meta title={AppConfig.title} description={AppConfig.description} />
       <Header />
       {/* 仅在非首页显示Banner */}
-      {!isHomePage && (
-        <Banner />
-      )}
+      {!isHomePage && <Banner />}
       {children}
       <Footer />
     </main>

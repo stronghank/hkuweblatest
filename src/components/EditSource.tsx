@@ -63,12 +63,11 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
   const { data: session, status } = useSession();
   const router = useRouter();
 
-
   useEffect(() => {
     const fetchDepartments = async () => {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/getDepartment`
+          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/getDepartment`,
         ); // Adjust the API endpoint as needed
         if (!response.ok) {
           throw new Error("Network response was not ok");
@@ -87,7 +86,7 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/getcollection/${id}`
+          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/getcollection/${id}`,
         );
         if (response.ok) {
           const fetchedData = await response.json();
@@ -120,7 +119,7 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
           console.error(
             "Failed to fetch data",
             response.status,
-            response.statusText
+            response.statusText,
           );
         }
       } catch (error) {
@@ -134,7 +133,7 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     setData((prevData) => ({
@@ -198,7 +197,7 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
             doi: data.doi,
             authors: data.authorsList,
           }),
-        }
+        },
       );
 
       if (response.ok) {
@@ -212,7 +211,7 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
         console.error(
           "Failed to save data",
           response.status,
-          response.statusText
+          response.statusText,
         );
         toast.error("Failed to save data. Please try again."); // Show error notification
       }
@@ -221,7 +220,7 @@ const AddDataPage: React.FC<{ id: string }> = ({ id }) => {
       toast.error("Error while saving data. Please check your connection."); // Show error notification
     }
   };
-  
+
   return (
     <div className="mx-auto max-w-5xl p-6 text-white">
       <ToastContainer /> {/* Container for toast notifications */}

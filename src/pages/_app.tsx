@@ -16,10 +16,7 @@ const MyApp = ({
   }
 
   return (
-    <SessionProvider
-      session={session}
-      basePath="/hkuwebcatalog/api/auth"
-    >
+    <SessionProvider session={session} basePath="/hkuwebcatalog/api/auth">
       <Layout>
         <Component {...pageProps} />
       </Layout>

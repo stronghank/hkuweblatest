@@ -3,7 +3,7 @@ const nextConfig = {
   basePath: "/hkuwebcatalog",
 
   // 开启 React 严格模式
-  reactStrictMode: false,
+  reactStrictMode: true,
 
   // 页面输出配置
   output: "standalone",

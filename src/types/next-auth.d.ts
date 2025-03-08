@@ -1,9 +1,9 @@
-export declare module 'next-auth' {
+export declare module "next-auth" {
   interface User {
     id: string;
     name?: string | null;
     email?: string | null;
-    roles: Role[];  // 添加 roles 属性
+    roles: Role[]; // 添加 roles 属性
   }
 
   interface Session {
@@ -22,7 +22,7 @@ export declare module 'next-auth' {
   }
 }
 
-export declare module 'next-auth/jwt' {
+export declare module "next-auth/jwt" {
   interface JWT {
     id?: string;
     uid: string;

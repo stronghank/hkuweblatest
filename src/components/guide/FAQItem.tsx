@@ -9,7 +9,7 @@ const FAQItem: React.FC<FAQItemProps> = ({
   index,
   faq,
   faqIndex,
-  setFaqIndex
+  setFaqIndex,
 }) => {
   return (
     <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden">

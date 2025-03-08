@@ -16,7 +16,7 @@ import ActiveFilters from "@/components/collection/ActiveFilters";
 const LibraryCollection: React.FC = () => {
   const searchParams = useSearchParams();
   const initialSearchTerm = searchParams.get("search") || "";
-  
+
   // Use our custom hook for research data
   const {
     filteredData,
@@ -28,7 +28,7 @@ const LibraryCollection: React.FC = () => {
     setFilters,
     removeFilter,
     clearAllFilters,
-    refreshData
+    refreshData,
   } = useResearchData(initialSearchTerm);
 
   // Component-specific state
@@ -38,14 +38,15 @@ const LibraryCollection: React.FC = () => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
-  
+
   const itemsPerPage = 10;
 
   // Get user session to check role
   const { data: session } = useSession();
   const isAdmin =
     session?.user?.roles.includes(Role.LibraryAdmin) ||
-    session?.user?.roles.includes(Role.SystemAdmin) || false;
+    session?.user?.roles.includes(Role.SystemAdmin) ||
+    false;
 
   // Pagination calculations
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -75,7 +76,9 @@ const LibraryCollection: React.FC = () => {
   // Selection handling
   const handleSelectItem = (id: number) => {
     setSelectedItems((prev) =>
-      prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id]
+      prev.includes(id)
+        ? prev.filter((itemId) => itemId !== id)
+        : [...prev, id],
     );
   };
 
@@ -124,7 +127,9 @@ const LibraryCollection: React.FC = () => {
       setIsDeleteModalOpen(false);
     } catch (err) {
       setDeleteError(
-        err instanceof Error ? err.message : "An error occurred during deletion"
+        err instanceof Error
+          ? err.message
+          : "An error occurred during deletion",
       );
     } finally {
       setIsDeleting(false);
@@ -146,13 +151,16 @@ const LibraryCollection: React.FC = () => {
       {/* Search Section */}
       <div className="bg-white rounded-xl shadow-md p-6 mb-8">
         <div className="mb-4">
-          <SearchBar searchTerm={searchTerm} onSearchChange={handleSearchChange} />
+          <SearchBar
+            searchTerm={searchTerm}
+            onSearchChange={handleSearchChange}
+          />
         </div>
 
-        <AdvancedFilters 
-          filters={filters} 
-          setFilters={setFilters} 
-          showAdvanced={showAdvanced} 
+        <AdvancedFilters
+          filters={filters}
+          setFilters={setFilters}
+          showAdvanced={showAdvanced}
           setShowAdvanced={setShowAdvanced}
         />
       </div>
@@ -204,20 +212,20 @@ const LibraryCollection: React.FC = () => {
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-500"></div>
           </div>
         ) : filteredData.length === 0 ? (
-          <NoResultsMessage 
+          <NoResultsMessage
             filters={filters}
             removeFilter={removeFilter}
             clearAllFilters={clearAllFilters}
           />
         ) : (
           <>
-            <ActiveFilters 
+            <ActiveFilters
               filters={filters}
               removeFilter={removeFilter}
               clearAllFilters={clearAllFilters}
             />
-            
-            <ResearchTable 
+
+            <ResearchTable
               data={currentData}
               selectedItems={selectedItems}
               handleSelectItem={handleSelectItem}
@@ -225,7 +233,7 @@ const LibraryCollection: React.FC = () => {
               isAdmin={isAdmin}
             />
 
-            <Pagination 
+            <Pagination
               currentPage={currentPage}
               totalPages={totalPages}
               startIndex={startIndex}
@@ -238,7 +246,7 @@ const LibraryCollection: React.FC = () => {
         )}
       </div>
 
-      <DeleteModal 
+      <DeleteModal
         isOpen={isDeleteModalOpen}
         selectedCount={selectedItems.length}
         isDeleting={isDeleting}

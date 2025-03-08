@@ -1,5 +1,5 @@
-import React from 'react';
-import { FilterValues } from '@/types/collection';
+import React from "react";
+import { FilterValues } from "@/types/collection";
 
 interface AdvancedFiltersProps {
   filters: FilterValues;
@@ -8,11 +8,11 @@ interface AdvancedFiltersProps {
   setShowAdvanced: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({ 
-  filters, 
-  setFilters, 
-  showAdvanced, 
-  setShowAdvanced 
+const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
+  filters,
+  setFilters,
+  showAdvanced,
+  setShowAdvanced,
 }) => {
   return (
     <>
@@ -84,9 +84,7 @@ const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
               />
             </div>
             <div className="flex flex-col">
-              <label className="mb-1 text-sm text-gray-600">
-                Data Source
-              </label>
+              <label className="mb-1 text-sm text-gray-600">Data Source</label>
               <input
                 type="text"
                 placeholder="Filter by data source"

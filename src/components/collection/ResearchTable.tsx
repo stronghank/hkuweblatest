@@ -1,7 +1,7 @@
-import { ResearchData } from '@/types/collection';
-import { capitalizeTitle } from '@/utils/utils';
-import Link from 'next/link';
-import React from 'react';
+import { ResearchData } from "@/types/collection";
+import { capitalizeTitle } from "@/utils/utils";
+import Link from "next/link";
+import React from "react";
 
 interface ResearchTableProps {
   data: ResearchData[];
@@ -11,12 +11,12 @@ interface ResearchTableProps {
   isAdmin: boolean;
 }
 
-const ResearchTable: React.FC<ResearchTableProps> = ({ 
-  data, 
+const ResearchTable: React.FC<ResearchTableProps> = ({
+  data,
   selectedItems,
   handleSelectItem,
   handleSelectAllOnPage,
-  isAdmin
+  isAdmin,
 }) => {
   return (
     <div className="overflow-x-auto">
@@ -57,10 +57,14 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                   />
                 </td>
               )}
-              <td className="p-3 text-gray-800">{capitalizeTitle(item.Title)}</td>
+              <td className="p-3 text-gray-800">
+                {capitalizeTitle(item.Title)}
+              </td>
               <td className="p-3 text-gray-800">{item.Journal}</td>
               <td className="p-3 text-gray-800">{item.Year}</td>
-              <td className="p-3 text-gray-800">{item.PrincipalInvestigator}</td>
+              <td className="p-3 text-gray-800">
+                {item.PrincipalInvestigator}
+              </td>
               <td className="p-3 text-gray-800">{item.PIDepartment}</td>
               <td className="p-3 text-center">
                 <Link

@@ -1,6 +1,6 @@
-import { FilterValues } from '@/types/collection';
-import React from 'react';
-import ActiveFilters from './ActiveFilters';
+import { FilterValues } from "@/types/collection";
+import React from "react";
+import ActiveFilters from "./ActiveFilters";
 
 interface NoResultsMessageProps {
   filters: FilterValues;
@@ -8,7 +8,11 @@ interface NoResultsMessageProps {
   clearAllFilters: () => void;
 }
 
-const NoResultsMessage: React.FC<NoResultsMessageProps> = ({ filters, removeFilter, clearAllFilters }) => {
+const NoResultsMessage: React.FC<NoResultsMessageProps> = ({
+  filters,
+  removeFilter,
+  clearAllFilters,
+}) => {
   return (
     <div className="text-center py-12 bg-gray-50 rounded-lg">
       <svg
@@ -29,10 +33,10 @@ const NoResultsMessage: React.FC<NoResultsMessageProps> = ({ filters, removeFilt
         No results match your search criteria.
       </p>
 
-      <ActiveFilters 
-        filters={filters} 
-        removeFilter={removeFilter} 
-        clearAllFilters={clearAllFilters} 
+      <ActiveFilters
+        filters={filters}
+        removeFilter={removeFilter}
+        clearAllFilters={clearAllFilters}
       />
     </div>
   );

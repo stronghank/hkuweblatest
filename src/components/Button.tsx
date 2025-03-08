@@ -11,23 +11,21 @@ const Button: React.FC<ButtonProps> = ({
   variant = "primary",
   className = "",
 }) => {
-  const baseStyles = "font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl";
-  
+  const baseStyles =
+    "font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl";
+
   const variantStyles = {
     primary: "bg-teal-600 hover:bg-teal-700 text-white",
-    secondary: "bg-white hover:bg-gray-100 text-teal-800"
+    secondary: "bg-white hover:bg-gray-100 text-teal-800",
   };
 
   const buttonStyles = `${baseStyles} ${variantStyles[variant]} ${className}`;
 
   return (
-    <button 
-      onClick={onClick}
-      className={buttonStyles}
-    >
+    <button onClick={onClick} className={buttonStyles}>
       {children}
     </button>
   );
-}
+};
 
 export default Button;

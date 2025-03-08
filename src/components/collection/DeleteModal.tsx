@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface DeleteModalProps {
   isOpen: boolean;
@@ -9,16 +9,16 @@ interface DeleteModalProps {
   onConfirm: () => void;
 }
 
-const DeleteModal: React.FC<DeleteModalProps> = ({ 
-  isOpen, 
-  selectedCount, 
-  isDeleting, 
-  error, 
-  onClose, 
-  onConfirm
+const DeleteModal: React.FC<DeleteModalProps> = ({
+  isOpen,
+  selectedCount,
+  isDeleting,
+  error,
+  onClose,
+  onConfirm,
 }) => {
   if (!isOpen) return null;
-  
+
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full">
@@ -27,8 +27,8 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
         </h3>
         <p className="text-gray-600 mb-6">
           Are you sure you want to delete {selectedCount} selected{" "}
-          {selectedCount === 1 ? "item" : "items"}? This action
-          cannot be undone.
+          {selectedCount === 1 ? "item" : "items"}? This action cannot be
+          undone.
         </p>
 
         {error && (

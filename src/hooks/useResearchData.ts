@@ -1,9 +1,9 @@
-import { FilterValues, ResearchData } from '@/types/collection';
-import { handleError } from '@/utils/errorHandler';
-import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { FilterValues, ResearchData } from "@/types/collection";
+import { handleError } from "@/utils/errorHandler";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
 
-export const useResearchData = (initialSearchTerm: string = '') => {
+export const useResearchData = (initialSearchTerm: string = "") => {
   const [data, setData] = useState<ResearchData[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -40,11 +40,11 @@ export const useResearchData = (initialSearchTerm: string = '') => {
 
   const hasActiveFilters = (): boolean => {
     return Object.values(filters).some((value) => value !== "");
-  }
+  };
 
   const removeFilter = (key: keyof FilterValues): void => {
     setFilters((prev) => ({ ...prev, [key]: "" }));
-  }
+  };
 
   const clearAllFilters = (): void => {
     setSearchTerm("");
@@ -57,7 +57,7 @@ export const useResearchData = (initialSearchTerm: string = '') => {
       principalInvestigator: "",
       pidDepartment: "",
     });
-  }
+  };
 
   const filteredData = data.filter((item) => {
     const includesIgnoreCase = (field: any, searchValue: string) => {
@@ -84,21 +84,21 @@ export const useResearchData = (initialSearchTerm: string = '') => {
     const matchesTitle = includesIgnoreCase(item.Title, filters.title);
     const matchesDataSource = includesIgnoreCase(
       item.DataSource,
-      filters.dataSource
+      filters.dataSource,
     );
     const matchesJournal = includesIgnoreCase(item.Journal, filters.journal);
     const matchesYear = includesIgnoreCase(item.Year, filters.year);
     const matchesSampleSize = includesIgnoreCase(
       item.SampleSize,
-      filters.sampleSize
+      filters.sampleSize,
     );
     const matchesPI = includesIgnoreCase(
       item.PrincipalInvestigator,
-      filters.principalInvestigator
+      filters.principalInvestigator,
     );
     const matchesDepartment = includesIgnoreCase(
       item.PIDepartment,
-      filters.pidDepartment
+      filters.pidDepartment,
     );
 
     return (
@@ -147,6 +147,6 @@ export const useResearchData = (initialSearchTerm: string = '') => {
     hasActiveFilters,
     removeFilter,
     clearAllFilters,
-    refreshData
+    refreshData,
   };
 };
