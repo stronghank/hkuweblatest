@@ -1,27 +1,26 @@
-import "../styles/global.css";
-import "../styles/collectionTbl.css";
+import "@/styles/global.css";
 import type { AppProps } from "next/app";
 import Layout from "@/components/layout/Layout";
 import { SessionProvider } from "next-auth/react";
 import { useRouter } from "next/router";
 
 const MyApp = ({
-  Component,
-  pageProps: { session, ...pageProps },
+    Component,
+    pageProps: { session, ...pageProps },
 }: AppProps) => {
-  const router = useRouter();
-  const isAuthPage = router.pathname.startsWith("/auth/login");
-  if (isAuthPage) {
-    return <Component {...pageProps} />;
-  }
+    const router = useRouter();
+    const isAuthPage = router.pathname.startsWith("/auth/login");
+    if (isAuthPage) {
+        return <Component {...pageProps} />;
+    }
 
-  return (
-    <SessionProvider session={session} basePath="/hkuwebcatalog/api/auth">
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
-    </SessionProvider>
-  );
+    return (
+        <SessionProvider session={session} basePath="/hkuwebcatalog/api/auth">
+            <Layout>
+                <Component {...pageProps} />
+            </Layout>
+        </SessionProvider>
+    );
 };
 
 export default MyApp;
