@@ -1,6 +1,7 @@
 import { ResearchData } from "@/types/collection";
 import { capitalizeTitle } from "@/utils/utils";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import React, { useState } from "react";
 
 interface ResearchTableProps {
@@ -113,6 +114,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     handleSelectAllOnPage,
     isAdmin,
 }) => {
+    const router = useRouter();
     const [sortField, setSortField] = useState<keyof ResearchData | null>(null);
     const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
 
@@ -207,7 +209,9 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                             </td>
                             <td className="p-3 text-center">
                                 <Link
-                                    href={`/collection/${item.Id}`}
+                                    href={`/collection/${item.Id}?returnTo=${encodeURIComponent(
+                                        router.asPath // window.location.pathname + window.location.search
+                                    )}`}
                                     className="inline-flex items-center justify-center p-2 text-teal-600 hover:text-teal-800 hover:bg-teal-50 rounded-full transition"
                                     title="View details"
                                 >

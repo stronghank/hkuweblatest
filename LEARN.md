@@ -140,4 +140,40 @@ C:\Windows\SysWOW64\SQLServerManager16.msc
 
 - @ 指代 src 目录, 用于快捷导入文件
 
-## 项目目录
+
+window.location => 返回一个只读对象 Location, 包含当前页面的URL信息:
+
+`https://example.org:8080/foo/bar?q=baz#bang`
+
+包含以下属性:
+- window.location.href: "https://example.org:8080/foo/bar?q=baz#bang"
+- window.location.protocol: "https:"
+- window.location.host: "example.org:8080"
+- window.location.hostname: "example.org"
+- window.location.port: "8080"
+- window.location.pathname: "/foo/bar"
+- window.location.search: "?q=baz"
+- window.location.hash: "#bang"
+
+nextjs 中使用 router 对象来获取URL信息. 只有 next/router 的 useRouter() 钩子才能获取到该 router 对象.
+在 App Routing 中, useRouter() 钩子返回的是不一样的 router 对象.
+
+其中包含以下属性:
+- router.pathname: "/foo/bar"
+- router.query: { q: "baz" }
+- router.asPath: "/foo/bar?q=baz"
+- router.basePath: "" 
+
+
+window.location.href 的值一旦更新就会立即刷新页面, 使用 router.push() 方法并且设置 shallow 为 true 可以在不刷新页面的情况下更新 URL.
+```typescript
+router.push(
+    {
+        pathname: '/foo',
+        query: { name: 'John' }
+    },
+    undefined,
+    { shallow: true }
+)
+
+```

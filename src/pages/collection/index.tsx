@@ -11,23 +11,30 @@ import ResearchTable from "@/components/collection/ResearchTable";
 import Pagination from "@/components/collection/Pagination";
 import DeleteModal from "@/components/collection/DeleteModal";
 import ActiveFilters from "@/components/collection/ActiveFilters";
+import router, { useRouter } from "next/router";
 
 const LibraryCollection: React.FC = () => {
     const searchParams = useSearchParams();
+    const router = useRouter();
     const initialSearchTerm = searchParams.get("search") || "";
+    const initialPage = searchParams.get("page") || "1";
+    const initialFilters: FilterValues = {
+        title: searchParams.get("filter_title") || "",
+        dataSource: searchParams.get("filter_dataSource") || "",
+        journal: searchParams.get("filter_journal") || "",
+        year: searchParams.get("filter_year") || "",
+        sampleSize: searchParams.get("filter_sampleSize") || "",
+        principalInvestigator:
+            searchParams.get("filter_principalInvestigator") || "",
+        pidDepartment: searchParams.get("filter_pidDepartment") || "",
+    };
 
     const [data, setData] = useState<ResearchData[]>([]);
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [searchTerm, setSearchTerm] = useState<string>(initialSearchTerm);
     const [filters, setFilters] = useState<FilterValues>({
-        title: "",
-        dataSource: "",
-        journal: "",
-        year: "",
-        sampleSize: "",
-        principalInvestigator: "",
-        pidDepartment: "",
+        ...initialFilters,
     });
 
     // 获取数据
@@ -53,17 +60,14 @@ const LibraryCollection: React.FC = () => {
         fetchData();
     }, []);
 
-    const hasActiveFilters = (): boolean => {
-        return Object.values(filters).some((value) => value !== "");
-    };
-
     const removeFilter = (key: keyof FilterValues): void => {
-        setFilters((prev) => ({ ...prev, [key]: "" }));
+        const newFilters = { ...filters, [key]: "" };
+        setFilters(newFilters);
+        updateUrlWithState({ filters: newFilters });
     };
 
     const clearAllFilters = (): void => {
-        setSearchTerm("");
-        setFilters({
+        const emptyFilters = {
             title: "",
             dataSource: "",
             journal: "",
@@ -71,7 +75,10 @@ const LibraryCollection: React.FC = () => {
             sampleSize: "",
             principalInvestigator: "",
             pidDepartment: "",
-        });
+        };
+        setSearchTerm("");
+        setFilters(emptyFilters);
+        updateUrlWithState({ searchTerm: "", filters: emptyFilters, page: 1 });
     };
 
     const filteredData = data.filter((item) => {
@@ -133,8 +140,63 @@ const LibraryCollection: React.FC = () => {
         );
     });
 
-    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setSearchTerm(e.target.value);
+    const updateUrlWithState = (newState: {
+        searchTerm?: string;
+        page?: number;
+        filters?: Partial<FilterValues>;
+        sortField?: string | null;
+        sortDirection?: "asc" | "desc" | null;
+    }) => {
+        const query: any = { ...router.query };
+
+        // 更新搜索词
+        if (newState.searchTerm !== undefined) {
+            query.search = newState.searchTerm || null;
+        }
+
+        // 更新页码
+        if (newState.page !== undefined) {
+            query.page = newState.page.toString();
+        }
+
+        // 更新排序
+        if (newState.sortField !== undefined) {
+            query.sortField = newState.sortField || null;
+        }
+
+        // 更新排序方向
+        if (newState.sortDirection !== undefined) {
+            query.sortDirection = newState.sortDirection;
+        }
+
+        // 更新过滤器
+        if (newState.filters) {
+            // 将非空过滤器添加到查询参数
+            Object.entries(newState.filters).forEach(([key, value]) => {
+                if (value) {
+                    query[`filter_${key}`] = value;
+                } else {
+                    delete query[`filter_${key}`];
+                }
+            });
+        }
+
+        // 移除所有 null 或 undefined 值
+        Object.keys(query).forEach((key) => {
+            if (query[key] === null || query[key] === undefined) {
+                delete query[key];
+            }
+        });
+
+        // 更新 URL 而不刷新页面
+        router.push(
+            {
+                pathname: "/collection",
+                query,
+            },
+            undefined,
+            { shallow: true }
+        );
     };
 
     const refreshData = async () => {
@@ -155,7 +217,7 @@ const LibraryCollection: React.FC = () => {
     };
 
     // Component-specific state
-    const [currentPage, setCurrentPage] = useState<number>(1);
+    const [currentPage, setCurrentPage] = useState<number>(Number(initialPage));
     const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
@@ -179,9 +241,18 @@ const LibraryCollection: React.FC = () => {
         startIndex + itemsPerPage
     );
 
+    // 处理搜索框变化
+    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const newSearchTerm = e.target.value;
+        setSearchTerm(newSearchTerm);
+        updateUrlWithState({ searchTerm: newSearchTerm, page: 1 });
+    };
+
+    // 处理页码变化
     const handlePageChange = (page: number) => {
         if (page >= 1 && page <= totalPages) {
             setCurrentPage(page);
+            updateUrlWithState({ page });
         } else {
             setCurrentPage(1);
         }
@@ -290,7 +361,16 @@ const LibraryCollection: React.FC = () => {
 
                 <AdvancedFilters
                     filters={filters}
-                    setFilters={setFilters}
+                    setFilters={(newFilters) => {
+                        if (typeof newFilters === "function") {
+                            const updatedFilters = newFilters(filters);
+                            setFilters(updatedFilters);
+                            updateUrlWithState({ filters: updatedFilters });
+                        } else {
+                            setFilters(newFilters);
+                            updateUrlWithState({ filters: newFilters });
+                        }
+                    }}
                     showAdvanced={showAdvanced}
                     setShowAdvanced={setShowAdvanced}
                 />
