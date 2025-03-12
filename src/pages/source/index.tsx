@@ -77,6 +77,7 @@ const SourceManagement = () => {
     const [showSearchSection, setShowSearchSection] = useState(true);
     const [showResultsSection, setShowResultsSection] = useState(false);
     const [showFormSection, setShowFormSection] = useState(false);
+    const [isLoadingPaper, setIsLoadingPaper] = useState(false);
 
     // 获取部门列表
     useEffect(() => {
@@ -176,6 +177,7 @@ const SourceManagement = () => {
     // Handle paper selection
     const handleSelectPaper = async (paperId: string) => {
         setSelectedPaperId(paperId);
+        setIsLoadingPaper(true); // Start loading
 
         try {
             // Get the paper details from eFetch
@@ -217,7 +219,8 @@ const SourceManagement = () => {
                     }
                 }
 
-                const { sampleSize, population, dataSource } = extractResult;
+                const { sampleSize, population, dataSource } =
+                    extractResult || {};
 
                 // Update form data with paper details
                 setData((prevData) => ({
@@ -251,6 +254,8 @@ const SourceManagement = () => {
         } catch (error) {
             console.error("Error fetching paper details:", error);
             toast.error("Error loading paper details. Please try again.");
+        } finally {
+            setIsLoadingPaper(false); // Stop loading regardless of outcome
         }
     };
 
@@ -272,7 +277,9 @@ const SourceManagement = () => {
             [name]: value,
         }));
     };
+
     const [emailError, setEmailError] = useState("");
+
     function validateEmail(email: string) {
         const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
         return re.test(String(email).toLowerCase());
@@ -501,8 +508,9 @@ const SourceManagement = () => {
                                 {searchResults.map((paper) => (
                                     <div
                                         key={paper.uid}
-                                        className="border border-gray-200 rounded-md p-4 hover:bg-gray-50 transition-colors cursor-pointer"
+                                        className={`border border-gray-200 rounded-md p-4 hover:bg-gray-50 transition-colors ${isLoadingPaper && selectedPaperId === paper.uid ? "opacity-75" : "cursor-pointer"}`}
                                         onClick={() =>
+                                            !isLoadingPaper &&
                                             handleSelectPaper(paper.uid)
                                         }
                                     >
@@ -534,10 +542,28 @@ const SourceManagement = () => {
                             </div>
                         )}
                         <div className="my-8 flex justify-center">
-                            <Button onClick={goBackToSearch}>
+                            <Button
+                                onClick={goBackToSearch}
+                                disabled={isLoadingPaper}
+                            >
                                 Back to Search
                             </Button>
                         </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Loading overlay for the whole page when loading a paper */}
+            {isLoadingPaper && (
+                <div className="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50">
+                    <div className="bg-white p-6 rounded-lg shadow-xl flex flex-col items-center">
+                        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-500 mb-4"></div>
+                        <h3 className="text-lg font-medium text-gray-800">
+                            Loading Paper Details
+                        </h3>
+                        <p className="text-gray-600 mt-2">
+                            Retrieving and analyzing the paper information...
+                        </p>
                     </div>
                 </div>
             )}

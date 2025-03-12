@@ -12,8 +12,8 @@ interface SearchResult {
     title: string;
     volume: string;
     fulljournalname: string;
-    elocationid: string;
     attributes: string[];
+    articleids: { idtype: string; value: string; idtypen: number }[];
 }
 
 const parseData = (data: any) => {
@@ -29,7 +29,7 @@ const parseData = (data: any) => {
             title,
             volume,
             fulljournalname: journal,
-            elocationid: doi,
+            articleids,
             attributes,
         } = result as SearchResult;
 
@@ -46,7 +46,7 @@ const parseData = (data: any) => {
             title,
             volume,
             journal,
-            doi,
+            doi: articleids.find((id) => id.idtype === "doi")?.value,
             hasAbstract: attributes.includes("Has Abstract"),
         };
     }
