@@ -10,12 +10,8 @@ import { eSearch } from "@/utils/eSearch";
 import { eSummary } from "@/utils/eSummary";
 import { eFetch } from "@/utils/eFetch";
 import Button from "@/components/Button";
-
-// Define the type for authors
-interface Author {
-    name: string;
-    email: string;
-}
+import { Department } from "@/types/department";
+import { Author } from "next-seo/lib/types";
 
 // Define the type for the form data
 interface FormData {
@@ -34,7 +30,7 @@ interface FormData {
     doi: string;
     authorName: string;
     authorEmail: string;
-    authorsList: Author[];
+    authorsList: string[];
 }
 
 // Define the type for search form
@@ -55,15 +51,8 @@ interface PaperSummary {
     [key: string]: any;
 }
 
-interface Department {
-    Id: number;
-    Name: string;
-    ShortName: string;
-}
-
 const SourceManagement = () => {
     const [departments, setDepartments] = useState<Department[]>([]);
-    const router = useRouter();
 
     // New state variables for search functionality
     const [searchForm, setSearchForm] = useState<SearchForm>({
@@ -233,10 +222,7 @@ const SourceManagement = () => {
                     doi: selectedPaper.doi || "",
                     abstract: paperDetails[paperId] || "",
                     authorsList: selectedPaper.authors
-                        ? selectedPaper.authors.map((author) => ({
-                              name: author,
-                              email: "",
-                          }))
+                        ? selectedPaper.authors
                         : [],
                     principalInvestigator: selectedPaper.principalInvestigator,
                     sampleSize: sampleSize || "",
@@ -266,7 +252,7 @@ const SourceManagement = () => {
         setShowFormSection(false);
     };
 
-    const handleChange = (
+    const handleFormChange = (
         e: React.ChangeEvent<
             HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
         >
@@ -278,31 +264,12 @@ const SourceManagement = () => {
         }));
     };
 
-    const [emailError, setEmailError] = useState("");
-
-    function validateEmail(email: string) {
-        const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-        return re.test(String(email).toLowerCase());
-    }
     const addAuthor = () => {
         if (data.authorName) {
-            // Validate email format
-            if (data.authorEmail && !validateEmail(data.authorEmail)) {
-                // Set the email error message
-                setEmailError("Please enter a valid email address.");
-                return;
-            }
-
-            // Clear email error message if email format is valid
-            setEmailError("");
             setData((prevData) => ({
                 ...prevData,
-                authorsList: [
-                    ...prevData.authorsList,
-                    { name: data.authorName, email: data.authorEmail },
-                ],
+                authorsList: [...prevData.authorsList, data.authorName],
                 authorName: "",
-                authorEmail: "",
             }));
         }
     };
@@ -610,7 +577,7 @@ const SourceManagement = () => {
                                     id="title"
                                     name="title"
                                     value={data.title}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                     required
                                 />
@@ -630,7 +597,7 @@ const SourceManagement = () => {
                                     id="pi"
                                     name="principalInvestigator"
                                     value={data.principalInvestigator}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                     required
                                 />
@@ -650,7 +617,7 @@ const SourceManagement = () => {
                                         id="piDep"
                                         name="piDepartment"
                                         value={data.piDepartment}
-                                        onChange={handleChange}
+                                        onChange={handleFormChange}
                                         className="w-full appearance-none rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                         required
                                     >
@@ -694,7 +661,7 @@ const SourceManagement = () => {
                                     id="year"
                                     name="year"
                                     value={data.year}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     placeholder="YYYY"
                                     maxLength={4}
                                     pattern="\d{4}"
@@ -718,7 +685,7 @@ const SourceManagement = () => {
                                     id="journal"
                                     name="journal"
                                     value={data.journal}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                     required
                                 />
@@ -737,7 +704,7 @@ const SourceManagement = () => {
                                     id="dataSource"
                                     name="dataSource"
                                     value={data.dataSource}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                 />
                             </div>
@@ -755,7 +722,7 @@ const SourceManagement = () => {
                                     id="sampleSize"
                                     name="sampleSize"
                                     value={data.sampleSize}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                 />
                             </div>
@@ -773,7 +740,7 @@ const SourceManagement = () => {
                                     id="population"
                                     name="population"
                                     value={data.population}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                 />
                             </div>
@@ -791,7 +758,7 @@ const SourceManagement = () => {
                                     id="index"
                                     name="index"
                                     value={data.index}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                 />
                             </div>
@@ -809,7 +776,7 @@ const SourceManagement = () => {
                                     id="piRemarks"
                                     name="piRemarks"
                                     value={data.piRemarks}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                 />
                             </div>
@@ -827,7 +794,7 @@ const SourceManagement = () => {
                                     id="doi"
                                     name="doi"
                                     value={data.doi}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                 />
                             </div>
@@ -845,7 +812,7 @@ const SourceManagement = () => {
                                     id="remark"
                                     name="remark"
                                     value={data.remark}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                 />
                             </div>
@@ -862,7 +829,7 @@ const SourceManagement = () => {
                                     id="abstract"
                                     name="abstract"
                                     value={data.abstract}
-                                    onChange={handleChange}
+                                    onChange={handleFormChange}
                                     className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                     rows={5}
                                 />
@@ -879,58 +846,31 @@ const SourceManagement = () => {
                             Add authors to the research data
                         </p>
                         <div className="mt-4">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="">
+                                <label
+                                    htmlFor="authorName"
+                                    className="block text-sm font-medium text-gray-700 mb-1"
+                                >
+                                    Author Name
+                                </label>
                                 {/* Author Name */}
-                                <div>
-                                    <label
-                                        htmlFor="authorName"
-                                        className="block text-sm font-medium text-gray-700 mb-1"
-                                    >
-                                        Author Name
-                                    </label>
+                                <div className="flex items-center gap-6">
                                     <input
                                         type="text"
                                         id="authorName"
                                         name="authorName"
                                         value={data.authorName}
-                                        onChange={handleChange}
+                                        onChange={handleFormChange}
                                         className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                     />
-                                </div>
 
-                                {/* Author Email */}
-                                <div>
-                                    <label
-                                        htmlFor="authorEmail"
-                                        className="block text-sm font-medium text-gray-700 mb-1"
+                                    <Button
+                                        onClick={addAuthor}
+                                        className="shrink-0"
                                     >
-                                        Author&apos;s Email Address
-                                    </label>
-                                    <input
-                                        type="email"
-                                        id="authorEmail"
-                                        name="authorEmail"
-                                        value={data.authorEmail}
-                                        onChange={handleChange}
-                                        pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
-                                        title="Please enter a valid email address"
-                                        className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
-                                    />
-                                    {emailError && (
-                                        <p className="text-sm text-red-500">
-                                            {emailError}
-                                        </p>
-                                    )}
+                                        Add Author
+                                    </Button>
                                 </div>
-                            </div>
-                            <div className="mt-4 flex justify-end">
-                                <button
-                                    type="button"
-                                    onClick={addAuthor}
-                                    className="inline-flex items-center justify-center px-5 py-2.5 bg-teal-600 hover:bg-teal-700 rounded-md text-white font-medium shadow-sm transition-colors"
-                                >
-                                    Add Author
-                                </button>
                             </div>
                         </div>
                         <div className="mt-6">
@@ -939,14 +879,11 @@ const SourceManagement = () => {
                                     {data.authorsList.map((author, index) => (
                                         <li
                                             key={index}
-                                            className="flex items-center justify-between bg-gray-100 rounded-md px-4 py-3"
+                                            className="flex items-center justify-between shadow-md rounded-md px-4 py-3"
                                         >
                                             <div>
                                                 <p className="text-gray-800 font-medium">
-                                                    {author.name}
-                                                </p>
-                                                <p className="text-gray-500">
-                                                    {author.email}
+                                                    {author}
                                                 </p>
                                             </div>
                                             <button
