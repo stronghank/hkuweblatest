@@ -264,7 +264,9 @@ const SourceManagement = () => {
         }));
     };
 
-    const addAuthor = () => {
+    const addAuthor = (e: React.MouseEvent) => {
+        e.preventDefault();
+
         if (data.authorName) {
             setData((prevData) => ({
                 ...prevData,

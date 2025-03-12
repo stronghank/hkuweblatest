@@ -1,6 +1,6 @@
 interface ButtonProps {
     children: React.ReactNode;
-    onClick: () => void;
+    onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
     variant?: "primary" | "secondary";
     className?: string;
     disabled?: boolean;
