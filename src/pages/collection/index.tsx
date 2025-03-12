@@ -339,7 +339,7 @@ const LibraryCollection: React.FC = () => {
     };
 
     return (
-        <div className="mx-auto bg-gray-50 min-h-screen p-8">
+        <div className="mx-auto bg-gray-50 min-h-screen py-8 px-8 sm:px-6 lg:px-8">
             {/* Page Header */}
             <div className="mb-8">
                 <h1 className="text-4xl font-bold text-gray-800 mb-2">
