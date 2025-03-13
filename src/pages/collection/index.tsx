@@ -11,8 +11,7 @@ import ResearchTable from "@/components/collection/ResearchTable";
 import Pagination from "@/components/collection/Pagination";
 import DeleteModal from "@/components/collection/DeleteModal";
 import ActiveFilters from "@/components/collection/ActiveFilters";
-import router, { useRouter } from "next/router";
-import { headers } from "next/headers";
+import { useRouter } from "next/router";
 
 const LibraryCollection: React.FC = () => {
     const allColumns: ColumnConfig[] = [
@@ -51,11 +50,14 @@ const LibraryCollection: React.FC = () => {
     ];
 
     const visibleColumns = allColumns.filter((column) => column.visible);
-
     const searchParams = useSearchParams();
     const router = useRouter();
     const initialSearchTerm = searchParams.get("search") || "";
     const initialPage = searchParams.get("page") || "1";
+    const [data, setData] = useState<ResearchData[]>([]);
+    const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [searchTerm, setSearchTerm] = useState<string>(initialSearchTerm);
 
     const createInitialFilters = () => {
         const initialFilters: Record<string, string> = {};
@@ -68,11 +70,6 @@ const LibraryCollection: React.FC = () => {
 
         return initialFilters;
     };
-
-    const [data, setData] = useState<ResearchData[]>([]);
-    const [error, setError] = useState<string | null>(null);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [searchTerm, setSearchTerm] = useState<string>(initialSearchTerm);
     const [filters, setFilters] = useState(createInitialFilters());
 
     // get research data
@@ -243,16 +240,6 @@ const LibraryCollection: React.FC = () => {
         updateUrlWithState({ searchTerm: newSearchTerm, page: 1 });
     };
 
-    // 处理页码变化
-    const handlePageChange = (page: number) => {
-        if (page >= 1 && page <= totalPages) {
-            setCurrentPage(page);
-            updateUrlWithState({ page });
-        } else {
-            setCurrentPage(1);
-        }
-    };
-
     const handlePageInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { value } = e.target;
         if (/^[1-9]\d*$/.test(value)) {
@@ -330,6 +317,17 @@ const LibraryCollection: React.FC = () => {
             );
         } finally {
             setIsDeleting(false);
+        }
+    };
+
+    const handlePageChange = (e: React.MouseEvent, page: number) => {
+        e.preventDefault();
+
+        if (page >= 1 && page <= totalPages) {
+            setCurrentPage(page);
+            updateUrlWithState({ page });
+        } else {
+            setCurrentPage(1);
         }
     };
 
@@ -414,7 +412,6 @@ const LibraryCollection: React.FC = () => {
                         <ActiveFilters
                             filters={filters}
                             setFilters={setFilters}
-                            setSearchTerm={setSearchTerm}
                             updateUrlWithState={updateUrlWithState}
                         />
 
@@ -425,7 +422,6 @@ const LibraryCollection: React.FC = () => {
                         <ActiveFilters
                             filters={filters}
                             setFilters={setFilters}
-                            setSearchTerm={setSearchTerm}
                             updateUrlWithState={updateUrlWithState}
                         />
 

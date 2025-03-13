@@ -4,14 +4,12 @@ import React from "react";
 interface ActiveFiltersProps {
     filters: Record<string, string>;
     setFilters: (filters: Record<string, string>) => void;
-    setSearchTerm: (term: string) => void;
     updateUrlWithState: (state: Record<string, any>) => void;
 }
 
 const ActiveFilters: React.FC<ActiveFiltersProps> = ({
     filters,
     setFilters,
-    setSearchTerm,
     updateUrlWithState,
 }) => {
     const hasActiveFilters = Object.values(filters).some(
@@ -33,7 +31,6 @@ const ActiveFilters: React.FC<ActiveFiltersProps> = ({
             {} as Record<string, string>
         );
 
-        setSearchTerm("");
         setFilters(emptyFilters);
         updateUrlWithState({ searchTerm: "", filters: emptyFilters, page: 1 });
     };
