@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Role } from "../api/auth/[...nextauth]";
 import { useSession } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
-import { FilterValues, ResearchData } from "@/types/collection";
+import { ColumnConfig, ResearchData } from "@/types/collection";
 import SearchBar from "@/components/collection/SearchBar";
 import AdvancedFilters from "@/components/collection/AdvancedFilters";
 import NoResultsMessage from "@/components/collection/NoResultsMessage";
@@ -12,32 +12,70 @@ import Pagination from "@/components/collection/Pagination";
 import DeleteModal from "@/components/collection/DeleteModal";
 import ActiveFilters from "@/components/collection/ActiveFilters";
 import router, { useRouter } from "next/router";
+import { headers } from "next/headers";
 
 const LibraryCollection: React.FC = () => {
+    const allColumns: ColumnConfig[] = [
+        { field: "Title", label: "Title", visible: true },
+        {
+            field: "Journal",
+            label: "Journal",
+            visible: false,
+        },
+        {
+            field: "SampleSize",
+            label: "Sample Size",
+            visible: true,
+        },
+        {
+            field: "Population",
+            label: "Population",
+            visible: true,
+        },
+        { field: "Year", label: "Year", visible: true },
+        {
+            field: "PrincipalInvestigator",
+            label: "Principal Investigator",
+            visible: true,
+        },
+        {
+            field: "PIDepartment",
+            label: "PI Department",
+            visible: false,
+        },
+        {
+            field: "DataSource",
+            label: "Data Source",
+            visible: false,
+        },
+    ];
+
+    const visibleColumns = allColumns.filter((column) => column.visible);
+
     const searchParams = useSearchParams();
     const router = useRouter();
     const initialSearchTerm = searchParams.get("search") || "";
     const initialPage = searchParams.get("page") || "1";
-    const initialFilters: FilterValues = {
-        title: searchParams.get("filter_title") || "",
-        dataSource: searchParams.get("filter_dataSource") || "",
-        journal: searchParams.get("filter_journal") || "",
-        year: searchParams.get("filter_year") || "",
-        sampleSize: searchParams.get("filter_sampleSize") || "",
-        principalInvestigator:
-            searchParams.get("filter_principalInvestigator") || "",
-        pidDepartment: searchParams.get("filter_pidDepartment") || "",
+
+    const createInitialFilters = () => {
+        const initialFilters: Record<string, string> = {};
+
+        visibleColumns.forEach((column) => {
+            const fieldName = column.field;
+            initialFilters[fieldName] =
+                searchParams.get(`filter_${fieldName}`) || "";
+        });
+
+        return initialFilters;
     };
 
     const [data, setData] = useState<ResearchData[]>([]);
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [searchTerm, setSearchTerm] = useState<string>(initialSearchTerm);
-    const [filters, setFilters] = useState<FilterValues>({
-        ...initialFilters,
-    });
+    const [filters, setFilters] = useState(createInitialFilters());
 
-    // 获取数据
+    // get research data
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -60,90 +98,48 @@ const LibraryCollection: React.FC = () => {
         fetchData();
     }, []);
 
-    const removeFilter = (key: keyof FilterValues): void => {
-        const newFilters = { ...filters, [key]: "" };
-        setFilters(newFilters);
-        updateUrlWithState({ filters: newFilters });
-    };
-
-    const clearAllFilters = (): void => {
-        const emptyFilters = {
-            title: "",
-            dataSource: "",
-            journal: "",
-            year: "",
-            sampleSize: "",
-            principalInvestigator: "",
-            pidDepartment: "",
-        };
-        setSearchTerm("");
-        setFilters(emptyFilters);
-        updateUrlWithState({ searchTerm: "", filters: emptyFilters, page: 1 });
-    };
-
     const filteredData = data.filter((item) => {
-        const includesIgnoreCase = (field: any, searchValue: string) => {
-            if (searchValue === "") return true;
-            if (field === null || field === undefined) return false;
-
-            const fieldStr =
-                typeof field === "number"
-                    ? field.toString()
-                    : field.toLowerCase();
-            return fieldStr.includes(searchValue.toLowerCase());
-        };
-
+        // global search term
         const matchesSearchTerm =
             searchTerm === "" ||
-            [
-                item.Title,
-                item.DataSource,
-                item.Journal,
-                item.Year,
-                item.SampleSize,
-                item.PrincipalInvestigator,
-                item.PIDepartment,
-            ].some((field) => includesIgnoreCase(field, searchTerm));
+            Object.keys(item).some((key) => {
+                const value = item[key as keyof ResearchData];
+                return (
+                    value !== null &&
+                    value !== undefined &&
+                    String(value)
+                        .toLowerCase()
+                        .includes(searchTerm.toLowerCase())
+                );
+            });
 
-        const matchesTitle = includesIgnoreCase(item.Title, filters.title);
-        const matchesDataSource = includesIgnoreCase(
-            item.DataSource,
-            filters.dataSource
-        );
-        const matchesJournal = includesIgnoreCase(
-            item.Journal,
-            filters.journal
-        );
-        const matchesYear = includesIgnoreCase(item.Year, filters.year);
-        const matchesSampleSize = includesIgnoreCase(
-            item.SampleSize,
-            filters.sampleSize
-        );
-        const matchesPI = includesIgnoreCase(
-            item.PrincipalInvestigator,
-            filters.principalInvestigator
-        );
-        const matchesDepartment = includesIgnoreCase(
-            item.PIDepartment,
-            filters.pidDepartment
+        // apply filters
+        const matchesFilters = Object.entries(filters).every(
+            ([key, filterValue]) => {
+                if (!filterValue) return true;
+
+                // 将 key 首字母大写，以匹配 ResearchData 的属性名
+                const fieldKey = (key.charAt(0).toUpperCase() +
+                    key.slice(1)) as keyof ResearchData;
+                const itemValue = item[fieldKey];
+
+                return (
+                    itemValue !== null &&
+                    itemValue !== undefined &&
+                    String(itemValue)
+                        .toLowerCase()
+                        .includes(filterValue.toLowerCase())
+                );
+            }
         );
 
-        return (
-            matchesSearchTerm &&
-            matchesTitle &&
-            matchesDataSource &&
-            matchesJournal &&
-            matchesYear &&
-            matchesSampleSize &&
-            matchesPI &&
-            matchesDepartment
-        );
+        return matchesSearchTerm && matchesFilters;
     });
 
     const updateUrlWithState = (newState: {
         searchTerm?: string;
         page?: number;
-        filters?: Partial<FilterValues>;
+        filters?: Record<string, string>;
         sortField?: string | null;
         sortDirection?: "asc" | "desc" | null;
     }) => {
@@ -218,7 +214,6 @@ const LibraryCollection: React.FC = () => {
 
     // Component-specific state
     const [currentPage, setCurrentPage] = useState<number>(Number(initialPage));
-    const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
     const [isDeleting, setIsDeleting] = useState<boolean>(false);
@@ -352,27 +347,16 @@ const LibraryCollection: React.FC = () => {
 
             {/* Search Section */}
             <div className="bg-white rounded-xl shadow-md p-6 mb-8">
-                <div className="mb-4">
-                    <SearchBar
-                        searchTerm={searchTerm}
-                        onSearchChange={handleSearchChange}
-                    />
-                </div>
+                <SearchBar
+                    searchTerm={searchTerm}
+                    onSearchChange={handleSearchChange}
+                    className="mb-4"
+                />
 
                 <AdvancedFilters
+                    columns={visibleColumns}
                     filters={filters}
-                    setFilters={(newFilters) => {
-                        if (typeof newFilters === "function") {
-                            const updatedFilters = newFilters(filters);
-                            setFilters(updatedFilters);
-                            updateUrlWithState({ filters: updatedFilters });
-                        } else {
-                            setFilters(newFilters);
-                            updateUrlWithState({ filters: newFilters });
-                        }
-                    }}
-                    showAdvanced={showAdvanced}
-                    setShowAdvanced={setShowAdvanced}
+                    setFilters={setFilters}
                 />
             </div>
 
@@ -426,17 +410,23 @@ const LibraryCollection: React.FC = () => {
                         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-500"></div>
                     </div>
                 ) : filteredData.length === 0 ? (
-                    <NoResultsMessage
-                        filters={filters}
-                        removeFilter={removeFilter}
-                        clearAllFilters={clearAllFilters}
-                    />
+                    <>
+                        <ActiveFilters
+                            filters={filters}
+                            setFilters={setFilters}
+                            setSearchTerm={setSearchTerm}
+                            updateUrlWithState={updateUrlWithState}
+                        />
+
+                        <NoResultsMessage />
+                    </>
                 ) : (
                     <>
                         <ActiveFilters
                             filters={filters}
-                            removeFilter={removeFilter}
-                            clearAllFilters={clearAllFilters}
+                            setFilters={setFilters}
+                            setSearchTerm={setSearchTerm}
+                            updateUrlWithState={updateUrlWithState}
                         />
 
                         <ResearchTable
@@ -445,6 +435,7 @@ const LibraryCollection: React.FC = () => {
                             handleSelectItem={handleSelectItem}
                             handleSelectAllOnPage={handleSelectAllOnPage}
                             isAdmin={isAdmin}
+                            columns={visibleColumns}
                         />
 
                         <Pagination
