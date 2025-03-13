@@ -40,7 +40,7 @@ const LibraryCollection: React.FC = () => {
         {
             field: "PIDepartment",
             label: "PI Department",
-            visible: false,
+            visible: true,
         },
         {
             field: "DataSource",
@@ -210,13 +210,10 @@ const LibraryCollection: React.FC = () => {
     };
 
     // Component-specific state
-    const [currentPage, setCurrentPage] = useState<number>(Number(initialPage));
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
     const [isDeleting, setIsDeleting] = useState<boolean>(false);
     const [deleteError, setDeleteError] = useState<string | null>(null);
-
-    const itemsPerPage = 10;
 
     // Get user session to check role
     const { data: session } = useSession();
@@ -225,31 +222,11 @@ const LibraryCollection: React.FC = () => {
         session?.user?.roles.includes(Role.SystemAdmin) ||
         false;
 
-    // Pagination calculations
-    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentData = filteredData.slice(
-        startIndex,
-        startIndex + itemsPerPage
-    );
-
     // 处理搜索框变化
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newSearchTerm = e.target.value;
         setSearchTerm(newSearchTerm);
         updateUrlWithState({ searchTerm: newSearchTerm, page: 1 });
-    };
-
-    const handlePageInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { value } = e.target;
-        if (/^[1-9]\d*$/.test(value)) {
-            setCurrentPage(Number(value));
-        } else {
-            setCurrentPage(1);
-        }
-        if (Number(value) > totalPages) {
-            setCurrentPage(totalPages);
-        }
     };
 
     // Selection handling
@@ -320,14 +297,31 @@ const LibraryCollection: React.FC = () => {
         }
     };
 
+    // ==== Pagination ====
+    const [currentPage, setCurrentPage] = useState<number>(Number(initialPage));
+    const itemsPerPage = 10;
+    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const currentData = filteredData.slice(
+        startIndex,
+        startIndex + itemsPerPage
+    );
+
     const handlePageChange = (e: React.MouseEvent, page: number) => {
         e.preventDefault();
+        setCurrentPage(page);
+        updateUrlWithState({ page });
+    };
 
-        if (page >= 1 && page <= totalPages) {
-            setCurrentPage(page);
-            updateUrlWithState({ page });
+    const handlePageInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const { value } = e.target;
+        if (/^[1-9]\d*$/.test(value)) {
+            setCurrentPage(Number(value));
         } else {
             setCurrentPage(1);
+        }
+        if (Number(value) > totalPages) {
+            setCurrentPage(totalPages);
         }
     };
 
