@@ -5,21 +5,19 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 
 interface SearchSectionProps {
+    searchForm: SearchForm;
+    setSearchForm: React.Dispatch<React.SetStateAction<SearchForm>>;
     setSearchResults: (results: PaperSummary[]) => void;
     onResultsReady: () => void;
 }
 
 const SearchSection = ({
+    searchForm,
+    setSearchForm,
     setSearchResults,
     onResultsReady,
 }: SearchSectionProps) => {
     const [isSearching, setIsSearching] = useState(false);
-    // New state variables for search functionality
-    const [searchForm, setSearchForm] = useState<SearchForm>({
-        title: "",
-        journal: "",
-        year: "",
-    });
 
     // Handle search form changes
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {

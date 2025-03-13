@@ -2,18 +2,15 @@ import WithAuth from "@/components/WithAuth";
 import { Role } from "../api/auth/[...nextauth]";
 import "react-toastify/dist/ReactToastify.css";
 
-import React, { useEffect, useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
-
-import Button from "@/components/Button";
-import { Department } from "@/types/department";
-import { PaperSummary, ViewState } from "@/types/source";
+import React, { useState } from "react";
+import { ToastContainer } from "react-toastify";
+import { PaperSummary, SearchForm, ViewState, FormData } from "@/types/source";
 import SearchSection from "@/components/source/SearchSection";
 import SearchResults from "@/components/source/SearchResults";
-import { FormData } from "@/types/source";
 import FormSection from "@/components/source/FormSection";
 
 const SourceManagement = () => {
+    // Form Data
     const [data, setData] = useState<FormData>({
         index: "",
         journal: "",
@@ -31,6 +28,13 @@ const SourceManagement = () => {
         authorName: "",
         authorEmail: "",
         authorsList: [],
+    });
+
+    // Search Form
+    const [searchForm, setSearchForm] = useState<SearchForm>({
+        title: "",
+        journal: "",
+        year: "",
     });
     const [searchResults, setSearchResults] = useState<PaperSummary[]>([]);
     const [currentView, setCurrentView] = useState<ViewState>("search");
@@ -56,6 +60,8 @@ const SourceManagement = () => {
             {/* Search Section */}
             {currentView === "search" && (
                 <SearchSection
+                    searchForm={searchForm}
+                    setSearchForm={setSearchForm}
                     setSearchResults={setSearchResults}
                     onResultsReady={() => navigateTo("results")}
                 />
