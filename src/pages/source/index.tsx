@@ -4,69 +4,39 @@ import "react-toastify/dist/ReactToastify.css";
 
 import React, { useEffect, useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
-import { useRouter } from "next/router";
 
-import { eSearch } from "@/utils/eSearch";
-import { eSummary } from "@/utils/eSummary";
-import { eFetch } from "@/utils/eFetch";
 import Button from "@/components/Button";
 import { Department } from "@/types/department";
-import { Author } from "next-seo/lib/types";
-
-// Define the type for the form data
-interface FormData {
-    index: string;
-    journal: string;
-    title: string;
-    year: string;
-    abstract: string;
-    principalInvestigator: string;
-    piDepartment: string;
-    piRemarks: string;
-    dataSource: string;
-    population: string;
-    sampleSize: string;
-    remark: string;
-    doi: string;
-    authorName: string;
-    authorEmail: string;
-    authorsList: string[];
-}
-
-// Define the type for search form
-interface SearchForm {
-    title: string;
-    journal: string;
-    year: string;
-}
-
-// Define the type for paper summary
-interface PaperSummary {
-    uid: string;
-    title: string;
-    pubdate: string;
-    journal: string;
-    authors: string[];
-    doi: string;
-    [key: string]: any;
-}
+import { PaperSummary } from "@/types/source";
+import SearchSection from "@/components/source/SearchSection";
+import SearchResults from "@/components/source/SearchResults";
+import { FormData } from "@/types/source";
 
 const SourceManagement = () => {
     const [departments, setDepartments] = useState<Department[]>([]);
-
-    // New state variables for search functionality
-    const [searchForm, setSearchForm] = useState<SearchForm>({
-        title: "",
-        journal: "",
-        year: "",
-    });
-    const [isSearching, setIsSearching] = useState(false);
     const [searchResults, setSearchResults] = useState<PaperSummary[]>([]);
-    const [selectedPaperId, setSelectedPaperId] = useState<string | null>(null);
     const [showSearchSection, setShowSearchSection] = useState(true);
     const [showResultsSection, setShowResultsSection] = useState(false);
     const [showFormSection, setShowFormSection] = useState(false);
     const [isLoadingPaper, setIsLoadingPaper] = useState(false);
+    const [data, setData] = useState<FormData>({
+        index: "",
+        journal: "",
+        title: "",
+        year: "",
+        abstract: "",
+        principalInvestigator: "",
+        piDepartment: "",
+        piRemarks: "",
+        dataSource: "",
+        population: "",
+        sampleSize: "",
+        remark: "",
+        doi: "",
+        authorName: "",
+        authorEmail: "",
+        authorsList: [],
+    });
 
     // 获取部门列表
     useEffect(() => {
@@ -87,163 +57,6 @@ const SourceManagement = () => {
 
         fetchDepartments();
     }, []);
-
-    const [data, setData] = useState<FormData>({
-        index: "",
-        journal: "",
-        title: "",
-        year: "",
-        abstract: "",
-        principalInvestigator: "",
-        piDepartment: "",
-        piRemarks: "",
-        dataSource: "",
-        population: "",
-        sampleSize: "",
-        remark: "",
-        doi: "",
-        authorName: "",
-        authorEmail: "",
-        authorsList: [],
-    });
-
-    // Handle search form changes
-    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
-        setSearchForm((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-    };
-
-    // Handle search submission
-    const handleSearch = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setIsSearching(true);
-        setSearchResults([]);
-
-        try {
-            // Convert year to number if available
-            const searchParams = {
-                title: searchForm.title,
-                journal: searchForm.journal,
-                year: searchForm.year ? parseInt(searchForm.year) : undefined,
-            };
-
-            const searchResult = await eSearch(searchParams);
-
-            if (
-                searchResult &&
-                searchResult.esearchresult &&
-                searchResult.esearchresult.idlist &&
-                searchResult.esearchresult.idlist.length > 0
-            ) {
-                const ids = searchResult.esearchresult.idlist;
-                const summaryResults = await eSummary({
-                    ids: ids,
-                });
-
-                if (summaryResults) {
-                    const papers = Object.values(summaryResults);
-                    setSearchResults(papers as PaperSummary[]);
-                    setShowResultsSection(true);
-                } else {
-                    toast.warn(
-                        "No detailed information found for the search results."
-                    );
-                }
-            } else {
-                toast.warn("No papers found matching your search criteria.");
-            }
-        } catch (error) {
-            console.error("Error during search:", error);
-            toast.error("Error searching for papers. Please try again.");
-        } finally {
-            setIsSearching(false);
-        }
-    };
-
-    // Handle paper selection
-    const handleSelectPaper = async (paperId: string) => {
-        setSelectedPaperId(paperId);
-        setIsLoadingPaper(true); // Start loading
-
-        try {
-            // Get the paper details from eFetch
-            const paperDetails = await eFetch({
-                ids: [paperId],
-            });
-
-            // Find the paper in search results
-            const selectedPaper = searchResults.find(
-                (paper) => paper.uid === paperId
-            );
-
-            if (selectedPaper && paperDetails) {
-                // Extract information from abstract if available
-                let extractResult = null;
-                if (paperDetails[paperId]) {
-                    let abstract = paperDetails[paperId];
-
-                    const response = await fetch(
-                        `${process.env.NEXT_PUBLIC_SUB_PATH}/api/extract`,
-                        {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json",
-                            },
-                            body: JSON.stringify({
-                                text: abstract,
-                            }),
-                        }
-                    );
-
-                    if (response.ok) {
-                        extractResult = await response.json();
-                        console.log("Extraction result:", extractResult);
-                    } else {
-                        console.error(
-                            "Failed to extract information from abstract"
-                        );
-                    }
-                }
-
-                const { sampleSize, population, dataSource } =
-                    extractResult || {};
-
-                // Update form data with paper details
-                setData((prevData) => ({
-                    ...prevData,
-                    title: selectedPaper.title || "",
-                    journal: selectedPaper.journal || "",
-                    year: selectedPaper.pubdate
-                        ? selectedPaper.pubdate.substring(0, 4)
-                        : "",
-                    doi: selectedPaper.doi || "",
-                    abstract: paperDetails[paperId] || "",
-                    authorsList: selectedPaper.authors
-                        ? selectedPaper.authors
-                        : [],
-                    principalInvestigator: selectedPaper.principalInvestigator,
-                    sampleSize: sampleSize || "",
-                    population: population || "",
-                    dataSource: dataSource || "",
-                }));
-
-                // Hide search and results sections, show form
-                setShowSearchSection(false);
-                setShowResultsSection(false);
-                setShowFormSection(true);
-
-                toast.success("Paper details loaded successfully.");
-            }
-        } catch (error) {
-            console.error("Error fetching paper details:", error);
-            toast.error("Error loading paper details. Please try again.");
-        } finally {
-            setIsLoadingPaper(false); // Stop loading regardless of outcome
-        }
-    };
 
     // Function to go back to search
     const goBackToSearch = () => {
@@ -362,164 +175,24 @@ const SourceManagement = () => {
 
             {/* Search Section */}
             {showSearchSection && (
-                <div className="bg-white shadow mb-8 rounded-lg overflow-hidden">
-                    <div className="px-6 py-5 border-b border-gray-200">
-                        <h2 className="text-lg font-medium text-gray-800">
-                            Search for Papers
-                        </h2>
-                        <p className="mt-1 text-sm text-gray-500">
-                            Enter basic information to find papers
-                        </p>
-                    </div>
-                    {/* Search for papers form */}
-                    <form onSubmit={handleSearch} className="px-6 py-5">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {/* Title */}
-                            <div className="md:col-span-2">
-                                <label
-                                    htmlFor="searchTitle"
-                                    className="block text-sm font-medium text-gray-700 mb-1"
-                                >
-                                    Title{" "}
-                                    <span className="text-red-500">*</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    id="searchTitle"
-                                    name="title"
-                                    value={searchForm.title}
-                                    onChange={handleSearchChange}
-                                    className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
-                                    placeholder="Enter paper title"
-                                    required
-                                />
-                            </div>
-
-                            {/* Journal */}
-                            <div>
-                                <label
-                                    htmlFor="searchJournal"
-                                    className="block text-sm font-medium text-gray-700 mb-1"
-                                >
-                                    Journal
-                                </label>
-                                <input
-                                    type="text"
-                                    id="searchJournal"
-                                    name="journal"
-                                    value={searchForm.journal}
-                                    onChange={handleSearchChange}
-                                    className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
-                                    placeholder="Journal name"
-                                />
-                            </div>
-
-                            {/* Year */}
-                            <div>
-                                <label
-                                    htmlFor="searchYear"
-                                    className="block text-sm font-medium text-gray-700 mb-1"
-                                >
-                                    Year
-                                </label>
-                                <input
-                                    type="text"
-                                    id="searchYear"
-                                    name="year"
-                                    value={searchForm.year}
-                                    onChange={handleSearchChange}
-                                    className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
-                                    placeholder="YYYY"
-                                    pattern="\d{4}"
-                                    title="Please enter a valid year (YYYY)"
-                                />
-                            </div>
-                        </div>
-
-                        <div className="my-6 flex justify-center">
-                            <button
-                                type="submit"
-                                disabled={isSearching}
-                                className="inline-flex items-center justify-center px-8 py-3 bg-teal-600 hover:bg-teal-700 rounded-md text-white font-medium shadow-sm transition-colors disabled:bg-teal-400"
-                            >
-                                {isSearching ? (
-                                    <span>Searching...</span>
-                                ) : (
-                                    <span>Search Papers</span>
-                                )}
-                            </button>
-                        </div>
-                    </form>
-                </div>
+                <SearchSection
+                    setSearchResults={setSearchResults}
+                    setShowResultsSection={setShowResultsSection}
+                />
             )}
 
             {/* Search Results */}
             {showResultsSection && (
-                <div className="bg-white shadow rounded-lg mb-8 overflow-hidden">
-                    {/* Header */}
-                    <div className="px-6 py-5 border-b border-gray-200">
-                        <h2 className="text-lg font-medium text-gray-800">
-                            Search Results
-                        </h2>
-                        <p className="mt-1 text-sm text-gray-500">
-                            Select a paper to use its data
-                        </p>
-                    </div>
-
-                    {/* Result list */}
-                    <div className="px-6 py-5">
-                        {searchResults.length === 0 ? (
-                            <p className="text-center text-gray-500">
-                                No papers found.
-                            </p>
-                        ) : (
-                            <div className="space-y-4">
-                                {searchResults.map((paper) => (
-                                    <div
-                                        key={paper.uid}
-                                        className={`border border-gray-200 rounded-md p-4 hover:bg-gray-50 transition-colors ${isLoadingPaper && selectedPaperId === paper.uid ? "opacity-75" : "cursor-pointer"}`}
-                                        onClick={() =>
-                                            !isLoadingPaper &&
-                                            handleSelectPaper(paper.uid)
-                                        }
-                                    >
-                                        <h3 className="text-md text-gray-800 font-medium">
-                                            {paper.title}
-                                        </h3>
-                                        <p className="text-sm text-gray-800 mt-1">
-                                            <span className="font-medium">
-                                                Journal:
-                                            </span>{" "}
-                                            {paper.journal || "N/A"}
-                                        </p>
-                                        <p className="text-sm text-gray-800">
-                                            <span className="font-medium">
-                                                Published:
-                                            </span>{" "}
-                                            {paper.pubdate || "N/A"}
-                                        </p>
-                                        <p className="text-sm text-gray-800">
-                                            <span className="font-medium">
-                                                Authors:
-                                            </span>{" "}
-                                            {paper.authors
-                                                ? paper.authors.join(", ")
-                                                : "N/A"}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                        <div className="my-8 flex justify-center">
-                            <Button
-                                onClick={goBackToSearch}
-                                disabled={isLoadingPaper}
-                            >
-                                Back to Search
-                            </Button>
-                        </div>
-                    </div>
-                </div>
+                <SearchResults
+                    isLoadingPaper={isLoadingPaper}
+                    setIsLoadingPaper={setIsLoadingPaper}
+                    setData={setData}
+                    searchResults={searchResults}
+                    goBackToSearch={goBackToSearch}
+                    setShowFormSection={setShowFormSection}
+                    setShowResultsSection={setShowResultsSection}
+                    setShowSearchSection={setShowSearchSection}
+                />
             )}
 
             {/* Loading overlay for the whole page when loading a paper */}
