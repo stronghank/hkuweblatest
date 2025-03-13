@@ -10,9 +10,7 @@ interface SearchResultsProps {
     setIsLoadingPaper: (loading: boolean) => void;
     goBackToSearch: () => void;
     setData: React.Dispatch<React.SetStateAction<FormData>>;
-    setShowSearchSection: (show: boolean) => void;
-    setShowResultsSection: (show: boolean) => void;
-    setShowFormSection: (show: boolean) => void;
+    onPaperSelected: () => void;
 }
 
 const SearchResults = ({
@@ -21,9 +19,7 @@ const SearchResults = ({
     setIsLoadingPaper,
     goBackToSearch,
     setData,
-    setShowSearchSection,
-    setShowResultsSection,
-    setShowFormSection,
+    onPaperSelected,
 }: SearchResultsProps) => {
     const [selectedPaperId, setSelectedPaperId] = useState<string | null>(null);
 
@@ -95,9 +91,7 @@ const SearchResults = ({
                 }));
 
                 // Hide search and results sections, show form
-                setShowSearchSection(false);
-                setShowResultsSection(false);
-                setShowFormSection(true);
+                onPaperSelected();
 
                 toast.success("Paper details loaded successfully.");
             }

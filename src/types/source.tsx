@@ -35,3 +35,5 @@ export interface FormData {
     authorEmail: string;
     authorsList: string[];
 }
+
+export type ViewState = "search" | "results" | "form";

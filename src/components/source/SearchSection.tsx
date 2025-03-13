@@ -1,4 +1,4 @@
-import { PaperSummary, SearchForm } from "@/types/source";
+import { PaperSummary, SearchForm, ViewState } from "@/types/source";
 import { eSearch } from "@/utils/eSearch";
 import { eSummary } from "@/utils/eSummary";
 import { useState } from "react";
@@ -6,12 +6,12 @@ import { toast } from "react-toastify";
 
 interface SearchSectionProps {
     setSearchResults: (results: PaperSummary[]) => void;
-    setShowResultsSection: (show: boolean) => void;
+    onResultsReady: () => void;
 }
 
 const SearchSection = ({
     setSearchResults,
-    setShowResultsSection,
+    onResultsReady,
 }: SearchSectionProps) => {
     const [isSearching, setIsSearching] = useState(false);
     // New state variables for search functionality
@@ -60,7 +60,7 @@ const SearchSection = ({
                 if (summaryResults) {
                     const papers = Object.values(summaryResults);
                     setSearchResults(papers as PaperSummary[]);
-                    setShowResultsSection(true);
+                    onResultsReady();
                 } else {
                     toast.warn(
                         "No detailed information found for the search results."
