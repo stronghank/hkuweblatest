@@ -13,6 +13,21 @@ interface ResearchTableProps {
     columns: ColumnConfig[];
 }
 
+interface ColumnWidthConfig {
+    [key: string]: string; // 字段名对应的宽度，例如 { "Title": "300px" }
+}
+
+const defaultColumnWidths: ColumnWidthConfig = {
+    Title: "300px", // 标题列较宽
+    Journal: "200px",
+    Year: "80px", // 年份列可以窄一些
+    SampleSize: "150px",
+    Population: "200px",
+    PrincipalInvestigator: "200px",
+    PIDepartment: "180px",
+    DataSource: "150px",
+};
+
 const SortableHeader = ({
     field,
     sortField,
@@ -196,6 +211,13 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                                     <td
                                         key={column.field}
                                         className="p-3 text-gray-800"
+                                        style={{
+                                            minWidth:
+                                                defaultColumnWidths[
+                                                    column.field
+                                                ] || "auto",
+                                            whiteSpace: "normal",
+                                        }}
                                     >
                                         {item[column.field]}
                                     </td>

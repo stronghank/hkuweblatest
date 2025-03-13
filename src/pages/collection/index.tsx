@@ -11,45 +11,37 @@ import ResearchTable from "@/components/collection/ResearchTable";
 import Pagination from "@/components/collection/Pagination";
 import DeleteModal from "@/components/collection/DeleteModal";
 import ActiveFilters from "@/components/collection/ActiveFilters";
+import ColumnSelector from "@/components/collection/ColumnSelector";
 import { useRouter } from "next/router";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 
 const LibraryCollection: React.FC = () => {
-    const allColumns: ColumnConfig[] = [
+    // 默认列配置
+    const defaultColumns: ColumnConfig[] = [
         { field: "Title", label: "Title", visible: true },
-        {
-            field: "Journal",
-            label: "Journal",
-            visible: false,
-        },
-        {
-            field: "SampleSize",
-            label: "Sample Size",
-            visible: true,
-        },
-        {
-            field: "Population",
-            label: "Population",
-            visible: true,
-        },
+        { field: "Journal", label: "Journal", visible: false },
+        { field: "SampleSize", label: "Sample Size", visible: true },
+        { field: "Population", label: "Population", visible: true },
         { field: "Year", label: "Year", visible: true },
         {
             field: "PrincipalInvestigator",
             label: "Principal Investigator",
             visible: true,
         },
-        {
-            field: "PIDepartment",
-            label: "PI Department",
-            visible: true,
-        },
-        {
-            field: "DataSource",
-            label: "Data Source",
-            visible: false,
-        },
+        { field: "PIDepartment", label: "PI Department", visible: false },
+        { field: "DataSource", label: "Data Source", visible: false },
     ];
 
-    const visibleColumns = allColumns.filter((column) => column.visible);
+    // 使用 localStorage 存储用户列设置，以在页面刷新后保持设置
+    const [columns, setColumns] = useLocalStorage<ColumnConfig[]>(
+        "library-collection-columns",
+        defaultColumns
+    );
+
+    // 获取可见的列
+    const visibleColumns = columns.filter((col) => col.visible === true);
+
+    // 其余代码和之前相同
     const searchParams = useSearchParams();
     const router = useRouter();
     const initialSearchTerm = searchParams.get("search") || "";
@@ -59,18 +51,39 @@ const LibraryCollection: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [searchTerm, setSearchTerm] = useState<string>(initialSearchTerm);
 
+    // 处理列设置变化
+    const handleColumnChange = (updatedColumns: ColumnConfig[]) => {
+        setColumns(updatedColumns);
+    };
+
+    // 创建基于可见列的筛选器
     const createInitialFilters = () => {
         const initialFilters: Record<string, string> = {};
 
         visibleColumns.forEach((column) => {
-            const fieldName = column.field;
+            const fieldName = column.field.toLowerCase();
             initialFilters[fieldName] =
                 searchParams.get(`filter_${fieldName}`) || "";
         });
 
         return initialFilters;
     };
+
     const [filters, setFilters] = useState(createInitialFilters());
+
+    // 当列设置变化时，更新筛选器
+    useEffect(() => {
+        setFilters((prev) => {
+            const newFilters: Record<string, string> = {};
+
+            visibleColumns.forEach((column) => {
+                const fieldName = column.field.toLowerCase();
+                newFilters[fieldName] = prev[fieldName] || "";
+            });
+
+            return newFilters;
+        });
+    }, [columns]);
 
     // get research data
     useEffect(() => {
@@ -364,6 +377,12 @@ const LibraryCollection: React.FC = () => {
                             {filteredData.length === 1 ? "entry" : "entries"}{" "}
                             found
                         </span>
+
+                        {/* 添加列选择器 */}
+                        <ColumnSelector
+                            columns={columns}
+                            onColumnChange={handleColumnChange}
+                        />
 
                         {/* Delete Button for admins */}
                         {isAdmin && selectedItems.length > 0 && (
