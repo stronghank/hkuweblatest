@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface PaginationProps {
   currentPage: number;
@@ -17,7 +17,7 @@ const Pagination: React.FC<PaginationProps> = ({
   itemsPerPage,
   totalItems,
   handlePageChange,
-  handlePageInputChange
+  handlePageInputChange,
 }) => {
   return (
     <div className="mt-6 flex items-center justify-between">
@@ -26,8 +26,7 @@ const Pagination: React.FC<PaginationProps> = ({
         <span className="font-medium">
           {Math.min(startIndex + itemsPerPage, totalItems)}
         </span>{" "}
-        of <span className="font-medium">{totalItems}</span>{" "}
-        results
+        of <span className="font-medium">{totalItems}</span> results
       </div>
 
       <div className="flex items-center space-x-2">

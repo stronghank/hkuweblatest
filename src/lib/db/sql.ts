@@ -12,10 +12,10 @@ const config: sql.config = {
   options: {
     encrypt: false,
     trustServerCertificate: true,
-  }
-}
+  },
+};
 
 const pool = new sql.ConnectionPool(config);
 const poolConnect = pool.connect();
 
-export { sql, pool, poolConnect }
+export { sql, pool, poolConnect };

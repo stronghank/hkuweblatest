@@ -1,21 +1,21 @@
-import axios from 'axios';
-import type { NextAuthOptions, Profile } from 'next-auth';
-import NextAuth from 'next-auth';
-import KeycloakProvider from 'next-auth/providers/keycloak';
+import axios from "axios";
+import type { NextAuthOptions, Profile } from "next-auth";
+import NextAuth from "next-auth";
+import KeycloakProvider from "next-auth/providers/keycloak";
 
 export enum Role {
-  User = 'Role_Webcatalog_HKUMed',
-  LibraryAdmin = 'Role_Webcatalog_Library_Admin',
-  SystemAdmin = 'Role_Webcatalog_System_Admin',
+  User = "Role_Webcatalog_HKUMed",
+  LibraryAdmin = "Role_Webcatalog_Library_Admin",
+  SystemAdmin = "Role_Webcatalog_System_Admin",
 }
 
 const ALLOWED_ROLES = [
-  'Role_Webcatalog_Library_Admin',
-  'Role_Webcatalog_HKUMed',
-  'Role_Webcatalog_System_Admin',
+  "Role_Webcatalog_Library_Admin",
+  "Role_Webcatalog_HKUMed",
+  "Role_Webcatalog_System_Admin",
 ];
-const ADMIN_ROLE = 'Role_Webcatalog_Library_Admin';
-const SYS_ADMIN_ROLE = 'Role_Webcatalog_System_Admin';
+const ADMIN_ROLE = "Role_Webcatalog_Library_Admin";
+const SYS_ADMIN_ROLE = "Role_Webcatalog_System_Admin";
 
 // Extend the Profile type
 interface KeycloakProfile extends Profile {
@@ -26,21 +26,21 @@ interface KeycloakProfile extends Profile {
 async function getAdminAccessToken() {
   const tokenUrl = `${process.env.NEXT_KEYCLOAK_ISSUER}/protocol/openid-connect/token`;
   const params = new URLSearchParams();
-  params.append('client_id', process.env.NEXT_KEYCLOAK_ID!);
-  params.append('client_secret', process.env.NEXT_KEYCLOAK_SECRET!);
-  params.append('grant_type', 'client_credentials');
+  params.append("client_id", process.env.NEXT_KEYCLOAK_ID!);
+  params.append("client_secret", process.env.NEXT_KEYCLOAK_SECRET!);
+  params.append("grant_type", "client_credentials");
   try {
     const response = await axios.post(tokenUrl, params);
     return (response.data as any).access_token;
   } catch (error) {
-    console.error('Error getting admin access token:', error);
+    console.error("Error getting admin access token:", error);
     return null;
   }
 }
 
 async function fetchAdditionalUserInfo(
   userUUID: string,
-  adminAccessToken: string,
+  adminAccessToken: string
 ) {
   const userUrl = `${process.env.NEXT_KEYCLOAK_URL}/admin/realms/${process.env.NEXT_KEYCLOAK_REALM}/users/${userUUID}`;
   try {
@@ -49,7 +49,7 @@ async function fetchAdditionalUserInfo(
     });
     return userResponse.data;
   } catch (error) {
-    console.error('Error fetching additional user info:', error);
+    console.error("Error fetching additional user info:", error);
     return null;
   }
 }
@@ -62,7 +62,7 @@ async function fetchUserRoles(userUUID: string, adminAccessToken: string) {
     });
     return rolesResponse.data;
   } catch (error) {
-    console.error('Error fetching user roles:', error);
+    console.error("Error fetching user roles:", error);
     return null;
   }
 }
@@ -75,7 +75,7 @@ export const authOptions: NextAuthOptions = {
       issuer: process.env.NEXT_KEYCLOAK_ISSUER,
       authorization: {
         params: {
-          prompt: 'login', 
+          prompt: "login",
         },
       },
     }),
@@ -84,19 +84,19 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, account, profile }) {
       if (account && profile) {
         const keycloakProfile = profile as KeycloakProfile;
-        token.uid = keycloakProfile.preferred_username || '';
+        token.uid = keycloakProfile.preferred_username || "";
 
-        console.log('Keycloak Profile:', keycloakProfile);
+        console.log("Keycloak Profile:", keycloakProfile);
 
         if (keycloakProfile.sub) {
           const adminAccessToken = await getAdminAccessToken();
           if (adminAccessToken) {
             const userData: any = await fetchAdditionalUserInfo(
               keycloakProfile.sub,
-              adminAccessToken,
+              adminAccessToken
             );
             if (userData) {
-              console.log('User Data:', userData);
+              console.log("User Data:", userData);
               token.hkuno = userData.attributes?.HKUno?.[0];
               token.name =
                 userData.attributes?.Name?.[0] || keycloakProfile.name;
@@ -104,30 +104,32 @@ export const authOptions: NextAuthOptions = {
 
             const userRoles: any = await fetchUserRoles(
               keycloakProfile.sub,
-              adminAccessToken,
+              adminAccessToken
             );
             if (userRoles) {
-              console.log('User Roles:', userRoles);
+              console.log("User Roles:", userRoles);
               token.roles =
                 userRoles.realmMappings?.map(
-                  (role: { name: string }) => role.name,
+                  (role: { name: string }) => role.name
                 ) || [];
 
               // Check if user has at least one allowed role
               const hasAllowedRole = (token as any).roles.some((role: string) =>
-                ALLOWED_ROLES.includes(role),
+                ALLOWED_ROLES.includes(role)
               );
               if (!hasAllowedRole) {
                 throw new Error(
-                  'You do not have permission to access this system.',
+                  "You do not have permission to access this system."
                 );
               }
 
               // Set isAdmin flag
-              token.isAdmin = (token as any).roles.includes(ADMIN_ROLE) || (token as any).roles.includes(SYS_ADMIN_ROLE);
+              token.isAdmin =
+                (token as any).roles.includes(ADMIN_ROLE) ||
+                (token as any).roles.includes(SYS_ADMIN_ROLE);
             }
           } else {
-            console.error('Failed to obtain admin access token');
+            console.error("Failed to obtain admin access token");
           }
         }
       }
@@ -141,7 +143,7 @@ export const authOptions: NextAuthOptions = {
         (session.user as any).roles = token.roles as string[];
         (session.user as any).isAdmin = token.isAdmin as boolean;
       }
-      console.log('Options.ts return session: ', session);
+      console.log("Options.ts return session: ", session);
       return session;
     },
     async signIn({ user, account, profile, email, credentials }) {
@@ -152,15 +154,15 @@ export const authOptions: NextAuthOptions = {
         if (adminAccessToken) {
           const userRoles: any = await fetchUserRoles(
             keycloakProfile.sub,
-            adminAccessToken,
+            adminAccessToken
           );
           if (userRoles) {
             const roles =
               userRoles.realmMappings?.map(
-                (role: { name: string }) => role.name,
+                (role: { name: string }) => role.name
               ) || [];
             const hasAllowedRole = roles.some((role: string) =>
-              ALLOWED_ROLES.includes(role),
+              ALLOWED_ROLES.includes(role)
             );
             if (!hasAllowedRole) {
               return `${process.env.NEXT_PUBLIC_SUB_PATH}/auth/access-denied`;

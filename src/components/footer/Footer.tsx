@@ -4,7 +4,7 @@ import Logo from "../header/Logo";
 
 export const Footer = () => {
   const router = useRouter();
-  
+
   return (
     <footer className="w-full bg-gray-800 text-white py-8">
       <div className="container mx-auto px-4 max-w-6xl">
@@ -14,23 +14,32 @@ export const Footer = () => {
             <h3 className="text-lg font-bold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/privacy-policy" className="text-gray-300 hover:text-white transition duration-200">
+                <Link
+                  href="/privacy-policy"
+                  className="text-gray-300 hover:text-white transition duration-200"
+                >
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition duration-200">
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition duration-200"
+                >
                   User Guide (PDF)
                 </a>
               </li>
               <li>
-                <Link href="/contact" className="text-gray-300 hover:text-white transition duration-200">
+                <Link
+                  href="/contact"
+                  className="text-gray-300 hover:text-white transition duration-200"
+                >
                   Contact Us
                 </Link>
               </li>
             </ul>
           </div>
-          
+
           {/* Contact Information */}
           <div>
             <h3 className="text-lg font-bold mb-4">Contact</h3>
@@ -38,7 +47,7 @@ export const Footer = () => {
             <p className="mb-2">LKS Faculty of Medicine</p>
             <p>The University of Hong Kong</p>
           </div>
-          
+
           {/* Partner Logos */}
           <div>
             <h3 className="text-lg font-bold mb-4">Partners</h3>
@@ -47,7 +56,7 @@ export const Footer = () => {
             </div>
           </div>
         </div>
-        
+
         <div className="border-t border-gray-700 pt-4 text-center text-sm text-gray-400">
           © 2024 HKUMed Research Data Catalogue. All rights reserved.
         </div>

@@ -6,124 +6,135 @@ import { capitalizeTitle } from "@/utils/utils";
 
 // Define the data structure type
 interface ResearchData {
-  Id: number;
-  Index: number;
-  Journal: string;
-  Title: string;
-  Year: number;
-  Abstract: string;
-  PrincipalInvestigator: string;
-  PIDepartment: string;
-  PIRemarks: string;
-  DataSource: string;
-  Population: string;
-  SampleSize: string;
-  Remark: string;
-  DOI: string;
-  Authors: string; // Added for better visualization
-  Status: string; // Added for better visualization
+    Id: number;
+    Index: number;
+    Journal: string;
+    Title: string;
+    Year: number;
+    Abstract: string;
+    PrincipalInvestigator: string;
+    PIDepartment: string;
+    PIRemarks: string;
+    DataSource: string;
+    Population: string;
+    SampleSize: string;
+    Remark: string;
+    DOI: string;
+    Authors: string; // Added for better visualization
+    Status: string; // Added for better visualization
 }
 
 interface DetailedPageProps {
-  id: number; // Expecting a number
+    id: number; // Expecting a number
 }
 
 const DetailedPage: React.FC<DetailedPageProps> = () => {
-  const [data, setData] = useState<ResearchData | null>(null);
-  const router = useRouter();
-  const id = Number(router.query.id);
+    const [data, setData] = useState<ResearchData | null>(null);
+    const router = useRouter();
+    const id = Number(router.query.id);
 
-  useEffect(() => {
-    if (id) {
-      const fetchData = async () => {
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/collection/${id}`
-        );
-        if (response.ok) {
-          const result = await response.json();
-          setData(result[0]);
-        } else {
-          console.error("Failed to fetch data");
+    useEffect(() => {
+        if (id) {
+            const fetchData = async () => {
+                const response = await fetch(
+                    `${process.env.NEXT_PUBLIC_SUB_PATH}/api/collection/${id}`
+                );
+                if (response.ok) {
+                    const result = await response.json();
+                    setData(result[0]);
+                } else {
+                    console.error("Failed to fetch data");
+                }
+            };
+
+            fetchData();
         }
-      };
+    }, [id]);
 
-      fetchData();
-    }
-  }, [id]);
-  
-  return (
-    data ? (
-      <div className="px-32 py-8 mx-auto border border-gray-300 bg-white text-gray-700 shadow-md">
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl font-bold">{capitalizeTitle(data.Title)}</h1>
-          </div>
-
-          <div className="mb-4 text-gray-700 flex flex-col gap-2">
-            <p>
-              <strong>Principal Investigator (PI):</strong>{" "}
-              {data.PrincipalInvestigator}
-            </p>
-            <p>
-              <strong>PI Department:</strong> {data.PIDepartment}
-            </p>
-            <p>
-              <strong>Journal:</strong> {data.Journal}{" "}
-              <span className="text-gray-500">({data.Year})</span>
-            </p>
-            <p>
-              <strong>Data Source:</strong> {data.DataSource}
-            </p>
-            <p>
-              <strong>Sample Size:</strong> {data.SampleSize}
-            </p>
-            <p>
-              <strong>Polulation:</strong> {data.Population}
-            </p>
-            {data.Authors && JSON.parse(data.Authors).length > 0 && (
-              <p>
-                <strong>Authors:</strong>{" "}
-                {JSON.parse(data.Authors).map((author: any, index: any) => (
-                  <span key={index}>
-                    {author.name} ({author.email})
-                    {index < JSON.parse(data.Authors).length - 1 ? ", " : ""}
-                  </span>
-                ))}
-              </p>
-            )}
-            <p className="text-gray-700">
-              <strong>PIRemarks:</strong> {data.PIRemarks}
-            </p>
-            <p className="text-gray-700">
-              <strong>Feasibility of sharing:</strong> {data.Remark}
-            </p>
-          </div>
-
-          <h2 className="mb-2 mt-6 text-xl font-semibold">Abstract</h2>
-          <p className="mb-4 text-gray-700">{data.Abstract}</p>
-
-          {data.Authors && (
-            <div className="mt-6">
-              <span className="font-semibold">DOI:</span>
-              <a
-                href={data.DOI}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-1 text-blue-600 hover:underline"
-              >
-                {data.DOI}
-              </a>
+    return data ? (
+        <div className="px-32 py-32 mx-auto border border-gray-300 bg-white text-gray-700 shadow-md">
+            <div className="mb-8 text-center">
+                <h1 className="text-3xl font-bold">
+                    {capitalizeTitle(data.Title)}
+                </h1>
             </div>
-          )}
-          <div className="mt-12 flex justify-center">
-            <Button variant="primary" onClick={() => router.push("/collection")}>
-              Back to Library Collection
-            </Button>
-          </div>
-      </div>
+
+            <div className="mb-4 text-gray-700 flex flex-col gap-2">
+                <p>
+                    <strong>Principal Investigator (PI):</strong>{" "}
+                    {data.PrincipalInvestigator}
+                </p>
+                <p>
+                    <strong>PI Department:</strong> {data.PIDepartment}
+                </p>
+                <p>
+                    <strong>Journal:</strong> {data.Journal}{" "}
+                    <span className="text-gray-500">({data.Year})</span>
+                </p>
+                <p>
+                    <strong>Data Source:</strong> {data.DataSource}
+                </p>
+                <p>
+                    <strong>Sample Size:</strong> {data.SampleSize}
+                </p>
+                <p>
+                    <strong>Polulation:</strong> {data.Population}
+                </p>
+                {data.Authors && JSON.parse(data.Authors).length > 0 && (
+                    <p>
+                        <strong>Authors:</strong>{" "}
+                        {JSON.parse(data.Authors).map(
+                            (author: any, index: any) => (
+                                <span key={index}>
+                                    {author.name} ({author.email})
+                                    {index < JSON.parse(data.Authors).length - 1
+                                        ? ", "
+                                        : ""}
+                                </span>
+                            )
+                        )}
+                    </p>
+                )}
+                <p className="text-gray-700">
+                    <strong>PIRemarks:</strong> {data.PIRemarks}
+                </p>
+                <p className="text-gray-700">
+                    <strong>Feasibility of sharing:</strong> {data.Remark}
+                </p>
+            </div>
+
+            <h2 className="mb-2 mt-6 text-xl font-semibold">Abstract</h2>
+            <p className="mb-4 text-gray-700">{data.Abstract}</p>
+
+            {data.Authors && (
+                <div className="mt-6">
+                    <span className="font-semibold">DOI:</span>
+                    <a
+                        href={data.DOI}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-1 text-blue-600 hover:underline"
+                    >
+                        {data.DOI}
+                    </a>
+                </div>
+            )}
+            <div className="mt-12 flex justify-center">
+                <Button
+                    variant="primary"
+                    onClick={() => {
+                        const returnPath =
+                            (router.query.returnTo as string) || "/collection";
+                        router.push(returnPath);
+                    }}
+                >
+                    Back to Library Collection
+                </Button>
+            </div>
+        </div>
     ) : (
-      <ErrorPage statusCode={404} />
-    )
-  );
+        <ErrorPage statusCode={404} />
+    );
 };
 
 export default DetailedPage;

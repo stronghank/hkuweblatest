@@ -1,3 +1,1 @@
-export interface Collection {
-  
-}
+export interface Collection {}

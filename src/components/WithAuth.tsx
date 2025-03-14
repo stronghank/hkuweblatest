@@ -4,7 +4,6 @@ import { useRouter } from "next/router";
 import { Role } from "@/pages/api/auth/[...nextauth]";
 import ErrorPage from "@/pages/error";
 
-
 export default function WithAuth<T extends object>(
   WrappedComponent: ComponentType<T>,
   allowedRoles: Role[] = [],
@@ -12,7 +11,11 @@ export default function WithAuth<T extends object>(
   return function WithAuthComponent(props: T) {
     const { data: session, status } = useSession();
     const router = useRouter();
-    console.log('WithAuth HOC:', { session, status, time: new Date().toISOString() });
+    console.log("WithAuth HOC:", {
+      session,
+      status,
+      time: new Date().toISOString(),
+    });
 
     // check if user has the access to the page
     const hasRequiredRole = () => {
@@ -26,7 +29,7 @@ export default function WithAuth<T extends object>(
 
       const userRole = session?.user?.roles as Role[];
       return allowedRoles.some((role) => userRole.includes(role));
-    }
+    };
 
     if (status === "loading") {
       return (
@@ -38,15 +41,11 @@ export default function WithAuth<T extends object>(
     }
 
     if (status === "unauthenticated" && allowedRoles.length > 0) {
-      return (
-        <ErrorPage errorCode="unauthorized" />
-      );
+      return <ErrorPage errorCode="unauthorized" />;
     }
 
     if (status === "authenticated" && !hasRequiredRole()) {
-      return (
-        <ErrorPage errorCode="forbidden" />
-      );
+      return <ErrorPage errorCode="forbidden" />;
     }
 
     return <WrappedComponent {...props} />;
