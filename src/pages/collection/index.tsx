@@ -11,10 +11,10 @@ import ResearchTable from "@/components/collection/ResearchTable";
 import Pagination from "@/components/collection/Pagination";
 import DeleteModal from "@/components/collection/DeleteModal";
 import ActiveFilters from "@/components/collection/ActiveFilters";
-import ColumnSelector from "@/components/collection/ColumnSelector";
 import { useRouter } from "next/router";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import PageHeader from "@/components/shared/PageHeader";
+import ResearchTableHeader from "@/components/collection/ResearchTableHeader";
 
 const LibraryCollection: React.FC = () => {
     // default columns
@@ -356,48 +356,13 @@ const LibraryCollection: React.FC = () => {
 
             {/* Results Section */}
             <div className="bg-white rounded-xl shadow-md p-6">
-                <div className="mb-4 flex justify-between items-center">
-                    <h2 className="text-xl font-semibold text-gray-800">
-                        Results
-                    </h2>
-                    <div className="flex items-center">
-                        <span className="text-gray-500 text-sm mr-4">
-                            {filteredData.length}{" "}
-                            {filteredData.length === 1 ? "entry" : "entries"}{" "}
-                            found
-                        </span>
-
-                        {/* Column Selector */}
-                        <ColumnSelector
-                            columns={columns}
-                            onColumnChange={handleColumnChange}
-                        />
-
-                        {/* Delete Button for admins */}
-                        {isAdmin && selectedItems.length > 0 && (
-                            <button
-                                onClick={() => setIsDeleteModalOpen(true)}
-                                className="ml-2 bg-red-600 hover:bg-red-700 text-white py-1 px-3 rounded-md text-sm flex items-center"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="h-4 w-4 mr-1"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                                    />
-                                </svg>
-                                Delete Selected ({selectedItems.length})
-                            </button>
-                        )}
-                    </div>
-                </div>
+                <ResearchTableHeader
+                    filteredData={filteredData}
+                    columns={columns}
+                    handleColumnChange={handleColumnChange}
+                    selectedItems={selectedItems}
+                    setIsDeleteModalOpen={setIsDeleteModalOpen}
+                />
 
                 {error && (
                     <div className="p-4 mb-4 bg-red-50 border border-red-200 text-red-700 rounded-lg">
