@@ -133,17 +133,31 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         const aValue = a[sortField];
         const bValue = b[sortField];
 
-        if (typeof aValue === "string" && typeof bValue === "string") {
-            return sortDirection === "asc"
-                ? aValue.localeCompare(bValue)
-                : bValue.localeCompare(aValue);
+        // check if the values are empty
+        const aEmpty = aValue === null || aValue === undefined || aValue === "";
+        const bEmpty = bValue === null || bValue === undefined || bValue === "";
+
+        // empty value always goes to the end, regardless of sort direction
+        if (aEmpty && bEmpty) return 0;
+        if (aEmpty) return 1; // 空值永远放在最后，无论排序方向
+        if (bEmpty) return -1;
+
+        // parse all values as strings for comparison
+        const aString = String(aValue);
+        const bString = String(bValue);
+
+        // try to parse as numbers
+        const aNum = parseFloat(aString);
+        const bNum = parseFloat(bString);
+
+        if (!isNaN(aNum) && !isNaN(bNum)) {
+            return sortDirection === "asc" ? aNum - bNum : bNum - aNum;
         }
 
-        if (typeof aValue === "number" && typeof bValue === "number") {
-            return sortDirection === "asc" ? aValue - bValue : bValue - aValue;
-        }
-
-        return 0;
+        // default to string comparison
+        return sortDirection === "asc"
+            ? aString.localeCompare(bString, undefined, { numeric: true })
+            : bString.localeCompare(aString, undefined, { numeric: true });
     });
 
     return (
