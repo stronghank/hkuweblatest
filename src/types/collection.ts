@@ -1,14 +1,16 @@
 export interface ResearchData {
     Id: number;
+    Index: number;
     Title: string;
     Journal: string;
+    Year: number;
     SampleSize: string;
     Population: string;
     DataSource: string;
-    Year: number;
     PrincipalInvestigator: string;
     PIDepartment: string;
     DOI: string;
+    Authors: string;
 }
 
 export interface ColumnConfig {
