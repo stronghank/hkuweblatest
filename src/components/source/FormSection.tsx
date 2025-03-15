@@ -424,6 +424,7 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             onChange={handleFormChange}
                             className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                             rows={5}
+                            style={{ whiteSpace: "pre-wrap" }}
                         />
                     </div>
                 </div>
