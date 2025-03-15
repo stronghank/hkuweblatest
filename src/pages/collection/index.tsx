@@ -16,7 +16,7 @@ import { useRouter } from "next/router";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 
 const LibraryCollection: React.FC = () => {
-    // 默认列配置
+    // default columns
     const defaultColumns: ColumnConfig[] = [
         { field: "Title", label: "Title", visible: true },
         { field: "Journal", label: "Journal", visible: false },
@@ -32,16 +32,12 @@ const LibraryCollection: React.FC = () => {
         { field: "DataSource", label: "Data Source", visible: false },
     ];
 
-    // 使用 localStorage 存储用户列设置，以在页面刷新后保持设置
     const [columns, setColumns] = useLocalStorage<ColumnConfig[]>(
         "library-collection-columns",
         defaultColumns
     );
 
-    // 获取可见的列
     const visibleColumns = columns.filter((col) => col.visible === true);
-
-    // 其余代码和之前相同
     const searchParams = useSearchParams();
     const router = useRouter();
     const initialSearchTerm = searchParams.get("search") || "";
@@ -51,12 +47,10 @@ const LibraryCollection: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [searchTerm, setSearchTerm] = useState<string>(initialSearchTerm);
 
-    // 处理列设置变化
     const handleColumnChange = (updatedColumns: ColumnConfig[]) => {
         setColumns(updatedColumns);
     };
 
-    // 创建基于可见列的筛选器
     const createInitialFilters = () => {
         const initialFilters: Record<string, string> = {};
 
@@ -71,7 +65,6 @@ const LibraryCollection: React.FC = () => {
 
     const [filters, setFilters] = useState(createInitialFilters());
 
-    // 当列设置变化时，更新筛选器
     useEffect(() => {
         setFilters((prev) => {
             const newFilters: Record<string, string> = {};
@@ -187,7 +180,6 @@ const LibraryCollection: React.FC = () => {
             });
         }
 
-        // 移除所有 null 或 undefined 值
         Object.keys(query).forEach((key) => {
             if (query[key] === null || query[key] === undefined) {
                 delete query[key];
@@ -235,7 +227,7 @@ const LibraryCollection: React.FC = () => {
         session?.user?.roles.includes(Role.SystemAdmin) ||
         false;
 
-    // 处理搜索框变化
+    // handle searchbar change
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newSearchTerm = e.target.value;
         setSearchTerm(newSearchTerm);
@@ -378,7 +370,7 @@ const LibraryCollection: React.FC = () => {
                             found
                         </span>
 
-                        {/* 添加列选择器 */}
+                        {/* Column Selector */}
                         <ColumnSelector
                             columns={columns}
                             onColumnChange={handleColumnChange}
