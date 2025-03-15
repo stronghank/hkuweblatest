@@ -1,19 +1,22 @@
 import { ColumnConfig, ResearchData } from "@/types/collection";
+import { hasActiveFilters } from "@/utils/utils";
 import { headers } from "next/headers";
 import React, { useState } from "react";
 
 interface AdvancedFiltersProps {
     columns: ColumnConfig[];
     filters: Record<string, string>;
-    setFilters: React.Dispatch<React.SetStateAction<Record<string, string>>>;
+    onFilterChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
     columns,
     filters,
-    setFilters,
+    onFilterChange,
 }) => {
-    const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+    const [showAdvanced, setShowAdvanced] = useState<boolean>(
+        hasActiveFilters(filters)
+    );
 
     return (
         <div className="mt-4">
@@ -82,12 +85,7 @@ const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                                         name={fieldName}
                                         type="text"
                                         value={filters[column.field] || ""}
-                                        onChange={(e) => {
-                                            setFilters((prev) => ({
-                                                ...prev,
-                                                [fieldName]: e.target.value,
-                                            }));
-                                        }}
+                                        onChange={(e) => onFilterChange(e)}
                                         placeholder={`Filter by ${column.label.toLowerCase()}`}
                                         className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                     />

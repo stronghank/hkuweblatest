@@ -32,6 +32,12 @@ const LibraryCollection: React.FC = () => {
         defaultColumns
     );
 
+    const [urlState, setUrlState] = useState({
+        searchTerm: "",
+        filters: {},
+        page: 1,
+    });
+
     const router = useRouter();
     const visibleColumns = columns.filter((col) => col.visible === true);
     const searchParams = useSearchParams();
@@ -44,7 +50,7 @@ const LibraryCollection: React.FC = () => {
         const initialFilters: Record<string, string> = {};
 
         visibleColumns.forEach((column) => {
-            const fieldName = column.field.toLowerCase();
+            const fieldName = column.field;
             initialFilters[fieldName] =
                 searchParams.get(`filter_${fieldName}`) || "";
         });
@@ -53,19 +59,28 @@ const LibraryCollection: React.FC = () => {
     };
 
     const [filters, setFilters] = useState(createInitialFilters());
-
+    console.log(filters);
     useEffect(() => {
         setFilters((prev) => {
             const newFilters: Record<string, string> = {};
 
             visibleColumns.forEach((column) => {
-                const fieldName = column.field.toLowerCase();
+                const fieldName = column.field;
                 newFilters[fieldName] = prev[fieldName] || "";
             });
 
             return newFilters;
         });
-    }, [columns]);
+    }, []);
+
+    const onFilterChange = (e: any) => {
+        const { name, value } = e.target;
+        setFilters((prev) => ({ ...prev, [name]: value }));
+        setUrlState((prev) => ({
+            ...prev,
+            filters: { ...prev.filters, [name]: value },
+        }));
+    };
 
     // Updating URL with new state
     const updateUrlWithState = (newState: {
@@ -130,15 +145,13 @@ const LibraryCollection: React.FC = () => {
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newSearchTerm = e.target.value;
         setSearchTerm(newSearchTerm);
+        setUrlState((prev) => ({ ...prev, searchTerm: newSearchTerm }));
     };
 
     // update URL when search term or filters change
     useEffect(() => {
-        updateUrlWithState({
-            searchTerm: searchTerm,
-            filters: filters,
-        });
-    }, [searchTerm, filters]);
+        updateUrlWithState(urlState);
+    }, [urlState]);
 
     const handleColumnChange = (updatedColumns: ColumnConfig[]) => {
         setColumns(updatedColumns);
@@ -163,7 +176,7 @@ const LibraryCollection: React.FC = () => {
                 <AdvancedFilters
                     columns={visibleColumns}
                     filters={filters}
-                    setFilters={setFilters}
+                    onFilterChange={onFilterChange}
                 />
             </div>
 

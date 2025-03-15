@@ -12,3 +12,7 @@ export function isAdminUser(user: User | null) {
         user.roles.includes(Role.SystemAdmin)
     );
 }
+
+export function hasActiveFilters(filters: Record<string, string>): boolean {
+    return Object.values(filters).some((value) => value !== "");
+}
