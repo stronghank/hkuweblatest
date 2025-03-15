@@ -3,6 +3,7 @@ import Button from "../Button";
 import { Department } from "@/types/department";
 import { useEffect, useState } from "react";
 import { FormData } from "@/types/source";
+import EditableSelect from "../EditableSelect";
 
 interface FormSectionProps {
     data: FormData;
@@ -184,15 +185,15 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             Principal Investigator (PI){" "}
                             <span className="text-red-500">*</span>
                         </label>
-                        <input
-                            type="text"
+                        <EditableSelect
                             id="pi"
                             name="principalInvestigator"
                             value={data.principalInvestigator}
                             onChange={handleFormChange}
-                            className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                            className="w-full appearance-none rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                             required
-                        />
+                            options={data.authorsList}
+                        ></EditableSelect>
                     </div>
 
                     {/* PI Department */}

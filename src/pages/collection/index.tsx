@@ -76,7 +76,7 @@ const LibraryCollection: React.FC = () => {
 
             return newFilters;
         });
-    }, [columns]);
+    }, [columns, visibleColumns]);
 
     // get research data
     useEffect(() => {
