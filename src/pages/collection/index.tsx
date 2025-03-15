@@ -1,4 +1,4 @@
-import WithAuth from "@/components/WithAuth";
+import WithAuth from "@/components/shared/WithAuth";
 import { useEffect, useState } from "react";
 import { Role } from "../api/auth/[...nextauth]";
 import { useSession } from "next-auth/react";
@@ -14,6 +14,7 @@ import ActiveFilters from "@/components/collection/ActiveFilters";
 import ColumnSelector from "@/components/collection/ColumnSelector";
 import { useRouter } from "next/router";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import PageHeader from "@/components/shared/PageHeader";
 
 const LibraryCollection: React.FC = () => {
     // default columns
@@ -333,14 +334,10 @@ const LibraryCollection: React.FC = () => {
     return (
         <div className="mx-auto bg-gray-50 min-h-screen py-8 px-8 sm:px-6 lg:px-8">
             {/* Page Header */}
-            <div className="mb-8">
-                <h1 className="text-4xl font-bold text-gray-800 mb-2">
-                    Library Collection
-                </h1>
-                <p className="text-gray-600">
-                    Browse and search through our research database
-                </p>
-            </div>
+            <PageHeader
+                title="Library Collection"
+                subtitle="Browse and search through our research database"
+            />
 
             {/* Search Section */}
             <div className="bg-white rounded-xl shadow-md p-6 mb-8">

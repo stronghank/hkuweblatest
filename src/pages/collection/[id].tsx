@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ErrorPage from "../error";
 import { useRouter } from "next/router";
-import Button from "@/components/Button";
+import Button from "@/components/shared/Button";
 import { capitalizeTitle } from "@/utils/utils";
 
 // Define the data structure type

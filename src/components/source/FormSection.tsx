@@ -1,9 +1,9 @@
 import { toast } from "react-toastify";
-import Button from "../Button";
+import Button from "../shared/Button";
 import { Department } from "@/types/department";
 import { useEffect, useState } from "react";
 import { FormData } from "@/types/source";
-import EditableSelect from "../EditableSelect";
+import EditableSelect from "../shared/EditableSelect";
 
 interface FormSectionProps {
     data: FormData;
