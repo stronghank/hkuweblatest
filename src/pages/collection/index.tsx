@@ -174,7 +174,8 @@ const LibraryCollection: React.FC = () => {
                 />
 
                 <AdvancedFilters
-                    columns={visibleColumns}
+                    columns={visibleColumns} // 传递可见列
+                    // columns={columns} // 传递所有列
                     filters={filters}
                     onFilterChange={onFilterChange}
                 />

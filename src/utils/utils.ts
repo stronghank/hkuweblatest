@@ -1,4 +1,5 @@
 import { Role } from "@/pages/api/auth/[...nextauth]";
+import { ResearchData } from "@/types/collection";
 import { User } from "next-auth";
 
 export function capitalizeTitle(title: string) {

@@ -1,6 +1,5 @@
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import { hasActiveFilters } from "@/utils/utils";
-import { headers } from "next/headers";
 import React, { useState } from "react";
 
 interface AdvancedFiltersProps {

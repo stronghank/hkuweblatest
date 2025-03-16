@@ -1,3 +1,4 @@
+import { useFilteredData } from "@/hooks/useFilteredData";
 import ActiveFilters from "./ActiveFilters";
 import DeleteModal from "./DeleteModal";
 import Pagination from "./Pagination";
@@ -5,6 +6,7 @@ import ResearchTableContent from "./ResearchTableContent";
 import ResearchTableHeader from "./ResearchTableHeader";
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useEffect, useState } from "react";
+import { filter } from "lodash";
 
 interface ResearchTableProps {
     columns: ColumnConfig[];
@@ -26,43 +28,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 }) => {
     const [data, setData] = useState<ResearchData[]>([]);
     const visibleColumns = columns.filter((col) => col.visible === true);
-    const filteredData = data.filter((item) => {
-        // global search term
-        const matchesSearchTerm =
-            searchTerm === "" ||
-            Object.keys(item).some((key) => {
-                const value = item[key as keyof ResearchData];
-                return (
-                    value !== null &&
-                    value !== undefined &&
-                    String(value)
-                        .toLowerCase()
-                        .includes(searchTerm.toLowerCase())
-                );
-            });
-
-        // apply filters
-        const matchesFilters = Object.entries(filters).every(
-            ([key, filterValue]) => {
-                if (!filterValue) return true;
-
-                // 将 key 首字母大写，以匹配 ResearchData 的属性名
-                const fieldKey = (key.charAt(0).toUpperCase() +
-                    key.slice(1)) as keyof ResearchData;
-                const itemValue = item[fieldKey];
-
-                return (
-                    itemValue !== null &&
-                    itemValue !== undefined &&
-                    String(itemValue)
-                        .toLowerCase()
-                        .includes(filterValue.toLowerCase())
-                );
-            }
-        );
-
-        return matchesSearchTerm && matchesFilters;
-    });
+    const filteredData = useFilteredData(data, searchTerm, filters);
 
     // ==== Pagination ====
     const [currentPage, setCurrentPage] = useState<number>(1);
