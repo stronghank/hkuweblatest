@@ -12,6 +12,7 @@ interface AppConfig {
                 title: string;
                 subtitle: string;
                 defaultColumns: ColumnConfig[];
+                defaultColumnWidths: Record<string, string>;
             };
             source: {
                 title: string;
@@ -73,6 +74,16 @@ const config: AppConfig = {
                         visible: false,
                     },
                 ],
+                defaultColumnWidths: {
+                    Title: "300px",
+                    Journal: "200px",
+                    Year: "80px",
+                    SampleSize: "150px",
+                    Population: "200px",
+                    PrincipalInvestigator: "200px",
+                    PIDepartment: "180px",
+                    DataSource: "150px",
+                },
             },
             source: {
                 title: "Source Management",
@@ -136,7 +147,7 @@ const config: AppConfig = {
     },
     features: {
         search: {
-            debounceDelay: 350,
+            debounceDelay: 500,
             threshold: 0.4,
             distance: 100,
         },

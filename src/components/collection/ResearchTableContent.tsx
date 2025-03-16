@@ -5,30 +5,17 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
 import NoResultsMessage from "./NoResultsMessage";
-import Pagination from "./Pagination";
+import config from "@/config";
+import HighlightText from "../shared/HighlightText";
 
 interface TableProps {
     data: ResearchData[];
     columns: ColumnConfig[];
+    searchTerm: string;
     selectedItems: number[];
     handleSelectItem: (id: number) => void;
     handleSelectAllOnPage: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
-
-interface ColumnWidthConfig {
-    [key: string]: string; // 字段名对应的宽度，例如 { "Title": "300px" }
-}
-
-const defaultColumnWidths: ColumnWidthConfig = {
-    Title: "300px", // 标题列较宽
-    Journal: "200px",
-    Year: "80px", // 年份列可以窄一些
-    SampleSize: "150px",
-    Population: "200px",
-    PrincipalInvestigator: "200px",
-    PIDepartment: "180px",
-    DataSource: "150px",
-};
 
 const SortableHeader = ({
     field,
@@ -120,10 +107,13 @@ const SortableHeader = ({
 const ResearchTableContent: React.FC<TableProps> = ({
     data,
     columns,
+    searchTerm,
     selectedItems,
     handleSelectAllOnPage,
     handleSelectItem,
 }) => {
+    const { defaultColumnWidths } = config.ui.pages.collection;
+
     const router = useRouter();
     const { data: session } = useSession();
     const isAdmin = isAdminUser(session?.user || null);
@@ -224,7 +214,10 @@ const ResearchTableContent: React.FC<TableProps> = ({
                                             whiteSpace: "normal",
                                         }}
                                     >
-                                        {item[column.field]}
+                                        <HighlightText
+                                            text={String(item[column.field])}
+                                            highlight={searchTerm}
+                                        />
                                     </td>
                                 ) : (
                                     <td
