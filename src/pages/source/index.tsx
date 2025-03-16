@@ -8,8 +8,12 @@ import { PaperSummary, SearchForm, ViewState, FormData } from "@/types/source";
 import SearchSection from "@/components/source/SearchSection";
 import SearchResults from "@/components/source/SearchResults";
 import FormSection from "@/components/source/FormSection";
+import PageHeader from "@/components/shared/PageHeader";
+import config from "@/config";
 
 const SourceManagement = () => {
+    const { title, subtitle } = config.ui.pages.source;
+
     // Form Data
     const [data, setData] = useState<FormData>({
         index: "",
@@ -48,14 +52,7 @@ const SourceManagement = () => {
     return (
         <div className="mx-auto bg-gray-50 min-h-screen py-8 px-6 sm:px-6 lg:px-8">
             {/* Header */}
-            <div className="mb-8">
-                <h1 className="text-4xl font-bold text-gray-800 mb-2">
-                    Add Research Data
-                </h1>
-                <p className="text-gray-600">
-                    Submit new research data to the database
-                </p>
-            </div>
+            <PageHeader title={title} subtitle={subtitle} />
 
             {/* Search Section */}
             {currentView === "search" && (

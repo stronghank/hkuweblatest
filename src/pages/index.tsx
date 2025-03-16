@@ -4,12 +4,15 @@ import { signIn } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Button from "@/components/shared/Button";
+import config from "@/config";
 
 const Index = () => {
     const router = useRouter();
     const parallaxRef = useRef<HTMLDivElement>(null);
     const parallaxEfficiency = 0.5; // parallax effect efficiency [0 - 1]
     const [searchTerm, setSearchTerm] = useState("");
+
+    const { title, subtitle } = config.ui.pages.home;
 
     // 处理视差滚动效果
     useEffect(() => {
@@ -68,11 +71,10 @@ const Index = () => {
                 <div className="relative z-10 container mx-auto max-w-6xl h-full flex flex-col justify-center px-4">
                     <div className="text-center">
                         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                            Empowering Collaborative Research at HKUMed
+                            {title}
                         </h1>
                         <p className="text-xl md:text-2xl text-gray-200 mb-8">
-                            Discover, Share, and Innovate with Centralized
-                            Research Data
+                            {subtitle}
                         </p>
                         <div className="flex flex-col md:flex-row justify-center gap-4 mb-8">
                             <Button

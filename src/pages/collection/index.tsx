@@ -10,23 +10,11 @@ import { useRouter } from "next/router";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import PageHeader from "@/components/shared/PageHeader";
 import { useDebounce } from "@/hooks/useDebounce";
+import config from "@/config";
 
 const LibraryCollection: React.FC = () => {
-    // default columns
-    const defaultColumns: ColumnConfig[] = [
-        { field: "Title", label: "Title", visible: true },
-        { field: "Journal", label: "Journal", visible: false },
-        { field: "SampleSize", label: "Sample Size", visible: true },
-        { field: "Population", label: "Population", visible: true },
-        { field: "Year", label: "Year", visible: true },
-        {
-            field: "PrincipalInvestigator",
-            label: "Principal Investigator",
-            visible: true,
-        },
-        { field: "PIDepartment", label: "PI Department", visible: false },
-        { field: "DataSource", label: "Data Source", visible: false },
-    ];
+    const { title, subtitle, defaultColumns } = config.ui.pages.collection;
+    const { debounceDelay: delay } = config.features.search;
 
     const [columns, setColumns] = useLocalStorage<ColumnConfig[]>(
         "library-collection-columns",
@@ -46,7 +34,7 @@ const LibraryCollection: React.FC = () => {
         searchParams.get("search") || ""
     );
 
-    const debouncedSearchTerm = useDebounce(searchTerm, 500);
+    const debouncedSearchTerm = useDebounce(searchTerm, delay);
 
     // Initializing filters from URL
     const createInitialFilters = () => {
@@ -166,10 +154,7 @@ const LibraryCollection: React.FC = () => {
     return (
         <div className="mx-auto bg-gray-50 min-h-screen py-8 px-8 sm:px-6 lg:px-8">
             {/* Page Header */}
-            <PageHeader
-                title="Library Collection"
-                subtitle="Browse and search through our research database"
-            />
+            <PageHeader title={title} subtitle={subtitle} />
 
             {/* Search Section */}
             <div className="bg-white rounded-xl shadow-md p-6 mb-8">

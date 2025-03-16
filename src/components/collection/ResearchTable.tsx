@@ -6,6 +6,7 @@ import ResearchTableContent from "./ResearchTableContent";
 import ResearchTableHeader from "./ResearchTableHeader";
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useEffect, useState } from "react";
+import config from "@/config";
 
 interface ResearchTableProps {
     columns: ColumnConfig[];
@@ -25,13 +26,21 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     setSearchTerm,
     handleColumnChange,
 }) => {
+    const { itemsPerPage } = config.features.pagination;
+    const { threshold, distance } = config.features.search;
+
     const [data, setData] = useState<ResearchData[]>([]);
     const visibleColumns = columns.filter((col) => col.visible === true);
-    const filteredData = useFilteredData(data, searchTerm, filters);
+    const filteredData = useFilteredData(
+        data,
+        searchTerm,
+        filters,
+        threshold,
+        distance
+    );
 
     // ==== Pagination ====
     const [currentPage, setCurrentPage] = useState<number>(1);
-    const itemsPerPage = 10;
     const totalPages = Math.ceil(filteredData.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
 

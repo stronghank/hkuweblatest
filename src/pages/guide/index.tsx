@@ -7,6 +7,10 @@ import RecommendationTip from "@/components/guide/RecommendationTip";
 import VideoCard from "@/components/guide/VideoCard";
 import PageHeader from "@/components/shared/PageHeader";
 
+// 参数
+const title = "Useful Guides"; // 页面标题
+const subtitle = "Helpful resources for researchers and system administrators"; // 页面副标题
+
 const UsefulGuide = () => {
     const [activeTab, setActiveTab] = useState<string>("researcher");
     const [activeSubTab, setActiveSubTab] = useState<string>("tutorialVideos");
@@ -714,10 +718,8 @@ const UsefulGuide = () => {
                 <title>Guidelines & Useful Materials</title>
             </Head>
 
-            <PageHeader
-                title="Guidelines & Useful Materials"
-                subtitle="Find all the resources you need to get started"
-            />
+            <PageHeader title={title} subtitle={subtitle} />
+
             <div className=" mx-auto">
                 {/* Main Tabs */}
                 <div className="mb-6 flex space-x-4 ">

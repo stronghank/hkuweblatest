@@ -6,7 +6,9 @@ import Fuse from "fuse.js";
 export function useFilteredData(
     data: ResearchData[],
     searchTerm: string,
-    filters: Record<string, string>
+    filters: Record<string, string>,
+    threshold: number = 0.4,
+    distance: number = 100
 ) {
     return useMemo(() => {
         // get filter filtered results
@@ -32,8 +34,8 @@ export function useFilteredData(
         const fuseOptions = {
             includeScore: true,
             keys: Object.keys(filters),
-            threshold: 0.4,
-            distance: 100,
+            threshold: threshold,
+            distance: distance,
             useExtendedSearch: true,
             ignoreLocation: true,
         };
@@ -43,5 +45,5 @@ export function useFilteredData(
         const searchResults = fuse.search(searchTerm);
 
         return searchResults.map((result) => result.item);
-    }, [data, searchTerm, filters]);
+    }, [data, searchTerm, filters, threshold, distance]);
 }
