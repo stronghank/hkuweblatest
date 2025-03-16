@@ -4,7 +4,7 @@ import { useSession } from "next-auth/react";
 import { Role } from "@/pages/api/auth/[...nextauth]";
 
 interface ResearchTableHeaderProps {
-    filteredData: ResearchData[];
+    filteredDataLength: number;
     columns: ColumnConfig[];
     handleColumnChange: (updatedColumns: ColumnConfig[]) => void;
     selectedItems: number[];
@@ -12,7 +12,7 @@ interface ResearchTableHeaderProps {
 }
 
 const ResearchTableHeader: React.FC<ResearchTableHeaderProps> = ({
-    filteredData,
+    filteredDataLength,
     columns,
     handleColumnChange,
     selectedItems,
@@ -29,8 +29,8 @@ const ResearchTableHeader: React.FC<ResearchTableHeaderProps> = ({
             <h2 className="text-xl font-semibold text-gray-800">Results</h2>
             <div className="flex items-center">
                 <span className="text-gray-500 text-sm mr-4">
-                    {filteredData.length}{" "}
-                    {filteredData.length === 1 ? "entry" : "entries"} found
+                    {filteredDataLength}{" "}
+                    {filteredDataLength === 1 ? "entry" : "entries"} found
                 </span>
 
                 {/* Column Selector */}

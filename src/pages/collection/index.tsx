@@ -1,16 +1,11 @@
 import WithAuth from "@/components/shared/WithAuth";
 import { useEffect, useState } from "react";
 import { Role } from "../api/auth/[...nextauth]";
-import { useSession } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import SearchBar from "@/components/collection/SearchBar";
 import AdvancedFilters from "@/components/collection/AdvancedFilters";
-import NoResultsMessage from "@/components/collection/NoResultsMessage";
 import ResearchTable from "@/components/collection/ResearchTable";
-import Pagination from "@/components/collection/Pagination";
-import DeleteModal from "@/components/collection/DeleteModal";
-import ActiveFilters from "@/components/collection/ActiveFilters";
 import { useRouter } from "next/router";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import PageHeader from "@/components/shared/PageHeader";
@@ -38,25 +33,25 @@ const LibraryCollection: React.FC = () => {
         defaultColumns
     );
 
+    const [urlState, setUrlState] = useState({
+        searchTerm: "",
+        filters: {},
+        page: 1,
+    });
+
+    const router = useRouter();
     const visibleColumns = columns.filter((col) => col.visible === true);
     const searchParams = useSearchParams();
-    const router = useRouter();
-    const initialSearchTerm = searchParams.get("search") || "";
-    const initialPage = searchParams.get("page") || "1";
-    const [data, setData] = useState<ResearchData[]>([]);
-    const [error, setError] = useState<string | null>(null);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [searchTerm, setSearchTerm] = useState<string>(initialSearchTerm);
+    const [searchTerm, setSearchTerm] = useState<string>(
+        searchParams.get("search") || ""
+    );
 
-    const handleColumnChange = (updatedColumns: ColumnConfig[]) => {
-        setColumns(updatedColumns);
-    };
-
+    // Initializing filters from URL
     const createInitialFilters = () => {
         const initialFilters: Record<string, string> = {};
 
         visibleColumns.forEach((column) => {
-            const fieldName = column.field.toLowerCase();
+            const fieldName = column.field;
             initialFilters[fieldName] =
                 searchParams.get(`filter_${fieldName}`) || "";
         });
@@ -65,43 +60,30 @@ const LibraryCollection: React.FC = () => {
     };
 
     const [filters, setFilters] = useState(createInitialFilters());
-
+    console.log(filters);
     useEffect(() => {
         setFilters((prev) => {
             const newFilters: Record<string, string> = {};
 
             visibleColumns.forEach((column) => {
-                const fieldName = column.field.toLowerCase();
+                const fieldName = column.field;
                 newFilters[fieldName] = prev[fieldName] || "";
             });
 
             return newFilters;
         });
-    }, [columns]);
-
-    // get research data
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                setLoading(true);
-                const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
-                const response = await fetch(`${subPath}/api/collection`);
-                if (!response.ok) {
-                    throw new Error("Network response was not ok");
-                }
-                const result = await response.json();
-                setData(result);
-            } catch (err) {
-                setError(
-                    err instanceof Error ? err.message : "An error occurred"
-                );
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchData();
     }, []);
 
+    const onFilterChange = (e: any) => {
+        const { name, value } = e.target;
+        setFilters((prev) => ({ ...prev, [name]: value }));
+        setUrlState((prev) => ({
+            ...prev,
+            filters: { ...prev.filters, [name]: value },
+        }));
+    };
+
+    // Updating URL with new state
     const updateUrlWithState = (newState: {
         searchTerm?: string;
         page?: number;
@@ -160,175 +142,20 @@ const LibraryCollection: React.FC = () => {
         );
     };
 
-    const refreshData = async () => {
-        try {
-            setLoading(true);
-            const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
-            const response = await fetch(`${subPath}/api/collection`);
-            if (!response.ok) {
-                throw new Error("Network response was not ok");
-            }
-            const result = await response.json();
-            setData(result);
-        } catch (err) {
-            setError(err instanceof Error ? err.message : "An error occurred");
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const filteredData = data.filter((item) => {
-        // global search term
-        const matchesSearchTerm =
-            searchTerm === "" ||
-            Object.keys(item).some((key) => {
-                const value = item[key as keyof ResearchData];
-                return (
-                    value !== null &&
-                    value !== undefined &&
-                    String(value)
-                        .toLowerCase()
-                        .includes(searchTerm.toLowerCase())
-                );
-            });
-
-        // apply filters
-        const matchesFilters = Object.entries(filters).every(
-            ([key, filterValue]) => {
-                if (!filterValue) return true;
-
-                // 将 key 首字母大写，以匹配 ResearchData 的属性名
-                const fieldKey = (key.charAt(0).toUpperCase() +
-                    key.slice(1)) as keyof ResearchData;
-                const itemValue = item[fieldKey];
-
-                return (
-                    itemValue !== null &&
-                    itemValue !== undefined &&
-                    String(itemValue)
-                        .toLowerCase()
-                        .includes(filterValue.toLowerCase())
-                );
-            }
-        );
-
-        return matchesSearchTerm && matchesFilters;
-    });
-
-    // Component-specific state
-    const [selectedItems, setSelectedItems] = useState<number[]>([]);
-    const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
-    const [isDeleting, setIsDeleting] = useState<boolean>(false);
-    const [deleteError, setDeleteError] = useState<string | null>(null);
-
-    // Get user session to check role
-    const { data: session } = useSession();
-    const isAdmin =
-        session?.user?.roles.includes(Role.LibraryAdmin) ||
-        session?.user?.roles.includes(Role.SystemAdmin) ||
-        false;
-
     // handle searchbar change
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newSearchTerm = e.target.value;
         setSearchTerm(newSearchTerm);
-        updateUrlWithState({ searchTerm: newSearchTerm, page: 1 });
+        setUrlState((prev) => ({ ...prev, searchTerm: newSearchTerm }));
     };
 
-    // Selection handling
-    const handleSelectItem = (id: number) => {
-        setSelectedItems((prev) =>
-            prev.includes(id)
-                ? prev.filter((itemId) => itemId !== id)
-                : [...prev, id]
-        );
-    };
+    // update URL when search term or filters change
+    useEffect(() => {
+        updateUrlWithState(urlState);
+    }, [urlState]);
 
-    const handleSelectAllOnPage = () => {
-        const currentIds = currentData.map((item) => item.Id);
-
-        if (currentIds.every((id) => selectedItems.includes(id))) {
-            // If all are selected, deselect all
-            setSelectedItems((prev) =>
-                prev.filter((id) => !currentIds.includes(id))
-            );
-        } else {
-            // Otherwise select all
-            const newSelectedItems = [...selectedItems];
-            currentIds.forEach((id) => {
-                if (!newSelectedItems.includes(id)) {
-                    newSelectedItems.push(id);
-                }
-            });
-            setSelectedItems(newSelectedItems);
-        }
-    };
-
-    // Delete operation
-    const handleDeleteSelected = async () => {
-        if (selectedItems.length === 0) return;
-
-        setIsDeleting(true);
-        setDeleteError(null);
-
-        try {
-            const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
-            const response = await fetch(
-                `${subPath}/api/collection/batch-delete`,
-                {
-                    method: "DELETE",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({ ids: selectedItems }),
-                }
-            );
-
-            if (!response.ok) {
-                throw new Error("Failed to delete selected items");
-            }
-
-            // Refresh data after deletion
-            await refreshData();
-            setSelectedItems([]);
-            setIsDeleteModalOpen(false);
-        } catch (err) {
-            setDeleteError(
-                err instanceof Error
-                    ? err.message
-                    : "An error occurred during deletion"
-            );
-        } finally {
-            setIsDeleting(false);
-        }
-    };
-
-    // ==== Pagination ====
-    const [currentPage, setCurrentPage] = useState<number>(Number(initialPage));
-    const itemsPerPage = 10;
-    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentData = filteredData.slice(
-        startIndex,
-        startIndex + itemsPerPage
-    );
-
-    const handlePageChange = (e: React.MouseEvent, page: number) => {
-        e.preventDefault();
-        setCurrentPage(page);
-        updateUrlWithState({ page });
-    };
-
-    const handlePageInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { value } = e.target;
-        if (/^[1-9]\d*$/.test(value)) {
-            setCurrentPage(Number(value));
-        } else {
-            setCurrentPage(1);
-        }
-        if (Number(value) > totalPages) {
-            setCurrentPage(totalPages);
-        }
+    const handleColumnChange = (updatedColumns: ColumnConfig[]) => {
+        setColumns(updatedColumns);
     };
 
     return (
@@ -348,79 +175,22 @@ const LibraryCollection: React.FC = () => {
                 />
 
                 <AdvancedFilters
-                    columns={visibleColumns}
+                    columns={visibleColumns} // 传递可见列
+                    // columns={columns} // 传递所有列
                     filters={filters}
-                    setFilters={setFilters}
+                    onFilterChange={onFilterChange}
                 />
             </div>
 
             {/* Results Section */}
-            <div className="bg-white rounded-xl shadow-md p-6">
-                <ResearchTableHeader
-                    filteredData={filteredData}
-                    columns={columns}
-                    handleColumnChange={handleColumnChange}
-                    selectedItems={selectedItems}
-                    setIsDeleteModalOpen={setIsDeleteModalOpen}
-                />
-
-                {error && (
-                    <div className="p-4 mb-4 bg-red-50 border border-red-200 text-red-700 rounded-lg">
-                        Error: {error}
-                    </div>
-                )}
-
-                {loading ? (
-                    <div className="flex justify-center py-12">
-                        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-500"></div>
-                    </div>
-                ) : filteredData.length === 0 ? (
-                    <>
-                        <ActiveFilters
-                            filters={filters}
-                            setFilters={setFilters}
-                            updateUrlWithState={updateUrlWithState}
-                        />
-
-                        <NoResultsMessage />
-                    </>
-                ) : (
-                    <>
-                        <ActiveFilters
-                            filters={filters}
-                            setFilters={setFilters}
-                            updateUrlWithState={updateUrlWithState}
-                        />
-
-                        <ResearchTable
-                            data={currentData}
-                            selectedItems={selectedItems}
-                            handleSelectItem={handleSelectItem}
-                            handleSelectAllOnPage={handleSelectAllOnPage}
-                            isAdmin={isAdmin}
-                            columns={visibleColumns}
-                        />
-
-                        <Pagination
-                            currentPage={currentPage}
-                            totalPages={totalPages}
-                            startIndex={startIndex}
-                            itemsPerPage={itemsPerPage}
-                            totalItems={filteredData.length}
-                            handlePageChange={handlePageChange}
-                            handlePageInputChange={handlePageInputChange}
-                        />
-                    </>
-                )}
-            </div>
-
-            <DeleteModal
-                isOpen={isDeleteModalOpen}
-                selectedCount={selectedItems.length}
-                isDeleting={isDeleting}
-                error={deleteError}
-                onClose={() => setIsDeleteModalOpen(false)}
-                onConfirm={handleDeleteSelected}
+            <ResearchTable
+                searchTerm={searchTerm}
+                columns={columns}
+                setColumns={setColumns}
+                setSearchTerm={setSearchTerm}
+                filters={filters}
+                setFilters={setFilters}
+                handleColumnChange={handleColumnChange}
             />
         </div>
     );

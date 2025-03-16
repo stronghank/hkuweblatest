@@ -13,9 +13,17 @@ export interface ResearchData {
     Authors: string;
 }
 
+export type FilterInputType =
+    | "text"
+    | "editableSelect"
+    | "yearRange"
+    | "numberRange";
+
 export interface ColumnConfig {
     field: keyof ResearchData; // Field name in the data object
     label: string; // Column header text
     sortable?: boolean; // Whether the column is sortable
     visible?: boolean; // Whether the column is visible
+    inputType?: FilterInputType; // Type of input control
+    options?: string[]; // Options for filtering
 }
