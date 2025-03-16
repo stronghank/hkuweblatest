@@ -2,14 +2,14 @@ import WithAuth from "@/components/shared/WithAuth";
 import { useEffect, useState } from "react";
 import { Role } from "../api/auth/[...nextauth]";
 import { useSearchParams } from "next/navigation";
-import { ColumnConfig, ResearchData } from "@/types/collection";
+import { ColumnConfig } from "@/types/collection";
 import SearchBar from "@/components/collection/SearchBar";
 import AdvancedFilters from "@/components/collection/AdvancedFilters";
 import ResearchTable from "@/components/collection/ResearchTable";
 import { useRouter } from "next/router";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import PageHeader from "@/components/shared/PageHeader";
-import ResearchTableHeader from "@/components/collection/ResearchTableHeader";
+import { useDebounce } from "@/hooks/useDebounce";
 
 const LibraryCollection: React.FC = () => {
     // default columns
@@ -45,6 +45,8 @@ const LibraryCollection: React.FC = () => {
     const [searchTerm, setSearchTerm] = useState<string>(
         searchParams.get("search") || ""
     );
+
+    const debouncedSearchTerm = useDebounce(searchTerm, 500);
 
     // Initializing filters from URL
     const createInitialFilters = () => {
@@ -145,10 +147,14 @@ const LibraryCollection: React.FC = () => {
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newSearchTerm = e.target.value;
         setSearchTerm(newSearchTerm);
-        setUrlState((prev) => ({ ...prev, searchTerm: newSearchTerm }));
     };
 
-    // update URL when search term or filters change
+    // listen to change of debouncedSearchTerm and update URL
+    useEffect(() => {
+        setUrlState((prev) => ({ ...prev, searchTerm: debouncedSearchTerm }));
+    }, [debouncedSearchTerm]);
+
+    // listen to change of urlState and update URL
     useEffect(() => {
         updateUrlWithState(urlState);
     }, [urlState]);
@@ -183,7 +189,7 @@ const LibraryCollection: React.FC = () => {
 
             {/* Results Section */}
             <ResearchTable
-                searchTerm={searchTerm}
+                searchTerm={debouncedSearchTerm}
                 columns={columns}
                 setColumns={setColumns}
                 setSearchTerm={setSearchTerm}

@@ -1,5 +1,7 @@
 import { ResearchData } from "@/types/collection";
+import { result } from "lodash";
 import { useMemo } from "react";
+import Fuse from "fuse.js";
 
 export function useFilteredData(
     data: ResearchData[],
@@ -7,44 +9,39 @@ export function useFilteredData(
     filters: Record<string, string>
 ) {
     return useMemo(() => {
-        const result = data.filter((item) => {
-            // global search term
-            const matchesSearchTerm =
-                searchTerm === "" ||
-                Object.keys(item).some((key) => {
-                    const value = item[key as keyof ResearchData];
-                    return (
-                        value !== null &&
-                        value !== undefined &&
-                        String(value)
-                            .toLowerCase()
-                            .includes(searchTerm.toLowerCase())
-                    );
-                });
-
+        // get filter filtered results
+        const filterResults = data.filter((item) => {
             // apply filters
-            const matchesFilters = Object.entries(filters).every(
-                ([key, filterValue]) => {
-                    if (!filterValue) return true;
+            return Object.entries(filters).every(([key, filterValue]) => {
+                if (!filterValue) return true;
 
-                    // 将 key 首字母大写，以匹配 ResearchData 的属性名
-                    const fieldKey = (key.charAt(0).toUpperCase() +
-                        key.slice(1)) as keyof ResearchData;
-                    const itemValue = item[fieldKey];
+                const itemValue = item[key as keyof ResearchData];
 
-                    return (
-                        itemValue !== null &&
-                        itemValue !== undefined &&
-                        String(itemValue)
-                            .toLowerCase()
-                            .includes(filterValue.toLowerCase())
-                    );
-                }
-            );
-
-            return matchesSearchTerm && matchesFilters;
+                return (
+                    itemValue !== null &&
+                    itemValue !== undefined &&
+                    String(itemValue)
+                        .toLowerCase()
+                        .includes(filterValue.toLowerCase())
+                );
+            });
         });
 
-        return result;
+        if (!searchTerm) return filterResults;
+
+        const fuseOptions = {
+            includeScore: true,
+            keys: Object.keys(filters),
+            threshold: 0.4,
+            distance: 100,
+            useExtendedSearch: true,
+            ignoreLocation: true,
+        };
+
+        const fuse = new Fuse(filterResults, fuseOptions);
+
+        const searchResults = fuse.search(searchTerm);
+
+        return searchResults.map((result) => result.item);
     }, [data, searchTerm, filters]);
 }
