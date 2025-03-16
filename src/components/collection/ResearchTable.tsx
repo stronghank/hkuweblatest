@@ -1,4 +1,4 @@
-import { ResearchData } from "@/types/collection";
+import { ColumnConfig, ResearchData } from "@/types/collection";
 import { capitalizeTitle } from "@/utils/utils";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -10,15 +10,23 @@ interface ResearchTableProps {
     handleSelectItem: (id: number) => void;
     handleSelectAllOnPage: () => void;
     isAdmin: boolean;
+    columns: ColumnConfig[];
 }
 
-const headers: { field: keyof ResearchData; label: string }[] = [
-    { field: "Title", label: "Title" },
-    { field: "Journal", label: "Journal" },
-    { field: "Year", label: "Year" },
-    { field: "PrincipalInvestigator", label: "Principal Investigator" },
-    { field: "PIDepartment", label: "PI Department" },
-];
+interface ColumnWidthConfig {
+    [key: string]: string; // 字段名对应的宽度，例如 { "Title": "300px" }
+}
+
+const defaultColumnWidths: ColumnWidthConfig = {
+    Title: "300px", // 标题列较宽
+    Journal: "200px",
+    Year: "80px", // 年份列可以窄一些
+    SampleSize: "150px",
+    Population: "200px",
+    PrincipalInvestigator: "200px",
+    PIDepartment: "180px",
+    DataSource: "150px",
+};
 
 const SortableHeader = ({
     field,
@@ -113,6 +121,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     handleSelectItem,
     handleSelectAllOnPage,
     isAdmin,
+    columns,
 }) => {
     const router = useRouter();
     const [sortField, setSortField] = useState<keyof ResearchData | null>(null);
@@ -157,16 +166,16 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                                 />
                             </th>
                         )}
-                        {headers.map((header) => (
+                        {columns.map((column) => (
                             <SortableHeader
-                                key={header.field}
-                                field={header.field}
+                                key={column.field}
+                                field={column.field}
                                 sortDirection={sortDirection}
                                 sortField={sortField}
                                 setSortDirection={setSortDirection}
                                 setSortField={setSortField}
                             >
-                                {header.label}
+                                {column.label}
                             </SortableHeader>
                         ))}
                         <th className="p-3 font-semibold text-center">
@@ -180,6 +189,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                             key={item.Id}
                             className="hover:bg-gray-50 transition"
                         >
+                            {/* Delete Selection Column */}
                             {isAdmin && (
                                 <td className="p-3">
                                     <input
@@ -194,19 +204,33 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                                     />
                                 </td>
                             )}
-                            <td className="p-3 text-gray-800">
-                                {capitalizeTitle(item.Title)}
-                            </td>
-                            <td className="p-3 text-gray-800">
-                                {item.Journal}
-                            </td>
-                            <td className="p-3 text-gray-800">{item.Year}</td>
-                            <td className="p-3 text-gray-800">
-                                {item.PrincipalInvestigator}
-                            </td>
-                            <td className="p-3 text-gray-800">
-                                {item.PIDepartment}
-                            </td>
+
+                            {/* Render Data */}
+                            {columns.map((column) =>
+                                item[column.field] ? (
+                                    <td
+                                        key={column.field}
+                                        className="p-3 text-gray-800"
+                                        style={{
+                                            minWidth:
+                                                defaultColumnWidths[
+                                                    column.field
+                                                ] || "auto",
+                                            whiteSpace: "normal",
+                                        }}
+                                    >
+                                        {item[column.field]}
+                                    </td>
+                                ) : (
+                                    <td
+                                        key={column.field}
+                                        className="p-3 text-gray-60 font-medium"
+                                    >
+                                        NA
+                                    </td>
+                                )
+                            )}
+
                             <td className="p-3 text-center">
                                 <Link
                                     href={`/collection/${item.Id}?returnTo=${encodeURIComponent(
