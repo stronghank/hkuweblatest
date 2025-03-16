@@ -13,6 +13,7 @@ interface TableProps {
     data: ResearchData[];
     columns: ColumnConfig[];
     searchTerm: string;
+    scores: Record<string, number>;
     filters: Record<string, string>;
     selectedItems: number[];
     handleSelectItem: (id: number) => void;
@@ -23,6 +24,7 @@ const ResearchTableContent: React.FC<TableProps> = ({
     data,
     columns,
     searchTerm,
+    scores,
     filters,
     selectedItems,
     handleSelectAllOnPage,
@@ -71,6 +73,8 @@ const ResearchTableContent: React.FC<TableProps> = ({
         return highlights;
     };
 
+    const shouldShowScores = searchTerm !== "" && scores;
+
     return data.length === 0 ? (
         <NoResultsMessage />
     ) : (
@@ -93,6 +97,9 @@ const ResearchTableContent: React.FC<TableProps> = ({
                                 />
                             </th>
                         )}
+                        {shouldShowScores && (
+                            <th className="p-3 font-semibold">Match Score</th>
+                        )}
                         {columns.map((column) => (
                             <SortableHeader
                                 key={column.field}
@@ -111,7 +118,7 @@ const ResearchTableContent: React.FC<TableProps> = ({
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                    {sortedData.map((item) => (
+                    {sortedData.map((item, index) => (
                         <tr
                             key={item.Id}
                             className="hover:bg-gray-50 transition"
@@ -129,6 +136,33 @@ const ResearchTableContent: React.FC<TableProps> = ({
                                         }
                                         className="rounded text-teal-600 focus:ring-teal-500 h-4 w-4 cursor-pointer"
                                     />
+                                </td>
+                            )}
+
+                            {/* Score Column */}
+                            {shouldShowScores && (
+                                <td className="p-3 text-gray-800 font-medium">
+                                    {scores[item.Id] ? (
+                                        <div
+                                            className={`inline-flex items-center px-2 py-1 rounded ${
+                                                scores[item.Id] < 0.3
+                                                    ? "bg-green-50 text-green-700"
+                                                    : scores[item.Id] < 0.6
+                                                      ? "bg-teal-50 text-teal-700"
+                                                      : "bg-yellow-50 text-yellow-700"
+                                            }`}
+                                        >
+                                            <span className="font-semibold">
+                                                {/* Convert to percentage relevance for more intuitive display */}
+                                                {Math.round(
+                                                    (1 - scores[item.Id]) * 100
+                                                )}
+                                                %
+                                            </span>
+                                        </div>
+                                    ) : (
+                                        "N/A"
+                                    )}
                                 </td>
                             )}
 

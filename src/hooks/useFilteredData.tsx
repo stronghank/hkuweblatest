@@ -29,7 +29,7 @@ export function useFilteredData(
             });
         });
 
-        if (!searchTerm) return filterResults;
+        if (!searchTerm) return { filteredData: filterResults, scores: {} };
 
         const fuseOptions = {
             includeScore: true,
@@ -44,6 +44,15 @@ export function useFilteredData(
 
         const searchResults = fuse.search(searchTerm);
 
-        return searchResults.map((result) => result.item);
+        return {
+            filteredData: searchResults.map((result) => result.item),
+            scores: searchResults.reduce(
+                (acc, result) => {
+                    acc[result.item.Id] = result.score as number;
+                    return acc;
+                },
+                {} as Record<string, number>
+            ),
+        };
     }, [data, searchTerm, filters, threshold, distance]);
 }
