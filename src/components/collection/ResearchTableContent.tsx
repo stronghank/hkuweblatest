@@ -2,12 +2,13 @@ import { ColumnConfig, ResearchData } from "@/types/collection";
 import { capitalizeTitle, isAdminUser } from "@/utils/utils";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { useRouter } from "next/router";
+import router, { useRouter } from "next/router";
 import React, { useState } from "react";
 import NoResultsMessage from "./NoResultsMessage";
 import config from "@/config";
 import HighlightText from "../shared/HighlightText";
 import SortableHeader from "./SortableHeader";
+import { columns } from "mssql";
 
 interface TableProps {
     data: ResearchData[];
@@ -74,6 +75,15 @@ const ResearchTableContent: React.FC<TableProps> = ({
     };
 
     const shouldShowScores = searchTerm !== "" && scores;
+    const scoreColor = (score: number) => {
+        if (score < 0.3) return "bg-green-50 text-green-700";
+        if (score < 0.6) return "bg-teal-50 text-teal-700";
+        return "bg-yellow-50 text-yellow-700";
+    };
+
+    const displayScore = (score: number) => {
+        return Math.round((1 - score) * 100);
+    };
 
     return data.length === 0 ? (
         <NoResultsMessage />
@@ -118,7 +128,7 @@ const ResearchTableContent: React.FC<TableProps> = ({
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                    {sortedData.map((item, index) => (
+                    {sortedData.map((item) => (
                         <tr
                             key={item.Id}
                             className="hover:bg-gray-50 transition"
@@ -142,20 +152,14 @@ const ResearchTableContent: React.FC<TableProps> = ({
                             {/* Score Column */}
                             {shouldShowScores && (
                                 <td className="p-3 text-gray-800 font-medium">
-                                    {scores[item.Id] ? (
+                                    {scores && item.Id ? (
                                         <div
-                                            className={`inline-flex items-center px-2 py-1 rounded ${
-                                                scores[item.Id] < 0.3
-                                                    ? "bg-green-50 text-green-700"
-                                                    : scores[item.Id] < 0.6
-                                                      ? "bg-teal-50 text-teal-700"
-                                                      : "bg-yellow-50 text-yellow-700"
-                                            }`}
+                                            className={`inline-flex items-center px-2 py-1 rounded ${scoreColor(scores[item.Id] || 1.0)}`}
                                         >
                                             <span className="font-semibold">
                                                 {/* Convert to percentage relevance for more intuitive display */}
-                                                {Math.round(
-                                                    (1 - scores[item.Id]) * 100
+                                                {displayScore(
+                                                    scores[item.Id] || 1.0
                                                 )}
                                                 %
                                             </span>
