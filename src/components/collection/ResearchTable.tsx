@@ -179,6 +179,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             <ResearchTableContent
                 data={currentData}
                 columns={visibleColumns}
+                filters={filters}
                 searchTerm={searchTerm}
                 selectedItems={selectedItems}
                 handleSelectAllOnPage={handleSelectAllOnPage}

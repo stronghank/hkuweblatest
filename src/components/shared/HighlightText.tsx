@@ -1,20 +1,25 @@
 interface HighlightTextProps {
     text: string;
-    highlight: string;
+    highlights: string[];
     className?: string;
 }
 
 const HighlightText: React.FC<HighlightTextProps> = ({
     text,
-    highlight,
+    highlights,
     className = "bg-yellow-200",
 }) => {
-    if (!highlight.trim() || !text) return <span>{text}</span>;
+    if (!text) return <span>{text}</span>;
 
-    const escapedHighlight = highlight.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const validHighlights = highlights.filter((h) => h && h.trim());
+    if (validHighlights.length === 0) return <span>{text}</span>;
 
-    const regex = new RegExp(`(${escapedHighlight})`, "gi");
-    const parts = text.split(regex); // exclude regex matches
+    const pattern = validHighlights
+        .map((h) => h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .join("|");
+
+    const regex = new RegExp(`(${pattern})`, "gi");
+    const parts = text.split(regex);
 
     return (
         <span>
