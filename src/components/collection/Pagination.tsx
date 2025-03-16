@@ -6,11 +6,7 @@ interface PaginationProps {
     startIndex: number;
     itemsPerPage: number;
     totalItems: number;
-    handlePageChange: (
-        e: React.MouseEvent<HTMLButtonElement>,
-        page: number
-    ) => void;
-    handlePageInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    setCurrentPage: (page: number) => void;
 }
 
 const Pagination: React.FC<PaginationProps> = ({
@@ -19,9 +15,25 @@ const Pagination: React.FC<PaginationProps> = ({
     startIndex,
     itemsPerPage,
     totalItems,
-    handlePageChange,
-    handlePageInputChange,
+    setCurrentPage,
 }) => {
+    const handlePageChange = (e: React.MouseEvent, page: number) => {
+        e.preventDefault();
+        setCurrentPage(page);
+    };
+
+    const handlePageInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const { value } = e.target;
+        if (/^[1-9]\d*$/.test(value)) {
+            setCurrentPage(Number(value));
+        } else {
+            setCurrentPage(1);
+        }
+        if (Number(value) > totalPages) {
+            setCurrentPage(totalPages);
+        }
+    };
+
     return (
         <div className="mt-6 flex items-center justify-between">
             <div className="text-sm text-gray-600">

@@ -1,4 +1,4 @@
-import WithAuth from "@/components/WithAuth";
+import WithAuth from "@/components/shared/WithAuth";
 import { Role } from "../api/auth/[...nextauth]";
 import "react-toastify/dist/ReactToastify.css";
 

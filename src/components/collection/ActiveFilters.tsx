@@ -4,13 +4,15 @@ import React from "react";
 interface ActiveFiltersProps {
     filters: Record<string, string>;
     setFilters: (filters: Record<string, string>) => void;
-    updateUrlWithState: (state: Record<string, any>) => void;
+    setSearchTerm: (term: string) => void;
+    setCurrentPage: (page: number) => void;
 }
 
 const ActiveFilters: React.FC<ActiveFiltersProps> = ({
     filters,
     setFilters,
-    updateUrlWithState,
+    setSearchTerm,
+    setCurrentPage,
 }) => {
     const hasActiveFilters = Object.values(filters).some(
         (value) => value !== ""
@@ -19,7 +21,6 @@ const ActiveFilters: React.FC<ActiveFiltersProps> = ({
     const removeFilter = (key: string): void => {
         const newFilters = { ...filters, [key]: "" };
         setFilters(newFilters);
-        updateUrlWithState({ filters: newFilters });
     };
 
     const clearAllFilters = (): void => {
@@ -32,7 +33,8 @@ const ActiveFilters: React.FC<ActiveFiltersProps> = ({
         );
 
         setFilters(emptyFilters);
-        updateUrlWithState({ searchTerm: "", filters: emptyFilters, page: 1 });
+        setSearchTerm("");
+        setCurrentPage(1);
     };
 
     if (!hasActiveFilters) return null;

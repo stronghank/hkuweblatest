@@ -1,9 +1,9 @@
 import { toast } from "react-toastify";
-import Button from "../Button";
+import Button from "../shared/Button";
 import { Department } from "@/types/department";
 import { useEffect, useState } from "react";
 import { FormData } from "@/types/source";
-import EditableSelect from "../EditableSelect";
+import EditableSelect from "../shared/EditableSelect";
 
 interface FormSectionProps {
     data: FormData;
@@ -424,6 +424,7 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             onChange={handleFormChange}
                             className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                             rows={5}
+                            style={{ whiteSpace: "pre-wrap" }}
                         />
                     </div>
                 </div>

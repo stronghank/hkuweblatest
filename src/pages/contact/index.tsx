@@ -1,4 +1,4 @@
-import WithAuth from "@/components/WithAuth";
+import WithAuth from "@/components/shared/WithAuth";
 import { useState } from "react";
 import Head from "next/head";
 
