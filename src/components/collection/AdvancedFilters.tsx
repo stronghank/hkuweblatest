@@ -5,7 +5,7 @@ import React, { useState } from "react";
 interface AdvancedFiltersProps {
     columns: ColumnConfig[];
     filters: Record<string, string>;
-    onFilterChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onFilterChange: (name: string, value: string) => void;
 }
 
 const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
@@ -84,7 +84,12 @@ const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                                         name={fieldName}
                                         type="text"
                                         value={filters[column.field] || ""}
-                                        onChange={(e) => onFilterChange(e)}
+                                        onChange={(e) => {
+                                            onFilterChange(
+                                                column.field,
+                                                e.target.value
+                                            );
+                                        }}
                                         placeholder={`Filter by ${column.label.toLowerCase()}`}
                                         className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                                     />

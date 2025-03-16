@@ -6,13 +6,12 @@ import ResearchTableContent from "./ResearchTableContent";
 import ResearchTableHeader from "./ResearchTableHeader";
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useEffect, useState } from "react";
-import { filter } from "lodash";
 
 interface ResearchTableProps {
     columns: ColumnConfig[];
     searchTerm: string;
     filters: Record<string, string>;
-    setFilters: (filters: Record<string, string>) => void;
+    onFilterChange: (key: string, value: string) => void;
     setSearchTerm: (searchTerm: string) => void;
     setColumns: (columns: ColumnConfig[]) => void;
     handleColumnChange: (updatedColumns: ColumnConfig[]) => void;
@@ -22,7 +21,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     columns,
     searchTerm,
     filters,
-    setFilters,
+    onFilterChange,
     setSearchTerm,
     handleColumnChange,
 }) => {
@@ -163,7 +162,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 
             <ActiveFilters
                 filters={filters}
-                setFilters={setFilters}
+                onFilterChange={onFilterChange}
                 setSearchTerm={setSearchTerm}
                 setCurrentPage={setCurrentPage}
             />

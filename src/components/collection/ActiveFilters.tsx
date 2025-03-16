@@ -1,16 +1,15 @@
-import { ColumnConfig } from "@/types/collection";
 import React from "react";
 
 interface ActiveFiltersProps {
     filters: Record<string, string>;
-    setFilters: (filters: Record<string, string>) => void;
+    onFilterChange: (key: string, value: string) => void;
     setSearchTerm: (term: string) => void;
     setCurrentPage: (page: number) => void;
 }
 
 const ActiveFilters: React.FC<ActiveFiltersProps> = ({
     filters,
-    setFilters,
+    onFilterChange,
     setSearchTerm,
     setCurrentPage,
 }) => {
@@ -19,20 +18,14 @@ const ActiveFilters: React.FC<ActiveFiltersProps> = ({
     );
 
     const removeFilter = (key: string): void => {
-        const newFilters = { ...filters, [key]: "" };
-        setFilters(newFilters);
+        onFilterChange(key, "");
     };
 
     const clearAllFilters = (): void => {
-        const emptyFilters = Object.keys(filters).reduce(
-            (acc, key) => {
-                acc[key] = "";
-                return acc;
-            },
-            {} as Record<string, string>
-        );
+        Object.keys(filters).forEach((key) => {
+            onFilterChange(key, "");
+        });
 
-        setFilters(emptyFilters);
         setSearchTerm("");
         setCurrentPage(1);
     };

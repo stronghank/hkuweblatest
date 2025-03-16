@@ -60,7 +60,7 @@ const LibraryCollection: React.FC = () => {
     };
 
     const [filters, setFilters] = useState(createInitialFilters());
-    console.log(filters);
+
     useEffect(() => {
         setFilters((prev) => {
             const newFilters: Record<string, string> = {};
@@ -74,8 +74,7 @@ const LibraryCollection: React.FC = () => {
         });
     }, []);
 
-    const onFilterChange = (e: any) => {
-        const { name, value } = e.target;
+    const onFilterChange = (name: string, value: string) => {
         setFilters((prev) => ({ ...prev, [name]: value }));
         setUrlState((prev) => ({
             ...prev,
@@ -189,7 +188,7 @@ const LibraryCollection: React.FC = () => {
                 setColumns={setColumns}
                 setSearchTerm={setSearchTerm}
                 filters={filters}
-                setFilters={setFilters}
+                onFilterChange={onFilterChange}
                 handleColumnChange={handleColumnChange}
             />
         </div>
