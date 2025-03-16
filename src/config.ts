@@ -1,4 +1,5 @@
 import { ColumnConfig } from "./types/collection";
+import { ErrorType, ErrorOption } from "./types/error";
 
 interface AppConfig {
     ui: {
@@ -17,6 +18,9 @@ interface AppConfig {
                 subtitle: string;
             };
             contact: {};
+            error: {
+                errorTypes: Record<ErrorType, ErrorOption>;
+            };
         };
     };
     features: {
@@ -75,6 +79,59 @@ const config: AppConfig = {
                 subtitle: "Submit new research data to the database",
             },
             contact: {},
+            error: {
+                errorTypes: {
+                    "not-found": {
+                        title: "Page Not Found",
+                        message:
+                            "We couldn't find the page you were looking for.",
+                        recommendation:
+                            "Please check the URL or go back to the homepage.",
+                        statusCode: 404,
+                        icon: "🔍",
+                    },
+                    unauthorized: {
+                        title: "Unauthorized Access",
+                        message:
+                            "You don't have permission to access this resource.",
+                        recommendation:
+                            "Please log in or contact an administrator if you believe this is a mistake.",
+                        statusCode: 401,
+                        icon: "🔒",
+                    },
+                    "server-error": {
+                        title: "Server Error",
+                        message: "Something went wrong on our servers.",
+                        recommendation:
+                            "Please try again later or contact support if the issue persists.",
+                        statusCode: 500,
+                        icon: "⚠️",
+                    },
+                    forbidden: {
+                        title: "Access Forbidden",
+                        message:
+                            "You don't have sufficient permissions to access this resource.",
+                        recommendation:
+                            "Please contact an administrator if you need access.",
+                        statusCode: 403,
+                        icon: "🚫",
+                    },
+                    maintenance: {
+                        title: "Under Maintenance",
+                        message: "This section is currently under maintenance.",
+                        recommendation: "Please check back later.",
+                        statusCode: 503,
+                        icon: "🛠️",
+                    },
+                    default: {
+                        title: "An Error Occurred",
+                        message: "Something unexpected happened.",
+                        recommendation: "Please try again or contact support.",
+                        statusCode: 500,
+                        icon: "❗",
+                    },
+                },
+            },
         },
     },
     features: {

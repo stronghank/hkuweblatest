@@ -2,55 +2,8 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-
-// Define common error types with their messages and recommendations
-const errorTypes = {
-    "not-found": {
-        title: "Page Not Found",
-        message: "We couldn't find the page you were looking for.",
-        recommendation: "Please check the URL or go back to the homepage.",
-        statusCode: 404,
-        icon: "🔍",
-    },
-    unauthorized: {
-        title: "Unauthorized Access",
-        message: "You don't have permission to access this resource.",
-        recommendation:
-            "Please log in or contact an administrator if you believe this is a mistake.",
-        statusCode: 401,
-        icon: "🔒",
-    },
-    "server-error": {
-        title: "Server Error",
-        message: "Something went wrong on our servers.",
-        recommendation:
-            "Please try again later or contact support if the issue persists.",
-        statusCode: 500,
-        icon: "⚠️",
-    },
-    forbidden: {
-        title: "Access Forbidden",
-        message:
-            "You don't have sufficient permissions to access this resource.",
-        recommendation: "Please contact an administrator if you need access.",
-        statusCode: 403,
-        icon: "🚫",
-    },
-    maintenance: {
-        title: "Under Maintenance",
-        message: "This section is currently under maintenance.",
-        recommendation: "Please check back later.",
-        statusCode: 503,
-        icon: "🛠️",
-    },
-    default: {
-        title: "An Error Occurred",
-        message: "Something unexpected happened.",
-        recommendation: "Please try again or contact support.",
-        statusCode: 500,
-        icon: "❗",
-    },
-};
+import config from "@/config";
+import { ErrorOption, ErrorType } from "@/types/error";
 
 interface ErrorProps {
     errorCode?: string;
@@ -65,8 +18,10 @@ const ErrorPage: React.FC<ErrorProps> = ({
     customTitle,
     statusCode,
 }) => {
+    const { errorTypes } = config.ui.pages.error;
+
     const router = useRouter();
-    const [error, setError] = useState(errorTypes.default);
+    const [error, setError] = useState(errorTypes.default as ErrorOption);
     const [countdown, setCountdown] = useState(10);
 
     useEffect(() => {
@@ -79,8 +34,9 @@ const ErrorPage: React.FC<ErrorProps> = ({
         const queryStatusCode = Number(router.query.status);
 
         // Get the error type or default if not found
-        const errorType =
-            errorTypes[code as keyof typeof errorTypes] || errorTypes.default;
+        const errorType: ErrorOption =
+            errorTypes[code as keyof typeof errorTypes] ||
+            (errorTypes.default as ErrorOption);
 
         // Use custom message/title if provided
         setError({
