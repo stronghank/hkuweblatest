@@ -310,7 +310,7 @@ const Index = () => {
                 </div>
             </section>
 
-            {/* TEAM SECTION */}
+            {/* 
             <section className="py-16 bg-white px-4">
                 <div className="container mx-auto max-w-6xl">
                     <h2 className="text-3xl font-bold text-center text-teal-800 mb-12">
@@ -390,7 +390,7 @@ const Index = () => {
                         </p>
                     </div>
                 </div>
-            </section>
+            </section>TEAM SECTION */}
         </div>
     );
 };
