@@ -247,6 +247,7 @@ const Contact = () => {
 
             {/* Contact Form */}
             <div className="lg:col-span-2">
+              {/*
               <div className="bg-white rounded-lg shadow-md p-8">
                 <h2 className="text-2xl font-bold text-gray-800 mb-6">
                   Get in Touch
@@ -390,7 +391,7 @@ const Contact = () => {
                   </div>
                 </form>
               </div>
-
+                */}
               {/* FAQs Section */}
               <div className="mt-8 bg-white rounded-lg shadow-md p-8">
                 <h2 className="text-2xl font-bold text-gray-800 mb-6">
