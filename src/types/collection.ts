@@ -1,21 +1,29 @@
 export interface ResearchData {
-  Id: number;
-  Title: string;
-  Journal: string;
-  DataSource: string;
-  Year: number;
-  SampleSize: string;
-  PrincipalInvestigator: string;
-  PIDepartment: string;
-  DOI: string;
+    Id: number;
+    Index: number;
+    Title: string;
+    Journal: string;
+    Year: number;
+    SampleSize: string;
+    Population: string;
+    DataSource: string;
+    PrincipalInvestigator: string;
+    PIDepartment: string;
+    DOI: string;
+    Authors: string;
 }
 
-export interface FilterValues {
-  title: string;
-  dataSource: string;
-  journal: string;
-  year: string;
-  sampleSize: string;
-  principalInvestigator: string;
-  pidDepartment: string;
+export type FilterInputType =
+    | "text"
+    | "editableSelect"
+    | "yearRange"
+    | "numberRange";
+
+export interface ColumnConfig {
+    field: keyof ResearchData; // Field name in the data object
+    label: string; // Column header text
+    sortable?: boolean; // Whether the column is sortable
+    visible?: boolean; // Whether the column is visible
+    inputType?: FilterInputType; // Type of input control
+    options?: string[]; // Options for filtering
 }

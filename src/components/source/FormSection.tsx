@@ -1,8 +1,9 @@
 import { toast } from "react-toastify";
-import Button from "../Button";
+import Button from "../shared/Button";
 import { Department } from "@/types/department";
 import { useEffect, useState } from "react";
 import { FormData } from "@/types/source";
+import EditableSelect from "../shared/EditableSelect";
 
 interface FormSectionProps {
     data: FormData;
@@ -132,10 +133,10 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
     return (
         <form
             onSubmit={handleSubmit}
-            className="bg-white shadow rounded-lg overflow-hidden"
+            className="bg-white shadow rounded-lg overflow-hidden container mx-auto p-4" // added container and padding for responsiveness
         >
-            <div className="px-6 py-5 border-b border-gray-200 flex justify-between items-center">
-                <div>
+            <div className="px-4 sm:px-6 py-5 border-b border-gray-200 flex flex-col sm:flex-row justify-between items-center">
+                <div className="mb-4 sm:mb-0">
                     <h2 className="text-lg font-medium text-gray-800">
                         Research Information
                     </h2>
@@ -143,21 +144,21 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                         Fields marked with an asterisk (*) are required
                     </p>
                 </div>
-                {/* <Button onClick={goBackToSearch}>New Search</Button> */}
                 <button
                     type="button"
                     onClick={goBackToSearch}
-                    className="inline-flex items-center justify-center px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-md font-medium shadow-sm transition-colors text-sm"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-md font-medium shadow-sm transition-colors text-sm"
                 >
                     New Search
                 </button>
             </div>
 
             {/* Research Information Section */}
-            <div className="px-6 py-5">
+            <div className="px-4 sm:px-6 py-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {" "}
                     {/* Title */}
-                    <div className="col-span-2">
+                    <div className="md:col-span-2">
                         <label
                             htmlFor="title"
                             className="block text-sm font-medium text-gray-700 mb-1"
@@ -174,7 +175,6 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             required
                         />
                     </div>
-
                     {/* Principal Investigator */}
                     <div>
                         <label
@@ -184,17 +184,16 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             Principal Investigator (PI){" "}
                             <span className="text-red-500">*</span>
                         </label>
-                        <input
-                            type="text"
+                        <EditableSelect
                             id="pi"
                             name="principalInvestigator"
                             value={data.principalInvestigator}
                             onChange={handleFormChange}
-                            className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                            className="w-full appearance-none rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                             required
-                        />
+                            options={data.authorsList}
+                        ></EditableSelect>
                     </div>
-
                     {/* PI Department */}
                     <div>
                         <label
@@ -239,7 +238,6 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             </div>
                         </div>
                     </div>
-
                     {/* Year */}
                     <div>
                         <label
@@ -262,7 +260,6 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             required
                         />
                     </div>
-
                     {/* Journal */}
                     <div>
                         <label
@@ -281,7 +278,6 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             required
                         />
                     </div>
-
                     {/* Data Source */}
                     <div>
                         <label
@@ -299,7 +295,6 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                         />
                     </div>
-
                     {/* Sample Size */}
                     <div>
                         <label
@@ -317,7 +312,6 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                         />
                     </div>
-
                     {/* Population */}
                     <div>
                         <label
@@ -335,7 +329,6 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                         />
                     </div>
-
                     {/* Index */}
                     <div>
                         <label
@@ -353,7 +346,6 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                         />
                     </div>
-
                     {/* PI Remarks */}
                     <div>
                         <label
@@ -371,7 +363,6 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                         />
                     </div>
-
                     {/* DOI */}
                     <div>
                         <label
@@ -389,7 +380,6 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                         />
                     </div>
-
                     {/* Feasibility of Sharing */}
                     <div>
                         <label
@@ -407,9 +397,8 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                         />
                     </div>
-
                     {/* Abstract */}
-                    <div className="col-span-2">
+                    <div className="md:col-span-2">
                         <label
                             htmlFor="abstract"
                             className="block text-sm font-medium text-gray-700 mb-1"
@@ -423,6 +412,7 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                             onChange={handleFormChange}
                             className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                             rows={5}
+                            style={{ whiteSpace: "pre-wrap" }}
                         />
                     </div>
                 </div>
@@ -442,8 +432,8 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                         >
                             Author Name
                         </label>
-                        {/* Author Name */}
-                        <div className="flex items-center gap-6">
+                        {/* Updated flex layout for responsiveness */}
+                        <div className="flex flex-col md:flex-row items-center gap-2 md:gap-6">
                             <input
                                 type="text"
                                 id="authorName"
@@ -453,19 +443,22 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                                 className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
                             />
 
-                            <Button onClick={addAuthor} className="shrink-0">
+                            <Button
+                                onClick={addAuthor}
+                                className="w-full md:w-auto shrink-0"
+                            >
                                 Add Author
                             </Button>
                         </div>
                     </div>
                 </div>
-                <div className="mt-6">
+                <div className="mt-4">
                     {data.authorsList.length > 0 ? (
-                        <ul className="space-y-4">
+                        <ul className="space-y-2 md:space-y-4">
                             {data.authorsList.map((author, index) => (
                                 <li
                                     key={index}
-                                    className="flex items-center justify-between shadow-md rounded-md px-4 py-3"
+                                    className="flex items-center justify-between rounded-md px-4 py-3"
                                 >
                                     <div>
                                         <p className="text-gray-800 font-medium">
@@ -475,9 +468,18 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
                                     <button
                                         type="button"
                                         onClick={() => removeAuthor(index)}
-                                        className="inline-flex items-center justify-center px-3 py-1.5 bg-red-600 hover:bg-red-700 rounded-md text-white font-medium shadow-sm transition-colors"
+                                        className="inline-flex items-center justify-center px-3 py-1.5 text-red-600 rounded-md font-medium transition-colors"
                                     >
-                                        Remove
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            x="0px"
+                                            y="0px"
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor"
+                                            className="w-4 h-4 md:w-6 md:h-6"
+                                        >
+                                            <path d="M 10.806641 2 C 10.289641 2 9.7956875 2.2043125 9.4296875 2.5703125 L 9 3 L 4 3 A 1.0001 1.0001 0 1 0 4 5 L 20 5 A 1.0001 1.0001 0 1 0 20 3 L 15 3 L 14.570312 2.5703125 C 14.205312 2.2043125 13.710359 2 13.193359 2 L 10.806641 2 z M 4.3652344 7 L 5.8925781 20.263672 C 6.0245781 21.253672 6.877 22 7.875 22 L 16.123047 22 C 17.121047 22 17.974422 21.254859 18.107422 20.255859 L 19.634766 7 L 4.3652344 7 z"></path>
+                                        </svg>
                                     </button>
                                 </li>
                             ))}
@@ -489,11 +491,11 @@ const FormSection = ({ data, setData, goBackToSearch }: FormSectionProps) => {
             </div>
 
             {/* Submit Button */}
-            <div className="px-6 py-5 border-t border-gray-200">
+            <div className="px-4 sm:px-6 py-5 border-t border-gray-200">
                 <div className="flex justify-center">
                     <button
                         type="submit"
-                        className="inline-flex items-center justify-center px-12 py-3 bg-teal-600 hover:bg-teal-700 rounded-md text-white font-medium shadow-sm transition-colors"
+                        className="w-full sm:w-auto inline-flex items-center justify-center px-12 py-3 bg-teal-600 hover:bg-teal-700 rounded-md text-white font-medium shadow-sm transition-colors"
                     >
                         Save
                     </button>

@@ -1,0 +1,49 @@
+import { ResearchData } from "@/types/collection";
+import { result } from "lodash";
+import { useMemo } from "react";
+import Fuse from "fuse.js";
+
+export function useFilteredData(
+    data: ResearchData[],
+    searchTerm: string,
+    filters: Record<string, string>,
+    threshold: number = 0.4,
+    distance: number = 100
+) {
+    return useMemo(() => {
+        // get filter filtered results
+        const filterResults = data.filter((item) => {
+            // apply filters
+            return Object.entries(filters).every(([key, filterValue]) => {
+                if (!filterValue) return true;
+
+                const itemValue = item[key as keyof ResearchData];
+
+                return (
+                    itemValue !== null &&
+                    itemValue !== undefined &&
+                    String(itemValue)
+                        .toLowerCase()
+                        .includes(filterValue.toLowerCase())
+                );
+            });
+        });
+
+        if (!searchTerm) return filterResults;
+
+        const fuseOptions = {
+            includeScore: true,
+            keys: Object.keys(filters),
+            threshold: threshold,
+            distance: distance,
+            useExtendedSearch: true,
+            ignoreLocation: true,
+        };
+
+        const fuse = new Fuse(filterResults, fuseOptions);
+
+        const searchResults = fuse.search(searchTerm);
+
+        return searchResults.map((result) => result.item);
+    }, [data, searchTerm, filters, threshold, distance]);
+}

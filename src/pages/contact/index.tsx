@@ -1,4 +1,4 @@
-import WithAuth from "@/components/WithAuth";
+import WithAuth from "@/components/shared/WithAuth";
 import { useState } from "react";
 import Head from "next/head";
 
@@ -24,41 +24,12 @@ const Contact = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // TODO - Implement form submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-
-      // In a real implementation, you would send data to your backend
-      // const response = await fetch('/api/contact', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(formData)
-      // });
-
-      // if (!response.ok) throw new Error('Failed to submit');
-
-      setSubmitStatus("success");
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-    } catch (error) {
-      console.error("Error submitting form:", error);
-      setSubmitStatus("error");
-    } finally {
-      setIsSubmitting(false);
-
-      // Reset status after 5 seconds
-      setTimeout(() => {
-        setSubmitStatus(null);
-      }, 5000);
-    }
+    console.log("Form Data: ", formData);
   };
 
   return (
@@ -201,14 +172,14 @@ const Contact = () => {
                         <p className="text-gray-600 mt-2">
                           Monday - Friday
                           <br />
-                          9:00 AM - 5:45 PM
+                          9:00 AM - 5:00 PM
                         </p>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Social Media Links 
+                {/* Social Media Links */}
                 <div className="bg-gray-50 px-6 py-4">
                   <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-3">
                     Connect with us
@@ -256,10 +227,10 @@ const Contact = () => {
                       </svg>
                     </a>
                   </div>
-                </div>*/}
+                </div>
               </div>
 
-              {/* Map 
+              {/* Map */}
               <div className="mt-6 bg-white rounded-lg shadow-md overflow-hidden">
                 <div className="aspect-w-16 aspect-h-9">
                   <iframe
@@ -271,11 +242,11 @@ const Contact = () => {
                     title="HKU Medical Faculty Location"
                   ></iframe>
                 </div>
-              </div>*/}
+              </div>
             </div>
 
+            {/* Contact Form */}
             <div className="lg:col-span-2">
-              {/* Contact Form 
               <div className="bg-white rounded-lg shadow-md p-8">
                 <h2 className="text-2xl font-bold text-gray-800 mb-6">
                   Get in Touch
@@ -418,7 +389,7 @@ const Contact = () => {
                     </button>
                   </div>
                 </form>
-              </div>*/}
+              </div>
 
               {/* FAQs Section */}
               <div className="mt-8 bg-white rounded-lg shadow-md p-8">

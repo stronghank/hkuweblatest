@@ -1,0 +1,55 @@
+import { signIn, useSession } from "next-auth/react";
+import { ComponentType, useEffect } from "react";
+import { useRouter } from "next/router";
+import { Role } from "@/pages/api/auth/[...nextauth]";
+import ErrorPage from "@/pages/error";
+
+export default function WithAuth<T extends object>(
+    WrappedComponent: ComponentType<T>,
+    allowedRoles: Role[] = []
+) {
+    return function WithAuthComponent(props: T) {
+        const { data: session, status } = useSession();
+        const router = useRouter();
+        console.log("WithAuth HOC:", {
+            session,
+            status,
+            time: new Date().toISOString(),
+        });
+
+        // check if user has the access to the page
+        const hasRequiredRole = () => {
+            if (!session?.user) {
+                return false;
+            }
+
+            if (allowedRoles.length === 0) {
+                return true;
+            }
+
+            const userRole = session?.user?.roles as Role[];
+            return allowedRoles.some((role) => userRole.includes(role));
+        };
+
+        if (status === "loading") {
+            return (
+                <div className="flex-1 text-white text-center">
+                    <h1>Loading...</h1>
+                    <h4>
+                        Please wait while we check your authentication status.
+                    </h4>
+                </div>
+            );
+        }
+
+        if (status === "unauthenticated" && allowedRoles.length > 0) {
+            return <ErrorPage errorCode="unauthorized" />;
+        }
+
+        if (status === "authenticated" && !hasRequiredRole()) {
+            return <ErrorPage errorCode="forbidden" />;
+        }
+
+        return <WrappedComponent {...props} />;
+    };
+}

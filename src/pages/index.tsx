@@ -1,15 +1,18 @@
 import { useRouter } from "next/router";
-import WithAuth from "@/components/WithAuth";
+import WithAuth from "@/components/shared/WithAuth";
 import { signIn } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Button from "@/components/Button";
+import Button from "@/components/shared/Button";
+import config from "@/config";
 
 const Index = () => {
   const router = useRouter();
   const parallaxRef = useRef<HTMLDivElement>(null);
   const parallaxEfficiency = 0.5; // parallax effect efficiency [0 - 1]
   const [searchTerm, setSearchTerm] = useState("");
+
+  const { title, subtitle } = config.ui.pages.home;
 
   // 处理视差滚动效果
   useEffect(() => {
@@ -68,11 +71,9 @@ const Index = () => {
         <div className="relative z-10 container mx-auto max-w-6xl h-full flex flex-col justify-center px-4">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Empowering Collaborative Research at HKUMed
+              {title}
             </h1>
-            <p className="text-xl md:text-2xl text-gray-200 mb-8">
-              Discover, Share, and Innovate with Centralized Research Data
-            </p>
+            <p className="text-xl md:text-2xl text-gray-200 mb-8">{subtitle}</p>
             <div className="flex flex-col md:flex-row justify-center gap-4 mb-8">
               <Button variant="primary" onClick={handleExploreDatasets}>
                 Explore Datasets Now
@@ -227,7 +228,7 @@ const Index = () => {
               className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-teal-600 hover:bg-teal-700 text-white text-sm sm:text-base font-medium py-2 px-2 sm:px-6 rounded-full transition duration-300"
               onClick={() =>
                 router.push(
-                  `/collection?search=${encodeURIComponent(searchTerm)}`,
+                  `/collection?search=${encodeURIComponent(searchTerm)}`
                 )
               }
             >
@@ -289,7 +290,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* TEAM SECTION 
+      {/* TEAM SECTION */}
       <section className="py-16 bg-white px-4">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold text-center text-teal-800 mb-12">
@@ -356,7 +357,7 @@ const Index = () => {
             </p>
           </div>
         </div>
-      </section>*/}
+      </section>
     </div>
   );
 };

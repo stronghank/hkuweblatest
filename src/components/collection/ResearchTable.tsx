@@ -1,246 +1,206 @@
-import { ResearchData } from "@/types/collection";
-import { capitalizeTitle } from "@/utils/utils";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import React, { useState } from "react";
+import { useFilteredData } from "@/hooks/useFilteredData";
+import ActiveFilters from "./ActiveFilters";
+import DeleteModal from "./DeleteModal";
+import Pagination from "./Pagination";
+import ResearchTableContent from "./ResearchTableContent";
+import ResearchTableHeader from "./ResearchTableHeader";
+import { ColumnConfig, ResearchData } from "@/types/collection";
+import { useEffect, useState } from "react";
+import config from "@/config";
 
 interface ResearchTableProps {
-    data: ResearchData[];
-    selectedItems: number[];
-    handleSelectItem: (id: number) => void;
-    handleSelectAllOnPage: () => void;
-    isAdmin: boolean;
+    columns: ColumnConfig[];
+    searchTerm: string;
+    filters: Record<string, string>;
+    onFilterChange: (key: string, value: string) => void;
+    setSearchTerm: (searchTerm: string) => void;
+    setColumns: (columns: ColumnConfig[]) => void;
+    handleColumnChange: (updatedColumns: ColumnConfig[]) => void;
 }
 
-const headers: { field: keyof ResearchData; label: string }[] = [
-    { field: "Title", label: "Title" },
-    { field: "Journal", label: "Journal" },
-    { field: "Year", label: "Year" },
-    { field: "PrincipalInvestigator", label: "Principal Investigator" },
-    { field: "PIDepartment", label: "PI Department" },
-];
-
-const SortableHeader = ({
-    field,
-    sortField,
-    setSortField,
-    sortDirection,
-    setSortDirection,
-    children,
-}: {
-    field: keyof ResearchData;
-    sortField: keyof ResearchData | null;
-    setSortField: React.Dispatch<
-        React.SetStateAction<keyof ResearchData | null>
-    >;
-    sortDirection: "asc" | "desc";
-    setSortDirection: React.Dispatch<React.SetStateAction<"asc" | "desc">>;
-    children: React.ReactNode;
+const ResearchTable: React.FC<ResearchTableProps> = ({
+    columns,
+    searchTerm,
+    filters,
+    onFilterChange,
+    setSearchTerm,
+    handleColumnChange,
 }) => {
-    const handleSort = (field: keyof ResearchData) => {
-        if (sortField === field) {
-            setSortDirection(sortDirection === "asc" ? "desc" : "asc");
-        } else {
-            setSortField(field);
-            setSortDirection("asc");
+    const { itemsPerPage } = config.features.pagination;
+    const { threshold, distance } = config.features.search;
+
+    const [data, setData] = useState<ResearchData[]>([]);
+    const visibleColumns = columns.filter((col) => col.visible === true);
+    const filteredData = useFilteredData(
+        data,
+        searchTerm,
+        filters,
+        threshold,
+        distance
+    );
+
+    // ==== Pagination ====
+    const [currentPage, setCurrentPage] = useState<number>(1);
+    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+
+    // ==== current page data ====
+    const currentData = filteredData.slice(
+        startIndex,
+        startIndex + itemsPerPage
+    );
+
+    // ==== Delete Modal ====
+    const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
+    const [isDeleting, setIsDeleting] = useState<boolean>(false);
+    const [deleteError, setDeleteError] = useState<string | null>(null);
+
+    // ==== Delete operation ====
+    const [selectedItems, setSelectedItems] = useState<number[]>([]);
+
+    const handleDeleteSelected = async () => {
+        if (selectedItems.length === 0) return;
+
+        setIsDeleting(true);
+        setDeleteError(null);
+
+        try {
+            const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
+            const response = await fetch(
+                `${subPath}/api/collection/batch-delete`,
+                {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ ids: selectedItems }),
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Failed to delete selected items");
+            }
+
+            // Refresh data after deletion
+            await refreshData();
+            setSelectedItems([]);
+            setIsDeleteModalOpen(false);
+        } catch (err) {
+            setDeleteError(
+                err instanceof Error
+                    ? err.message
+                    : "An error occurred during deletion"
+            );
+        } finally {
+            setIsDeleting(false);
         }
     };
 
-    return (
-        <th
-            className="p-3 font-semibold cursor-pointer select-none group"
-            onClick={() => handleSort(field)}
-        >
-            <div className="flex items-center gap-1">
-                {children}
-                <span className="ml-1">
-                    {sortField === field ? (
-                        sortDirection === "asc" ? (
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-4 w-4"
-                                viewBox="0 0 20 20"
-                                fill="currentColor"
-                            >
-                                <path
-                                    fillRule="evenodd"
-                                    d="M5.293 7.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L10 4.414l-3.293 3.293a1 1 0 01-1.414 0z"
-                                    clipRule="evenodd"
-                                />
-                            </svg>
-                        ) : (
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-4 w-4"
-                                viewBox="0 0 20 20"
-                                fill="currentColor"
-                            >
-                                <path
-                                    fillRule="evenodd"
-                                    d="M14.707 12.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L10 15.586l3.293-3.293a1 1 0 011.414 0z"
-                                    clipRule="evenodd"
-                                />
-                            </svg>
-                        )
-                    ) : (
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-4 w-4 opacity-0 group-hover:opacity-50"
-                            viewBox="0 0 20 20"
-                            fill="currentColor"
-                        >
-                            <path
-                                fillRule="evenodd"
-                                d="M5.293 7.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L10 4.414l-3.293 3.293a1 1 0 01-1.414 0z"
-                                clipRule="evenodd"
-                            />
-                            <path
-                                fillRule="evenodd"
-                                d="M14.707 12.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L10 15.586l3.293-3.293a1 1 0 011.414 0z"
-                                clipRule="evenodd"
-                            />
-                        </svg>
-                    )}
-                </span>
-            </div>
-        </th>
-    );
-};
+    // Selection handling
+    const handleSelectItem = (id: number) => {
+        setSelectedItems((prev) =>
+            prev.includes(id)
+                ? prev.filter((itemId) => itemId !== id)
+                : [...prev, id]
+        );
+    };
 
-const ResearchTable: React.FC<ResearchTableProps> = ({
-    data,
-    selectedItems,
-    handleSelectItem,
-    handleSelectAllOnPage,
-    isAdmin,
-}) => {
-    const router = useRouter();
-    const [sortField, setSortField] = useState<keyof ResearchData | null>(null);
-    const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
+    const handleSelectAllOnPage = () => {
+        const currentIds = data.map((item) => item.Id);
 
-    const sortedData = [...data].sort((a, b) => {
-        if (!sortField) return 0;
-
-        const aValue = a[sortField];
-        const bValue = b[sortField];
-
-        if (typeof aValue === "string" && typeof bValue === "string") {
-            return sortDirection === "asc"
-                ? aValue.localeCompare(bValue)
-                : bValue.localeCompare(aValue);
+        if (currentIds.every((id) => selectedItems.includes(id))) {
+            // If all are selected, deselect all
+            setSelectedItems((prev) =>
+                prev.filter((id) => !currentIds.includes(id))
+            );
+        } else {
+            // Otherwise select all
+            const newSelectedItems = [...selectedItems];
+            currentIds.forEach((id) => {
+                if (!newSelectedItems.includes(id)) {
+                    newSelectedItems.push(id);
+                }
+            });
+            setSelectedItems(newSelectedItems);
         }
+    };
 
-        if (typeof aValue === "number" && typeof bValue === "number") {
-            return sortDirection === "asc" ? aValue - bValue : bValue - aValue;
+    const refreshData = async () => {
+        try {
+            const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
+            const response = await fetch(`${subPath}/api/collection`);
+            if (!response.ok) {
+                throw new Error("Network response was not ok");
+            }
+            const result = await response.json();
+            setData(result);
+        } catch (err) {
+            setData([]);
+            console.log(err);
         }
+    };
 
-        return 0;
-    });
+    // ==== Get Research Data ====
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
+                const response = await fetch(`${subPath}/api/collection`);
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                const result = await response.json();
+                setData(result);
+            } catch (err) {
+                setData([]);
+                console.log(err);
+            }
+        };
+        fetchData();
+    }, []);
 
     return (
-        <div className="overflow-x-auto">
-            <table className="min-w-full rounded-lg border-collapse">
-                <thead>
-                    <tr className="bg-gray-100 text-left text-gray-700">
-                        {isAdmin && (
-                            <th className="p-3 w-12">
-                                <input
-                                    type="checkbox"
-                                    checked={
-                                        data.length > 0 &&
-                                        data.every((item) =>
-                                            selectedItems.includes(item.Id)
-                                        )
-                                    }
-                                    onChange={handleSelectAllOnPage}
-                                    className="rounded text-teal-600 focus:ring-teal-500 h-4 w-4 cursor-pointer"
-                                />
-                            </th>
-                        )}
-                        {headers.map((header) => (
-                            <SortableHeader
-                                key={header.field}
-                                field={header.field}
-                                sortDirection={sortDirection}
-                                sortField={sortField}
-                                setSortDirection={setSortDirection}
-                                setSortField={setSortField}
-                            >
-                                {header.label}
-                            </SortableHeader>
-                        ))}
-                        <th className="p-3 font-semibold text-center">
-                            Details
-                        </th>
-                    </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200">
-                    {sortedData.map((item) => (
-                        <tr
-                            key={item.Id}
-                            className="hover:bg-gray-50 transition"
-                        >
-                            {isAdmin && (
-                                <td className="p-3">
-                                    <input
-                                        type="checkbox"
-                                        checked={selectedItems.includes(
-                                            item.Id
-                                        )}
-                                        onChange={() =>
-                                            handleSelectItem(item.Id)
-                                        }
-                                        className="rounded text-teal-600 focus:ring-teal-500 h-4 w-4 cursor-pointer"
-                                    />
-                                </td>
-                            )}
-                            <td className="p-3 text-gray-800">
-                                {capitalizeTitle(item.Title)}
-                            </td>
-                            <td className="p-3 text-gray-800">
-                                {item.Journal}
-                            </td>
-                            <td className="p-3 text-gray-800">{item.Year}</td>
-                            <td className="p-3 text-gray-800">
-                                {item.PrincipalInvestigator}
-                            </td>
-                            <td className="p-3 text-gray-800">
-                                {item.PIDepartment}
-                            </td>
-                            <td className="p-3 text-center">
-                                <Link
-                                    href={`/collection/${item.Id}?returnTo=${encodeURIComponent(
-                                        router.asPath // window.location.pathname + window.location.search
-                                    )}`}
-                                    className="inline-flex items-center justify-center p-2 text-teal-600 hover:text-teal-800 hover:bg-teal-50 rounded-full transition"
-                                    title="View details"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        className="h-5 w-5"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                                        />
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                                        />
-                                    </svg>
-                                </Link>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+        <div className="bg-white rounded-xl shadow-md p-6">
+            <ResearchTableHeader
+                filteredDataLength={filteredData.length}
+                columns={columns}
+                handleColumnChange={handleColumnChange}
+                selectedItems={selectedItems}
+                setIsDeleteModalOpen={setIsDeleteModalOpen}
+            />
+
+            <ActiveFilters
+                filters={filters}
+                onFilterChange={onFilterChange}
+                setSearchTerm={setSearchTerm}
+                setCurrentPage={setCurrentPage}
+            />
+
+            <ResearchTableContent
+                data={currentData}
+                columns={visibleColumns}
+                selectedItems={selectedItems}
+                handleSelectAllOnPage={handleSelectAllOnPage}
+                handleSelectItem={handleSelectItem}
+            />
+
+            <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                startIndex={startIndex}
+                itemsPerPage={itemsPerPage}
+                totalItems={filteredData.length}
+                setCurrentPage={setCurrentPage}
+            />
+
+            <DeleteModal
+                isOpen={isDeleteModalOpen}
+                selectedCount={selectedItems.length}
+                isDeleting={isDeleting}
+                error={deleteError}
+                onClose={() => setIsDeleteModalOpen(false)}
+                onConfirm={handleDeleteSelected}
+            />
         </div>
     );
 };
