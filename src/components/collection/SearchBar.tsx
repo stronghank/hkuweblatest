@@ -1,18 +1,26 @@
+import { useRouter } from "next/router";
 import React from "react";
 
 interface SearchBarProps {
     searchTerm: string;
     onSearchChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-    handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
     className?: string;
 }
 
 const SearchBar: React.FC<SearchBarProps> = ({
     searchTerm,
     onSearchChange,
-    handleKeyDown,
     className,
 }) => {
+    const router = useRouter();
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            router.push(`/collection?search=${encodeURIComponent(searchTerm)}`);
+        }
+    };
+
     return (
         <div className={`relative ${className}`}>
             <input

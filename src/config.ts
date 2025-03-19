@@ -19,6 +19,10 @@ interface AppConfig {
                 subtitle: string;
             };
             contact: {};
+            upload: {
+                title: string;
+                subtitle: string;
+            };
             error: {
                 errorTypes: Record<ErrorType, ErrorOption>;
             };
@@ -90,6 +94,10 @@ const config: AppConfig = {
                 subtitle: "Submit new research data to the database",
             },
             contact: {},
+            upload: {
+                title: "Upload Data",
+                subtitle: "Upload new research data to the database",
+            },
             error: {
                 errorTypes: {
                     "not-found": {
