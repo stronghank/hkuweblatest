@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Button from "@/components/shared/Button";
 import config from "@/config";
+import SearchBar from "@/components/collection/SearchBar";
 
 const Index = () => {
     const router = useRouter();
@@ -226,27 +227,12 @@ const Index = () => {
             {/* SERACH SECTION */}
             <section className="py-16 bg-white px-4">
                 <div className="container mx-auto max-w-4xl">
-                    <div className="relative mb-8">
-                        {/* TODO: 后续直接将主页面的搜索结果带到 collection page */}
-                        <input
-                            type="text"
-                            placeholder="Search datasets by keyword, PI, or department..."
-                            className="text-xs sm:text-base w-full py-4 px-6 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent shadow-md"
-                            onChange={handleSearchChange}
-                            onKeyDown={handleKeyDown}
-                            value={searchTerm}
-                        />
-                        <button
-                            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-teal-600 hover:bg-teal-700 text-white text-sm sm:text-base font-medium py-2 px-2 sm:px-6 rounded-full transition duration-300"
-                            onClick={() =>
-                                router.push(
-                                    `/collection?search=${encodeURIComponent(searchTerm)}`
-                                )
-                            }
-                        >
-                            Search
-                        </button>
-                    </div>
+                    <SearchBar
+                        searchTerm={searchTerm}
+                        onSearchChange={handleSearchChange}
+                        handleKeyDown={handleKeyDown}
+                        className="mb-8"
+                    />
 
                     {/* TODO: 添加标签搜索功能 */}
                     <div className="text-center">
