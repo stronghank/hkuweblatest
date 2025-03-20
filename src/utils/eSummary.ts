@@ -55,32 +55,37 @@ const parseData = (data: any) => {
 };
 
 const eSummary = async (params: eSummaryParams) => {
-    // Use window.fetch in browser environment
+    console.log(`[eSummary] Fetching data for ${params.ids}`);
+    try {
+        const baseUrl =
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi";
 
-    const baseUrl =
-        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi";
+        const queryParams = new URLSearchParams();
 
-    const queryParams = new URLSearchParams();
+        const { ids, db = "pubmed" } = params;
 
-    const { ids, db = "pubmed" } = params;
+        queryParams.append("id", ids.join(","));
+        queryParams.append("db", db);
+        queryParams.append("retmode", "json");
 
-    queryParams.append("id", ids.join(","));
-    queryParams.append("db", db);
-    queryParams.append("retmode", "json");
+        const url = `${baseUrl}?${queryParams.toString()}`;
+        const response = await fetch(url);
 
-    const url = `${baseUrl}?${queryParams.toString()}`;
-    const response = await fetch(url);
+        if (!response.ok) {
+            console.log(`[eSummary] HTTP Error: ${response.statusText}`);
+            throw new Error("[eSummary] HTTP Error: ${response.statusText}");
+        }
 
-    let data;
-    let results = {};
-    data = await response.json();
-    console.log(data);
+        let data;
+        let results = {};
 
-    results = parseData(data);
-
-    console.log(results);
-
-    return results;
+        data = await response.json();
+        results = parseData(data);
+        return results;
+    } catch (error: any) {
+        console.log(`[eSummary] Error: ${error.message}`);
+        throw error;
+    }
 };
 
 export { eSummary };
