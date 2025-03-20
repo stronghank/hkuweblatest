@@ -17,3 +17,7 @@ export function isAdminUser(user: User | null) {
 export function hasActiveFilters(filters: Record<string, string>): boolean {
     return Object.values(filters).some((value) => value !== "");
 }
+
+export const delay = (ms: number): Promise<void> => {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+};

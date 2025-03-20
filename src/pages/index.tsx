@@ -42,13 +42,6 @@ const Index = () => {
         setSearchTerm(e.target.value);
     };
 
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === "Enter") {
-            e.preventDefault();
-            router.push(`/collection?search=${encodeURIComponent(searchTerm)}`);
-        }
-    };
-
     return (
         <div className="landing-page">
             {/* HERO */}
@@ -230,7 +223,6 @@ const Index = () => {
                     <SearchBar
                         searchTerm={searchTerm}
                         onSearchChange={handleSearchChange}
-                        handleKeyDown={handleKeyDown}
                         className="mb-8"
                     />
 

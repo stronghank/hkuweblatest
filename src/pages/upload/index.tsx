@@ -2,103 +2,57 @@ import PageHeader from "@/components/shared/PageHeader";
 import config from "@/config";
 import React, { useState, useCallback, useRef } from "react";
 import * as XLSX from "xlsx";
+import { Flip, toast, ToastContainer } from "react-toastify";
+import { eSearch, eSearchResponse } from "@/utils/eSearch";
+import { eSummary } from "@/utils/eSummary";
+import { eFetch } from "@/utils/eFetch";
+import UploadArea from "@/components/upload/UploadArea";
+import { ProcessStats } from "@/types/upload";
+import Button from "@/components/shared/Button";
+import { delay } from "@/utils/utils";
 
 interface UploadPageProps {}
-
-// Define process steps
-const PROCESS_STEPS = [
-    { id: 1, name: "从excel提取数据" },
-    { id: 2, name: "发起eSearch请求" },
-    { id: 3, name: "检索论文" },
-    { id: 4, name: "发起eSummary请求" },
-    { id: 5, name: "封装eSummary响应" },
-    { id: 6, name: "发起eFetch请求" },
-    { id: 7, name: "封装eFetch 响应" },
-    { id: 8, name: "写入数据库" },
-    { id: 9, name: "执行完毕" },
-];
 
 type ExtractedData = {
     Year: string;
     Title: string;
     Journal: string;
+    rowIndex?: number; // Original row index for error tracking
 }[];
+
+// Define error tracking structure
+type ProcessError = {
+    step: number;
+    data: ExtractedData[0];
+    error: string;
+    timestamp: string;
+};
 
 const UploadPage: React.FC<UploadPageProps> = ({}) => {
     const [file, setFile] = useState<File | null>(null);
-    const [isDragging, setIsDragging] = useState(false);
     const [currentStep, setCurrentStep] = useState(0);
-    const [extractedData, setExtractedData] = useState<ExtractedData>([]);
-    const [error, setError] = useState<string | null>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [stats, setStats] = useState<ProcessStats>({
+        total: 0,
+        processed: 0,
+        successful: 0,
+        failed: 0,
+    });
 
-    const handleDragOver = useCallback((e: React.DragEvent<HTMLDivElement>) => {
-        e.preventDefault();
-        setIsDragging(true);
-    }, []);
-
-    const handleDragLeave = useCallback(
-        (e: React.DragEvent<HTMLDivElement>) => {
-            e.preventDefault();
-            setIsDragging(false);
-        },
-        []
-    );
-
-    const handleDrop = useCallback((e: React.DragEvent<HTMLDivElement>) => {
-        e.preventDefault();
-        setIsDragging(false);
-
-        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-            const droppedFile = e.dataTransfer.files[0];
-            if (validateFile(droppedFile)) {
-                setFile(droppedFile);
-                processExcelFile(droppedFile);
-            }
-        }
-    }, []);
-
-    const handleFileChange = useCallback(
-        (e: React.ChangeEvent<HTMLInputElement>) => {
-            if (e.target.files && e.target.files.length > 0) {
-                const selectedFile = e.target.files[0];
-                if (validateFile(selectedFile)) {
-                    setFile(selectedFile);
-                    processExcelFile(selectedFile);
-                }
-            }
-        },
-        []
-    );
-
-    const validateFile = (file: File): boolean => {
-        const validExtensions = ["xlsx", "xls"];
-        const fileExtension = file.name.split(".").pop()?.toLowerCase() || "";
-
-        if (!validExtensions.includes(fileExtension)) {
-            setError("请上传有效的Excel文件 (.xlsx 或 .xls)");
-            return false;
+    const process = async () => {
+        if (!file) {
+            toast.error("请先上传文件");
+            return;
         }
 
-        setError(null);
-        return true;
-    };
+        // === Step 1: Read Excel File ===
+        setCurrentStep(1);
+        const extractedData = await readExcelFile(file);
+        console.log("step1", extractedData);
 
-    const processExcelFile = async (file: File) => {
-        try {
-            setCurrentStep(1);
-            const data = await readExcelFile(file);
-            setExtractedData(data);
-
-            // Mock the next steps for UI demonstration
-            // In a real scenario, you'd call API endpoints for each step
-            simulateProcessSteps();
-        } catch (err) {
-            setError(
-                err instanceof Error ? err.message : "处理Excel文件时出错"
-            );
-            setCurrentStep(0);
-        }
+        // === Step 2: Process Data ===
+        setCurrentStep(2);
+        const eSearchResults = await eSearchInBatches(extractedData);
+        console.log("step2", eSearchResults);
     };
 
     const readExcelFile = (file: File): Promise<ExtractedData> => {
@@ -109,17 +63,30 @@ const UploadPage: React.FC<UploadPageProps> = ({}) => {
                 try {
                     const data = e.target?.result;
                     const workbook = XLSX.read(data, { type: "binary" });
-                    const sheetName = workbook.SheetNames[0];
+                    const sheetName = workbook.SheetNames[0] as string;
                     const sheet = workbook.Sheets[sheetName];
+
+                    if (!sheet) {
+                        reject(new Error("无法解析Excel文件"));
+                        return;
+                    }
 
                     // Convert sheet to JSON
                     const jsonData = XLSX.utils.sheet_to_json(sheet);
 
-                    // Extract required fields
-                    const extractedData = jsonData.map((row: any) => ({
-                        Year: row.Year?.toString() || "",
-                        Title: row.Title?.toString() || "",
-                        Journal: row.Journal?.toString() || "",
+                    // Extract required fields with row index
+                    const extractedData = jsonData.map(
+                        (row: any, index: number) => ({
+                            Year: row.Year?.toString() || "",
+                            Title: row.Title?.toString() || "",
+                            Journal: row.Journal?.toString() || "",
+                            rowIndex: index + 2, // Adding 2 because Excel rows start at 1 and there's a header row
+                        })
+                    );
+
+                    setStats((prev) => ({
+                        ...prev,
+                        total: extractedData.length,
                     }));
 
                     resolve(extractedData);
@@ -132,151 +99,118 @@ const UploadPage: React.FC<UploadPageProps> = ({}) => {
                 reject(new Error("读取文件失败"));
             };
 
-            reader.readAsBinaryString(file);
+            reader.readAsArrayBuffer(file);
         });
     };
 
-    const simulateProcessSteps = () => {
-        // Simulate API calls and processing steps with delays
-        let step = 2;
-        const interval = setInterval(() => {
-            setCurrentStep(step);
-            step++;
+    const eSearchInBatches = async (data: ExtractedData) => {
+        const batchSize = 3;
+        const tasks = data.map((item) =>
+            eSearch(
+                {
+                    year: item.Year,
+                    title: item.Title,
+                    journal: item.Journal,
+                },
+                3,
+                2000
+            )
+        );
 
-            if (step > PROCESS_STEPS.length) {
-                clearInterval(interval);
-            }
-        }, 1000); // 1 second delay between steps for demonstration
-    };
+        const results: eSearchResponse[] = [];
 
-    const triggerFileInput = () => {
-        fileInputRef.current?.click();
+        for (let i = 0; i < tasks.length; i += batchSize) {
+            const batch = tasks.slice(i, i + batchSize);
+            const batchResults = await Promise.allSettled(batch);
+
+            batchResults.forEach((result, index) => {
+                if (result.status === "fulfilled") {
+                    results.push(result.value);
+                } else {
+                    console.log(`Error in row ${index + 1}: ${result.reason}`);
+                }
+            });
+        }
+
+        await delay(1000);
+        return results;
     };
 
     const { title, subtitle } = config.ui.pages.upload;
 
     return (
         <div className="min-h-full flex flex-col items-center justify-start py-10 px-4 bg-white">
-            <div className="w-full max-w-4xl">
-                <PageHeader title={title} subtitle={subtitle} />
+            <div className="w-full max-w-4xl flex flex-col">
+                <PageHeader
+                    title={title}
+                    subtitle={subtitle}
+                    className="flex justify-center flex-col items-center"
+                />
 
                 {/* File Upload Area */}
-                <div
-                    className={`border-2 border-dashed rounded-lg p-8 mb-8 text-center cursor-pointer ${
-                        isDragging
-                            ? "border-blue-500 bg-blue-50"
-                            : "border-gray-300"
-                    }`}
-                    onDragOver={handleDragOver}
-                    onDragLeave={handleDragLeave}
-                    onDrop={handleDrop}
-                    onClick={triggerFileInput}
-                >
-                    <input
-                        type="file"
-                        ref={fileInputRef}
-                        className="hidden"
-                        accept=".xlsx,.xls"
-                        onChange={handleFileChange}
-                    />
-                    <div className="flex flex-col items-center justify-center">
-                        <svg
-                            className="w-12 h-12 text-gray-400 mb-3"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                            />
-                        </svg>
-                        <p className="mb-2 text-lg font-semibold">
-                            点击上传或拖放文件
-                        </p>
-                        <p className="text-sm text-gray-500">
-                            支持 .xlsx 和 .xls 格式
-                        </p>
-                    </div>
-                </div>
+                <UploadArea file={file} setFile={setFile} />
 
-                {/* Error Message */}
-                {error && (
-                    <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
-                        <p>{error}</p>
-                    </div>
-                )}
+                <Button onClick={process} className="mx-auto mb-8">
+                    Start Processing
+                </Button>
 
-                {/* File Details */}
-                {file && (
-                    <div className="bg-gray-50 p-4 rounded-lg mb-6">
-                        <h2 className="font-semibold mb-2">已选择文件:</h2>
-                        <p>
-                            {file.name} ({Math.round(file.size / 1024)} KB)
-                        </p>
-                    </div>
-                )}
+                {/* Processing Statistics */}
+                {currentStep > 0 && (
+                    <div className="bg-white shadow rounded-lg p-6 mb-6">
+                        <h2 className="text-lg font-semibold mb-4">处理统计</h2>
+                        <div className="grid grid-cols-4 gap-4">
+                            <div className="bg-gray-50 rounded-lg p-3 text-center">
+                                <p className="text-sm text-gray-500">
+                                    总记录数
+                                </p>
+                                <p className="text-2xl font-bold">
+                                    {stats.total}
+                                </p>
+                            </div>
+                            <div className="bg-gray-50 rounded-lg p-3 text-center">
+                                <p className="text-sm text-gray-500">已处理</p>
+                                <p className="text-2xl font-bold">
+                                    {stats.processed}
+                                </p>
+                            </div>
+                            <div className="bg-green-50 rounded-lg p-3 text-center">
+                                <p className="text-sm text-green-600">成功</p>
+                                <p className="text-2xl font-bold text-green-600">
+                                    {stats.successful}
+                                </p>
+                            </div>
+                            <div className="bg-red-50 rounded-lg p-3 text-center">
+                                <p className="text-sm text-red-600">失败</p>
+                                <p className="text-2xl font-bold text-red-600">
+                                    {stats.failed}
+                                </p>
+                            </div>
+                        </div>
 
-                {/* Process Steps */}
-                <div className="bg-white shadow rounded-lg p-6">
-                    <h2 className="text-lg font-semibold mb-4">处理进度</h2>
-                    <ul className="space-y-4">
-                        {PROCESS_STEPS.map((step, index) => (
-                            <li key={step.id} className="flex items-center">
-                                <div
-                                    className={`flex-shrink-0 h-8 w-8 flex items-center justify-center rounded-full ${
-                                        currentStep > index
-                                            ? "bg-green-500"
-                                            : currentStep === index + 1
-                                              ? "bg-blue-500"
-                                              : "bg-gray-200"
-                                    } text-white`}
-                                >
-                                    {currentStep > index ? (
-                                        <svg
-                                            className="w-5 h-5"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth="2"
-                                                d="M5 13l4 4L19 7"
-                                            ></path>
-                                        </svg>
-                                    ) : (
-                                        <span>{step.id}</span>
-                                    )}
+                        {/* Progress bar */}
+                        {stats.total > 0 && (
+                            <div className="mt-4">
+                                <div className="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div
+                                        className="bg-blue-600 h-2.5 rounded-full"
+                                        style={{
+                                            width: `${Math.round((stats.processed / stats.total) * 100)}%`,
+                                        }}
+                                    ></div>
                                 </div>
-                                <span
-                                    className={`ml-3 ${
-                                        currentStep > index
-                                            ? "text-green-600 font-medium"
-                                            : currentStep === index + 1
-                                              ? "text-blue-600 font-medium"
-                                              : "text-gray-500"
-                                    }`}
-                                >
-                                    {step.name}
-                                </span>
-                                {currentStep === index + 1 && (
-                                    <div className="ml-auto">
-                                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-500"></div>
-                                    </div>
-                                )}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                                <p className="text-right text-sm text-gray-500 mt-1">
+                                    {Math.round(
+                                        (stats.processed / stats.total) * 100
+                                    )}
+                                    % 完成
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                )}
 
                 {/* Extracted Data Preview */}
-                {extractedData.length > 0 && currentStep > 1 && (
+                {/* {extractedData.length > 0 && currentStep > 1 && (
                     <div className="mt-8 bg-white shadow rounded-lg p-6">
                         <h2 className="text-lg font-semibold mb-4">
                             提取的数据预览 (前5条)
@@ -285,6 +219,9 @@ const UploadPage: React.FC<UploadPageProps> = ({}) => {
                             <table className="min-w-full divide-y divide-gray-200">
                                 <thead className="bg-gray-50">
                                     <tr>
+                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            行号
+                                        </th>
                                         <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                             Year
                                         </th>
@@ -301,6 +238,9 @@ const UploadPage: React.FC<UploadPageProps> = ({}) => {
                                         .slice(0, 5)
                                         .map((item, index) => (
                                             <tr key={index}>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm">
+                                                    {item.rowIndex || index + 1}
+                                                </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm">
                                                     {item.Year}
                                                 </td>
@@ -319,8 +259,67 @@ const UploadPage: React.FC<UploadPageProps> = ({}) => {
                             共 {extractedData.length} 条记录
                         </p>
                     </div>
-                )}
+                )} */}
+
+                {/* Final Results */}
+                {/* {currentStep === 9 && processedData.length > 0 && (
+                    <div className="mt-8 bg-white shadow rounded-lg p-6">
+                        <h2 className="text-lg font-semibold mb-4">处理完成</h2>
+                        <div className="bg-green-50 p-4 rounded-lg">
+                            <div className="flex items-center">
+                                <svg
+                                    className="w-6 h-6 text-green-500 mr-2"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth="2"
+                                        d="M5 13l4 4L19 7"
+                                    ></path>
+                                </svg>
+                                <span className="text-green-700 font-medium">
+                                    成功处理并保存了 {processedData.length}{" "}
+                                    条记录
+                                </span>
+                            </div>
+                        </div>
+                        {errors.length > 0 && (
+                            <div className="bg-yellow-50 p-4 rounded-lg mt-4">
+                                <div className="flex items-center">
+                                    <svg
+                                        className="w-6 h-6 text-yellow-500 mr-2"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth="2"
+                                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                                        ></path>
+                                    </svg>
+                                    <span className="text-yellow-700 font-medium">
+                                        处理过程中共有 {errors.length}{" "}
+                                        条记录出现错误
+                                    </span>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                )} */}
             </div>
+            <ToastContainer
+                autoClose={1000}
+                closeOnClick={true}
+                hideProgressBar={true}
+                transition={Flip}
+            />
         </div>
     );
 };
