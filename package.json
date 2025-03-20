@@ -36,6 +36,7 @@
         "styled-jsx-plugin-postcss": "^4.0.1",
         "xlsx": "^0.18.5",
         "xml-formatter": "^3.6.4",
+        "xml2js": "^0.6.2",
         "zod": "^3.24.2"
     },
     "devDependencies": {
@@ -47,6 +48,7 @@
         "@types/next-auth": "^3.13.0",
         "@types/node": "^20.11.10",
         "@types/react": "^18.2.48",
+        "@types/xml2js": "^0.4.14",
         "@typescript-eslint/eslint-plugin": "^6.21.0",
         "@typescript-eslint/parser": "^6.19.1",
         "autoprefixer": "^10.4.17",

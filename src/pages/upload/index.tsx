@@ -4,7 +4,7 @@ import React, { useState, useCallback, useRef } from "react";
 import * as XLSX from "xlsx";
 import { Flip, toast, ToastContainer } from "react-toastify";
 import { eSearch, eSearchResponse } from "@/utils/eSearch";
-import { eSummary } from "@/utils/eSummary";
+import { eSummary, eSummaryResponse } from "@/utils/eSummary";
 import { eFetch } from "@/utils/eFetch";
 import UploadArea from "@/components/upload/UploadArea";
 import { ProcessStats } from "@/types/upload";
@@ -45,17 +45,44 @@ const UploadPage: React.FC<UploadPageProps> = ({}) => {
         }
 
         // === Step 1: Read Excel File ===
-        setCurrentStep(1);
         const extractedData = await readExcelFile(file);
         console.log("step1", extractedData);
 
         // === Step 2: Process Data ===
-        setCurrentStep(2);
         const eSearchResults = await eSearchInBatches(extractedData);
         console.log("step2", eSearchResults);
+
+        // === Step 3: Process eSearch Results ===
+        setCurrentStep(3);
+        const filteredResults = eSearchResults.filter(
+            (result) => result.idlist.length === 1
+        );
+        console.log("step3", filteredResults);
+
+        // === Step 4: Process eSummary Results ===
+        const eSummaryResults = await eSummaryInBatches(filteredResults);
+        console.log("step4", eSummaryResults);
+
+        // === Step 5: Fetch Abstracts ===
+        setCurrentStep(5);
+        const dataHasAbstracts = Object.values(eSummaryResults).filter(
+            (result) => result.hasAbstract
+        );
+        const abstracts = await fetchAbstracts(dataHasAbstracts);
+        console.log("step5", abstracts);
+
+        // === Step 6: Combining and Save Data ===
+        setCurrentStep(6);
+        const combinedData = Object.values(eSummaryResults).map((result) => ({
+            ...result,
+            abstract: abstracts[result.uid],
+        }));
+        console.log("step6", combinedData);
     };
 
     const readExcelFile = (file: File): Promise<ExtractedData> => {
+        setCurrentStep(1);
+
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
 
@@ -104,6 +131,8 @@ const UploadPage: React.FC<UploadPageProps> = ({}) => {
     };
 
     const eSearchInBatches = async (data: ExtractedData) => {
+        setCurrentStep(2);
+
         const batchSize = 3;
         const tasks = data.map((item) =>
             eSearch(
@@ -133,7 +162,39 @@ const UploadPage: React.FC<UploadPageProps> = ({}) => {
         }
 
         await delay(1000);
+
+        setStats((prev) => ({
+            ...prev,
+            processed: results.length,
+        }));
         return results;
+    };
+
+    const eSummaryInBatches = async (
+        data: eSearchResponse[]
+    ): Promise<{ [key: string]: eSummaryResponse } | {}> => {
+        setCurrentStep(4);
+
+        const idlist = [];
+        for (const item of data) {
+            idlist.push(item.idlist[0]);
+        }
+
+        const results = await eSummary({
+            ids: idlist as string[],
+        });
+
+        setStats((prev) => ({
+            ...prev,
+            processed: Object.keys(results).length,
+        }));
+
+        return results;
+    };
+
+    const fetchAbstracts = async (data: eSummaryResponse[]) => {
+        const abstracts = await eFetch({ ids: data.map((item) => item.uid) });
+        return abstracts;
     };
 
     const { title, subtitle } = config.ui.pages.upload;

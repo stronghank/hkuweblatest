@@ -1,9 +1,27 @@
+import xml2js from "xml2js";
+const parser = new xml2js.Parser({ explicitCharkey: true });
+
 interface eFetchParams {
     ids: string[];
     db?: string;
 }
 
 type eFetchResponse = { [key: string]: string };
+
+function parseData(data: any) {
+    let results: eFetchResponse = {};
+
+    let articles = data["PubmedArticleSet"]["PubmedArticle"];
+    for (let article of articles) {
+        let data = article["MedlineCitation"][0];
+        let id = data["PMID"][0]["_"];
+        let abstract = data["Article"][0]["Abstract"];
+        let abstractContent = abstract[0]["AbstractText"][0]["_"];
+        results[id] = abstractContent;
+    }
+
+    return results;
+}
 
 // TODO 未来可以考虑rettype "MEDLINE" | "GenPept" | "fasta" 目前就考虑 "abstract"
 
@@ -15,14 +33,13 @@ const eFetch = async (params: eFetchParams): Promise<eFetchResponse> => {
         throw new Error(`Invalid params ${JSON.stringify(params)}`);
     }
 
-    const result: Record<string, string> = {};
     const baseUrl = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi";
     const queryParams = new URLSearchParams();
 
     try {
         queryParams.append("id", params.ids.join(","));
         queryParams.append("db", params.db || "pubmed");
-        queryParams.append("retmode", "text");
+        queryParams.append("retmode", "xml");
         queryParams.append("rettype", "abstract");
 
         const url = `${baseUrl}?${queryParams.toString()}`;
@@ -33,14 +50,11 @@ const eFetch = async (params: eFetchParams): Promise<eFetchResponse> => {
             throw new Error(`[eFetch] HTTP Error: ${response.statusText}`);
         }
 
-        const data = await response.text();
-        const abstracts = data.split("\n\n\n") || [];
+        const xmlData = await response.text();
+        let jsonData = await parser.parseStringPromise(xmlData);
 
-        for (let i = 0; i < params.ids.length; i++) {
-            let idx = String(params.ids[i]);
-            result[idx] = abstracts[i] || "";
-        }
-        return result;
+        let results = parseData(jsonData);
+        return results;
     } catch (error: any) {
         console.log(`[eFetch] Error: ${error.message}`);
         throw error;
