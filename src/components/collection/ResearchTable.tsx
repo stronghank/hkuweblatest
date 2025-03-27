@@ -31,7 +31,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 
     const [data, setData] = useState<ResearchData[]>([]);
     const visibleColumns = columns.filter((col) => col.visible === true);
-    const filteredData = useFilteredData(
+    const { filteredData, scores } = useFilteredData(
         data,
         searchTerm,
         filters,
@@ -179,6 +179,9 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             <ResearchTableContent
                 data={currentData}
                 columns={visibleColumns}
+                filters={filters}
+                searchTerm={searchTerm}
+                scores={scores}
                 selectedItems={selectedItems}
                 handleSelectAllOnPage={handleSelectAllOnPage}
                 handleSelectItem={handleSelectItem}

@@ -1,23 +1,23 @@
-interface eSummaryParams {
+export interface eSummaryParams {
     ids: string[];
     db?: string;
 }
 
-interface SearchResult {
+export interface eSummaryResponse {
     uid: string;
     pubdate: string;
     source: string;
-    authors: { name: string; authtype: string; clusterid: string }[];
-    lastauthor: string;
+    authors: string[];
+    principalInvestigator: string;
     title: string;
     volume: string;
-    fulljournalname: string;
-    attributes: string[];
-    articleids: { idtype: string; value: string; idtypen: number }[];
+    journal: string;
+    doi?: string;
+    hasAbstract: boolean;
 }
 
 const parseData = (data: any) => {
-    let results: any = {};
+    let results: { [key: string]: eSummaryResponse } = {};
     for (let [key, result] of Object.entries(data.result)) {
         if (key === "uids") continue;
         const {
@@ -31,9 +31,9 @@ const parseData = (data: any) => {
             fulljournalname: journal,
             articleids,
             attributes,
-        } = result as SearchResult;
+        } = result as any;
 
-        let authorsList = authors.map((author) => {
+        let authorsList = authors.map((author: any) => {
             return author.name;
         });
 
@@ -46,7 +46,7 @@ const parseData = (data: any) => {
             title,
             volume,
             journal,
-            doi: articleids.find((id) => id.idtype === "doi")?.value,
+            doi: articleids.find((id: any) => id.idtype === "doi")?.value,
             hasAbstract: attributes.includes("Has Abstract"),
         };
     }
@@ -55,32 +55,43 @@ const parseData = (data: any) => {
 };
 
 const eSummary = async (params: eSummaryParams) => {
-    // Use window.fetch in browser environment
+    console.log(`[eSummary] Fetching data for ${params.ids}`);
 
-    const baseUrl =
-        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi";
+    if (params.ids.length === 0) {
+        console.log("[eSummary] No IDs to fetch");
+        throw new Error("[eSummary] No IDs to fetch");
+    }
 
-    const queryParams = new URLSearchParams();
+    try {
+        const baseUrl =
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi";
 
-    const { ids, db = "pubmed" } = params;
+        const queryParams = new URLSearchParams();
 
-    queryParams.append("id", ids.join(","));
-    queryParams.append("db", db);
-    queryParams.append("retmode", "json");
+        const { ids, db = "pubmed" } = params;
 
-    const url = `${baseUrl}?${queryParams.toString()}`;
-    const response = await fetch(url);
+        queryParams.append("id", ids.join(","));
+        queryParams.append("db", db);
+        queryParams.append("retmode", "json");
 
-    let data;
-    let results = {};
-    data = await response.json();
-    console.log(data);
+        const url = `${baseUrl}?${queryParams.toString()}`;
+        const response = await fetch(url);
 
-    results = parseData(data);
+        if (!response.ok) {
+            console.log(`[eSummary] HTTP Error: ${response.statusText}`);
+            throw new Error("[eSummary] HTTP Error: ${response.statusText}");
+        }
 
-    console.log(results);
+        let data;
+        let results = {};
 
-    return results;
+        data = await response.json();
+        results = parseData(data);
+        return results;
+    } catch (error: any) {
+        console.log(`[eSummary] Error: ${error.message}`);
+        throw error;
+    }
 };
 
 export { eSummary };

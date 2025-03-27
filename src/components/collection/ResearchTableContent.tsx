@@ -2,128 +2,37 @@ import { ColumnConfig, ResearchData } from "@/types/collection";
 import { capitalizeTitle, isAdminUser } from "@/utils/utils";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { useRouter } from "next/router";
+import router, { useRouter } from "next/router";
 import React, { useState } from "react";
 import NoResultsMessage from "./NoResultsMessage";
-import Pagination from "./Pagination";
+import config from "@/config";
+import HighlightText from "../shared/HighlightText";
+import SortableHeader from "./SortableHeader";
+import { columns } from "mssql";
 
 interface TableProps {
     data: ResearchData[];
     columns: ColumnConfig[];
+    searchTerm: string;
+    scores: Record<string, number>;
+    filters: Record<string, string>;
     selectedItems: number[];
     handleSelectItem: (id: number) => void;
     handleSelectAllOnPage: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-interface ColumnWidthConfig {
-    [key: string]: string; // 字段名对应的宽度，例如 { "Title": "300px" }
-}
-
-const defaultColumnWidths: ColumnWidthConfig = {
-    Title: "300px", // 标题列较宽
-    Journal: "200px",
-    Year: "80px", // 年份列可以窄一些
-    SampleSize: "150px",
-    Population: "200px",
-    PrincipalInvestigator: "200px",
-    PIDepartment: "180px",
-    DataSource: "150px",
-};
-
-const SortableHeader = ({
-    field,
-    sortField,
-    setSortField,
-    sortDirection,
-    setSortDirection,
-    children,
-}: {
-    field: keyof ResearchData;
-    sortField: keyof ResearchData | null;
-    setSortField: React.Dispatch<
-        React.SetStateAction<keyof ResearchData | null>
-    >;
-    sortDirection: "asc" | "desc";
-    setSortDirection: React.Dispatch<React.SetStateAction<"asc" | "desc">>;
-    children: React.ReactNode;
-}) => {
-    const handleSort = (field: keyof ResearchData) => {
-        if (sortField === field) {
-            setSortDirection(sortDirection === "asc" ? "desc" : "asc");
-        } else {
-            setSortField(field);
-            setSortDirection("asc");
-        }
-    };
-
-    return (
-        <th
-            className="p-3 font-semibold cursor-pointer select-none group"
-            onClick={() => handleSort(field)}
-        >
-            <div className="flex items-center gap-1">
-                {children}
-                <span className="ml-1">
-                    {sortField === field ? (
-                        sortDirection === "asc" ? (
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-4 w-4"
-                                viewBox="0 0 20 20"
-                                fill="currentColor"
-                            >
-                                <path
-                                    fillRule="evenodd"
-                                    d="M5.293 7.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L10 4.414l-3.293 3.293a1 1 0 01-1.414 0z"
-                                    clipRule="evenodd"
-                                />
-                            </svg>
-                        ) : (
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-4 w-4"
-                                viewBox="0 0 20 20"
-                                fill="currentColor"
-                            >
-                                <path
-                                    fillRule="evenodd"
-                                    d="M14.707 12.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L10 15.586l3.293-3.293a1 1 0 011.414 0z"
-                                    clipRule="evenodd"
-                                />
-                            </svg>
-                        )
-                    ) : (
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-4 w-4 opacity-0 group-hover:opacity-50"
-                            viewBox="0 0 20 20"
-                            fill="currentColor"
-                        >
-                            <path
-                                fillRule="evenodd"
-                                d="M5.293 7.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L10 4.414l-3.293 3.293a1 1 0 01-1.414 0z"
-                                clipRule="evenodd"
-                            />
-                            <path
-                                fillRule="evenodd"
-                                d="M14.707 12.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L10 15.586l3.293-3.293a1 1 0 011.414 0z"
-                                clipRule="evenodd"
-                            />
-                        </svg>
-                    )}
-                </span>
-            </div>
-        </th>
-    );
-};
-
 const ResearchTableContent: React.FC<TableProps> = ({
     data,
     columns,
+    searchTerm,
+    scores,
+    filters,
     selectedItems,
     handleSelectAllOnPage,
     handleSelectItem,
 }) => {
+    const { defaultColumnWidths } = config.ui.pages.collection;
+
     const router = useRouter();
     const { data: session } = useSession();
     const isAdmin = isAdminUser(session?.user || null);
@@ -149,6 +58,33 @@ const ResearchTableContent: React.FC<TableProps> = ({
         return 0;
     });
 
+    const getHighlights = () => {
+        const highlights = [];
+
+        if (searchTerm) {
+            highlights.push(searchTerm);
+        }
+
+        Object.values(filters).forEach((value) => {
+            if (value) {
+                highlights.push(value);
+            }
+        });
+
+        return highlights;
+    };
+
+    const shouldShowScores = searchTerm !== "" && scores;
+    const scoreColor = (score: number) => {
+        if (score < 0.3) return "bg-green-50 text-green-700";
+        if (score < 0.6) return "bg-teal-50 text-teal-700";
+        return "bg-yellow-50 text-yellow-700";
+    };
+
+    const displayScore = (score: number) => {
+        return Math.round((1 - score) * 100);
+    };
+
     return data.length === 0 ? (
         <NoResultsMessage />
     ) : (
@@ -170,6 +106,9 @@ const ResearchTableContent: React.FC<TableProps> = ({
                                     className="rounded text-teal-600 focus:ring-teal-500 h-4 w-4 cursor-pointer"
                                 />
                             </th>
+                        )}
+                        {shouldShowScores && (
+                            <th className="p-3 font-semibold">Match Score</th>
                         )}
                         {columns.map((column) => (
                             <SortableHeader
@@ -210,6 +149,27 @@ const ResearchTableContent: React.FC<TableProps> = ({
                                 </td>
                             )}
 
+                            {/* Score Column */}
+                            {shouldShowScores && (
+                                <td className="p-3 text-gray-800 font-medium">
+                                    {scores && item.Id ? (
+                                        <div
+                                            className={`inline-flex items-center px-2 py-1 rounded ${scoreColor(scores[item.Id] || 1.0)}`}
+                                        >
+                                            <span className="font-semibold">
+                                                {/* Convert to percentage relevance for more intuitive display */}
+                                                {displayScore(
+                                                    scores[item.Id] || 1.0
+                                                )}
+                                                %
+                                            </span>
+                                        </div>
+                                    ) : (
+                                        "N/A"
+                                    )}
+                                </td>
+                            )}
+
                             {/* Render Data */}
                             {columns.map((column) =>
                                 item[column.field] ? (
@@ -224,7 +184,10 @@ const ResearchTableContent: React.FC<TableProps> = ({
                                             whiteSpace: "normal",
                                         }}
                                     >
-                                        {item[column.field]}
+                                        <HighlightText
+                                            text={String(item[column.field])}
+                                            highlights={getHighlights()}
+                                        />
                                     </td>
                                 ) : (
                                     <td

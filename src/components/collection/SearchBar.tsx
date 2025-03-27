@@ -1,3 +1,4 @@
+import { useRouter } from "next/router";
 import React from "react";
 
 interface SearchBarProps {
@@ -11,14 +12,24 @@ const SearchBar: React.FC<SearchBarProps> = ({
     onSearchChange,
     className,
 }) => {
+    const router = useRouter();
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            router.push(`/collection?search=${encodeURIComponent(searchTerm)}`);
+        }
+    };
+
     return (
         <div className={`relative ${className}`}>
             <input
                 type="text"
                 placeholder="Search datasets by keyword, PI, or department..."
-                className="w-full py-4 pl-12 pr-16 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent shadow-sm text-gray-700"
+                className="text-xs sm:text-sm md:text-base w-full py-4 px-6 pl-12 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent shadow-md pr-24 sm:pr-32"
                 value={searchTerm}
                 onChange={onSearchChange}
+                onKeyDown={handleKeyDown}
             />
             <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
                 <svg
@@ -34,7 +45,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
                     />
                 </svg>
             </div>
-            <button className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-teal-600 hover:bg-teal-700 text-white font-medium py-2 px-6 rounded-full transition duration-300 shadow-sm">
+            <button className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm md:text-md font-medium py-2 px-4 sm:px-6 rounded-full transition duration-300">
                 Search
             </button>
         </div>

@@ -1,10 +1,11 @@
-import { useRouter } from "next/router";
+import router, { useRouter } from "next/router";
 import WithAuth from "@/components/shared/WithAuth";
 import { signIn } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Button from "@/components/shared/Button";
 import config from "@/config";
+import SearchBar from "@/components/collection/SearchBar";
 
 const Index = () => {
   const router = useRouter();
@@ -39,13 +40,6 @@ const Index = () => {
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      router.push(`/collection?search=${encodeURIComponent(searchTerm)}`);
-    }
   };
 
   return (
@@ -214,27 +208,11 @@ const Index = () => {
       {/* SERACH SECTION */}
       <section className="py-16 bg-white px-4">
         <div className="container mx-auto max-w-4xl">
-          <div className="relative mb-8">
-            {/* TODO: 后续直接将主页面的搜索结果带到 collection page */}
-            <input
-              type="text"
-              placeholder="Search datasets by keyword, PI, or department..."
-              className="text-xs sm:text-base w-full py-4 px-6 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent shadow-md"
-              onChange={handleSearchChange}
-              onKeyDown={handleKeyDown}
-              value={searchTerm}
-            />
-            <button
-              className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-teal-600 hover:bg-teal-700 text-white text-sm sm:text-base font-medium py-2 px-2 sm:px-6 rounded-full transition duration-300"
-              onClick={() =>
-                router.push(
-                  `/collection?search=${encodeURIComponent(searchTerm)}`
-                )
-              }
-            >
-              Search
-            </button>
-          </div>
+          <SearchBar
+            searchTerm={searchTerm}
+            onSearchChange={handleSearchChange}
+            className="mb-8"
+          />
 
           {/* TODO: 添加标签搜索功能 */}
           <div className="text-center">
@@ -290,9 +268,9 @@ const Index = () => {
         </div>
       </section>
 
-      {/* TEAM SECTION 
+      {/* TEAM SECTION */}
       <section className="py-16 bg-white px-4">
-        <div className="container mx-auto max-w-6xl">
+        {/*<div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold text-center text-teal-800 mb-12">
             Meet the RDC Workgroup Leads
           </h2>
@@ -356,9 +334,8 @@ const Index = () => {
               collaboration journey!
             </p>
           </div>
-        </div>
+        </div>*/}
       </section>
-      */}
     </div>
   );
 };

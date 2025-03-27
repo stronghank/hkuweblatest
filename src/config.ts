@@ -12,12 +12,17 @@ interface AppConfig {
                 title: string;
                 subtitle: string;
                 defaultColumns: ColumnConfig[];
+                defaultColumnWidths: Record<string, string>;
             };
             source: {
                 title: string;
                 subtitle: string;
             };
             contact: {};
+            upload: {
+                title: string;
+                subtitle: string;
+            };
             error: {
                 errorTypes: Record<ErrorType, ErrorOption>;
             };
@@ -73,12 +78,26 @@ const config: AppConfig = {
                         visible: false,
                     },
                 ],
+                defaultColumnWidths: {
+                    Title: "300px",
+                    Journal: "200px",
+                    Year: "80px",
+                    SampleSize: "150px",
+                    Population: "200px",
+                    PrincipalInvestigator: "200px",
+                    PIDepartment: "180px",
+                    DataSource: "150px",
+                },
             },
             source: {
                 title: "Source Management",
                 subtitle: "Submit new research data to the database",
             },
             contact: {},
+            upload: {
+                title: "Upload Data",
+                subtitle: "Upload new research data to the database",
+            },
             error: {
                 errorTypes: {
                     "not-found": {
@@ -136,7 +155,7 @@ const config: AppConfig = {
     },
     features: {
         search: {
-            debounceDelay: 350,
+            debounceDelay: 500,
             threshold: 0.4,
             distance: 100,
         },

@@ -2,7 +2,7 @@
   "name": "next-js-boilerplate",
   "version": "1.0.0",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
     "build-stats": "cross-env ANALYZE=true npm run build",
@@ -34,7 +34,9 @@
     "react-toastify": "^11.0.2",
     "sqlite3": "^5.1.7",
     "styled-jsx-plugin-postcss": "^4.0.1",
+    "xlsx": "^0.18.5",
     "xml-formatter": "^3.6.4",
+    "xml2js": "^0.6.2",
     "zod": "^3.24.2"
   },
   "devDependencies": {
@@ -46,6 +48,7 @@
     "@types/next-auth": "^3.13.0",
     "@types/node": "^20.11.10",
     "@types/react": "^18.2.48",
+    "@types/xml2js": "^0.4.14",
     "@typescript-eslint/eslint-plugin": "^6.21.0",
     "@typescript-eslint/parser": "^6.19.1",
     "autoprefixer": "^10.4.17",
@@ -67,10 +70,10 @@
     "husky": "^8.0.3",
     "lint-staged": "^15.2.0",
     "npm-run-all": "^4.1.5",
-    "postcss": "^8.4.33",
+    "postcss": "^8.5.3",
     "prettier": "^3.4.2",
     "rimraf": "^5.0.5",
-    "tailwindcss": "^3.4.1",
+    "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3"
   },
   "license": "ISC"

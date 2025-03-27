@@ -52,8 +52,8 @@ const DetailedPage: React.FC<DetailedPageProps> = () => {
     }, [id]);
 
     return data ? (
-        <div className="px-32 py-32 mx-auto border border-gray-300 bg-white text-gray-700 shadow-md">
-            <div className="mb-8 text-center">
+        <div className="px-4 md:px-32 py-8 md:py-32 mx-auto border border-gray-300 bg-white text-gray-700 shadow-md rounded-md">
+            <div className="mb-8 border-b pb-2">
                 <h1 className="text-3xl font-bold">
                     {capitalizeTitle(data.Title)}
                 </h1>
@@ -92,7 +92,7 @@ const DetailedPage: React.FC<DetailedPageProps> = () => {
 
                 {data.Population && (
                     <p>
-                        <strong>Polulation:</strong> {data.Population}
+                        <strong>Population:</strong> {data.Population}
                     </p>
                 )}
 
@@ -125,7 +125,9 @@ const DetailedPage: React.FC<DetailedPageProps> = () => {
             </div>
 
             <h2 className="mb-2 mt-6 text-xl font-semibold">Abstract</h2>
-            <p className="mb-4 text-gray-700">{data.Abstract}</p>
+            <div className="prose">
+                <p className="mb-4">{data.Abstract}</p>
+            </div>
 
             {data.Authors && (
                 <div className="mt-6">

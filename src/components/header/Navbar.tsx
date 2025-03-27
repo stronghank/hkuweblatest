@@ -23,8 +23,8 @@ export default function Navbar() {
 
   useEffect(() => {
     if (status === "unauthenticated") {
-      setIsLoggedIn(false);;
-    }else{
+      setIsLoggedIn(false);
+    } else {
       setIsLoggedIn(true);
     }
   }, [status]);
@@ -89,6 +89,14 @@ export default function Navbar() {
               href="/guide"
             >
               Useful Materials
+            </Link>
+          </li>
+          <li>
+            <Link
+              className={`${isActivePage("/upload") ? "active" : ""} link`}
+              href="/upload"
+            >
+              Upload
             </Link>
           </li>
           <li>
