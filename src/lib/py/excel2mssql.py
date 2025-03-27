@@ -1,7 +1,7 @@
 import pandas as pd
 
 # Read the Excel file
-file_path = 'Updated_Revised_master_data.xlsx'
+file_path = 'Updated_Revised_master_data_Mar 27_v4.xlsx'
 data = pd.read_excel(file_path)
 
 # Prepare the SQL INSERT statements
@@ -21,16 +21,18 @@ for index, row in data.iterrows():
         f"'{row['PrincipalInvestigator'].replace('\'', '\'\'')}'" if pd.notnull(row['PrincipalInvestigator']) else "NULL",  # [PrincipalInvestigator]
         f"'{row['PI Department'].replace('\'', '\'\'')}'" if pd.notnull(row['PI Department']) else "NULL",  # [PIDepartment]
         f"'{row['PI Remarks'].replace('\'', '\'\'')}'" if pd.notnull(row['PI Remarks']) else "NULL",  # [PIRemarks]
+        f"'{row['Data Type'].replace('\'', '\'\'')}'" if pd.notnull(row['Data Type']) else "NULL",  # [Data Type]
         f"'{row['DataSource'].replace('\'', '\'\'')}'" if pd.notnull(row['DataSource']) else "NULL",  # [DataSource]
         f"'{row['Population'].replace('\'', '\'\'')}'" if pd.notnull(row['Population']) else "NULL",  # [Population]
         f"'{str(row['SampleSize']).replace('\'', '\'\'')}'" if pd.notnull(row['SampleSize']) else "NULL",  # [SampleSize]
-        f"'{row['Feasilility of Sharing'].replace('\'', '\'\'')}'" if pd.notnull(row['Feasilility of Sharing']) else "NULL",  # [Feasibility]
+        f"'{row['Feasibility of Sharing'].replace('\'', '\'\'')}'" if pd.notnull(row['Feasibility of Sharing']) else "NULL",  # [Feasibility]
+        f"'{row['Feasibility category'].replace('\'', '\'\'')}'" if pd.notnull(row['Feasibility category']) else "NULL",  # [Feasibility category]
         f"'{row['DOI'].replace('\'', '\'\'')}'" if pd.notnull(row['DOI']) else "NULL",  # [DOI]
         f"'{row['Authors'].replace('\'', '\'\'')}'" if pd.notnull(row['Authors']) else "NULL",  # [Authors]
         "NULL",  # [Status] - No corresponding Excel column provided
         "NULL",  # [StudyType] - No corresponding Excel column provided
         f"'{row['Social Links'].replace('\'', '\'\'')}'" if pd.notnull(row['Social Links']) else "NULL",  # [SocialLink]
-        f"'{row['Feasilility of Sharing'].replace('\'', '\'\'')}'" if pd.notnull(row['Feasilility of Sharing']) else "NULL",  # [Feasibility]
+        f"'{row['Feasibility of Sharing'].replace('\'', '\'\'')}'" if pd.notnull(row['Feasibility of Sharing']) else "NULL",  # [Feasibility]
         "NULL",  # [ExternalId] - Assuming no corresponding Excel column
         f"'{row['CreateDt']}'" if pd.notnull(row['CreateDt']) else "NULL",  # [CreateDt]
         f"'{row['LastModifyDt']}'" if pd.notnull(row['LastModifyDt']) else "NULL",  # [LastModifyDt]
