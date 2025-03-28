@@ -194,7 +194,7 @@ const ResearchTableContent: React.FC<TableProps> = ({
                                         key={column.field}
                                         className="p-3 text-gray-60 font-medium"
                                     >
-                                        NA
+                                        -
                                     </td>
                                 )
                             )}

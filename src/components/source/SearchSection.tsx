@@ -46,11 +46,10 @@ const SearchSection = ({
 
             if (
                 searchResult &&
-                searchResult.esearchresult &&
-                searchResult.esearchresult.idlist &&
-                searchResult.esearchresult.idlist.length > 0
+                searchResult.idlist &&
+                searchResult.idlist.length > 0
             ) {
-                const ids = searchResult.esearchresult.idlist;
+                const ids = searchResult.idlist;
                 const summaryResults = await eSummary({
                     ids: ids,
                 });
