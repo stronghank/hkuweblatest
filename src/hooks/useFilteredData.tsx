@@ -1,12 +1,23 @@
-import { ResearchData } from "@/types/collection";
-import { result } from "lodash";
+import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useMemo } from "react";
 import Fuse from "fuse.js";
+
+// Check if a field uses range-based filtering based on inputType
+const isRangeBasedFilter = (
+    columns: ColumnConfig[],
+    field: string
+): boolean => {
+    const column = columns.find((col) => col.field === field);
+    return (
+        column?.inputType === "yearRange" || column?.inputType === "numberRange"
+    );
+};
 
 export function useFilteredData(
     data: ResearchData[],
     searchTerm: string,
     filters: Record<string, string>,
+    columns: ColumnConfig[],
     threshold: number = 0.4,
     distance: number = 100
 ) {
@@ -19,13 +30,41 @@ export function useFilteredData(
 
                 const itemValue = item[key as keyof ResearchData];
 
-                return (
-                    itemValue !== null &&
-                    itemValue !== undefined &&
-                    String(itemValue)
-                        .toLowerCase()
-                        .includes(filterValue.toLowerCase())
-                );
+                // Handle null or undefined values
+                if (itemValue === null || itemValue === undefined) {
+                    return false;
+                }
+
+                // Process range fields based on inputType
+                if (isRangeBasedFilter(columns, key)) {
+                    // Handle range filter: format "min-max"
+                    const [minStr, maxStr] = filterValue.split("-");
+
+                    // Parse values to numbers, treating empty strings as unbounded
+                    const itemNumValue = Number(itemValue);
+
+                    // Skip non-numeric values
+                    if (isNaN(itemNumValue)) return false;
+
+                    // Apply min filter if provided
+                    if (minStr && minStr.trim() !== "") {
+                        const min = Number(minStr);
+                        if (itemNumValue < min) return false;
+                    }
+
+                    // Apply max filter if provided
+                    if (maxStr && maxStr.trim() !== "") {
+                        const max = Number(maxStr);
+                        if (itemNumValue > max) return false;
+                    }
+
+                    return true;
+                }
+
+                // Default case: text matching
+                return String(itemValue)
+                    .toLowerCase()
+                    .includes(filterValue.toLowerCase());
             });
         });
 
@@ -54,5 +93,5 @@ export function useFilteredData(
                 {} as Record<string, number>
             ),
         };
-    }, [data, searchTerm, filters, threshold, distance]);
+    }, [data, searchTerm, filters, columns, threshold, distance]);
 }

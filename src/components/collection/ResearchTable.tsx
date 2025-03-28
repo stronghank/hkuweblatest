@@ -35,6 +35,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         data,
         searchTerm,
         filters,
+        columns,
         threshold,
         distance
     );

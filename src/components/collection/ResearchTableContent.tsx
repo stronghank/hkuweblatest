@@ -1,14 +1,13 @@
 import { ColumnConfig, ResearchData } from "@/types/collection";
-import { capitalizeTitle, isAdminUser } from "@/utils/utils";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import router, { useRouter } from "next/router";
+import { useRouter } from "next/router";
 import React, { useState } from "react";
 import NoResultsMessage from "./NoResultsMessage";
 import config from "@/config";
 import HighlightText from "../shared/HighlightText";
 import SortableHeader from "./SortableHeader";
-import { columns } from "mssql";
+import { isAdminUser } from "@/utils/utils";
 
 interface TableProps {
     data: ResearchData[];

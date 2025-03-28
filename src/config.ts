@@ -53,29 +53,53 @@ const config: AppConfig = {
                 title: "Library Collection",
                 subtitle: "Browse and search through our research database",
                 defaultColumns: [
-                    { field: "Title", label: "Title", visible: true },
-                    { field: "Journal", label: "Journal", visible: false },
+                    {
+                        field: "Title",
+                        label: "Title",
+                        visible: true,
+                        inputType: "text",
+                    },
+                    {
+                        field: "Journal",
+                        label: "Journal",
+                        visible: false,
+                        inputType: "text",
+                    },
                     {
                         field: "SampleSize",
                         label: "Sample Size",
                         visible: true,
+                        inputType: "numberRange",
                     },
-                    { field: "Population", label: "Population", visible: true },
-                    { field: "Year", label: "Year", visible: true },
+                    {
+                        field: "Population",
+                        label: "Population",
+                        visible: true,
+                        inputType: "text",
+                    },
+                    {
+                        field: "Year",
+                        label: "Year",
+                        visible: true,
+                        inputType: "yearRange",
+                    },
                     {
                         field: "PrincipalInvestigator",
                         label: "Principal Investigator",
                         visible: true,
+                        inputType: "text",
                     },
                     {
                         field: "PIDepartment",
                         label: "PI Department",
                         visible: false,
+                        inputType: "text",
                     },
                     {
                         field: "DataSource",
                         label: "Data Source",
                         visible: false,
+                        inputType: "text",
                     },
                 ],
                 defaultColumnWidths: {
