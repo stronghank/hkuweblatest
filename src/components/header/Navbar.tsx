@@ -76,7 +76,7 @@ export default function Navbar() {
                             className={`${isActivePage("/source") ? "active" : ""} link`}
                             href="/source"
                         >
-                            Source Management
+                            Management
                         </Link>
                     </li>
                     <li>
@@ -84,23 +84,23 @@ export default function Navbar() {
                             className={`${isActivePage("/guide") ? "active" : ""} link`}
                             href="/guide"
                         >
-                            Useful Materials
+                            Help
                         </Link>
                     </li>
-                    <li>
+                    {/* <li>
                         <Link
                             className={`${isActivePage("/upload") ? "active" : ""} link`}
-                            href="/upload"
+                            href="/upload"  
                         >
                             Upload
                         </Link>
-                    </li>
+                    </li> */}
                     <li>
                         <Link
                             className={`${isActivePage("/contact") ? "active" : ""} link`}
                             href="/contact"
                         >
-                            Contact Us
+                            Contact
                         </Link>
                     </li>
                     <div className="min-[860px]:h-8 min-[860px]:w-px min-[860px]:bg-gray-300 min-[860px]:mx-4 min-[860px]:opacity-30" />
