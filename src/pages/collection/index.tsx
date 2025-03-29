@@ -29,6 +29,7 @@ const LibraryCollection: React.FC = () => {
 
     const router = useRouter();
     const visibleColumns = columns.filter((col) => col.visible === true);
+
     const searchParams = useSearchParams();
     const [searchTerm, setSearchTerm] = useState<string>(
         searchParams.get("search") || ""
@@ -166,7 +167,6 @@ const LibraryCollection: React.FC = () => {
 
                 <AdvancedFilters
                     columns={visibleColumns} // 传递可见列
-                    // columns={columns} // 传递所有列
                     filters={filters}
                     onFilterChange={onFilterChange}
                 />
