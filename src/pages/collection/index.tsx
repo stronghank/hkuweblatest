@@ -35,6 +35,7 @@ const LibraryCollection: React.FC = () => {
         searchParams.get("search") || ""
     );
 
+    // Debounce search term
     const debouncedSearchTerm = useDebounce(searchTerm, delay);
 
     // Initializing filters from URL
@@ -52,6 +53,9 @@ const LibraryCollection: React.FC = () => {
 
     const [filters, setFilters] = useState(createInitialFilters());
 
+    // Debounce the entire filters object
+    const debouncedFilters = useDebounce(filters, delay);
+
     useEffect(() => {
         setFilters((prev) => {
             const newFilters: Record<string, string> = {};
@@ -65,12 +69,9 @@ const LibraryCollection: React.FC = () => {
         });
     }, []);
 
+    // Update filters immediately but don't trigger URL updates
     const onFilterChange = (name: string, value: string) => {
         setFilters((prev) => ({ ...prev, [name]: value }));
-        setUrlState((prev) => ({
-            ...prev,
-            filters: { ...prev.filters, [name]: value },
-        }));
     };
 
     // Updating URL with new state
@@ -143,6 +144,11 @@ const LibraryCollection: React.FC = () => {
         setUrlState((prev) => ({ ...prev, searchTerm: debouncedSearchTerm }));
     }, [debouncedSearchTerm]);
 
+    // listen for changes to debouncedFilters and update URL
+    useEffect(() => {
+        setUrlState((prev) => ({ ...prev, filters: debouncedFilters }));
+    }, [debouncedFilters]);
+
     // listen to change of urlState and update URL
     useEffect(() => {
         updateUrlWithState(urlState);
@@ -178,7 +184,7 @@ const LibraryCollection: React.FC = () => {
                 columns={columns}
                 setColumns={setColumns}
                 setSearchTerm={setSearchTerm}
-                filters={filters}
+                filters={debouncedFilters} // Pass debounced filters to ResearchTable
                 onFilterChange={onFilterChange}
                 handleColumnChange={handleColumnChange}
             />

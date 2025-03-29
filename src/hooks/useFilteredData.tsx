@@ -15,9 +15,36 @@ export function useFilteredData(
     distance: number = 100
 ) {
     return useMemo(() => {
-        // get filter filtered results
+        // Create fuzzy searchers for specific fields
+        const fuzzySearchers: Record<string, Fuse<any>> = {};
+
+        // Initialize fuzzy searcher for Principal Investigator
+        if (filters.PrincipalInvestigator) {
+            // Extract unique values for Principal Investigators
+            const uniqueInvestigators = Array.from(
+                new Set(
+                    data
+                        .map((item) => item.PrincipalInvestigator)
+                        .filter(Boolean)
+                        .map(String)
+                )
+            );
+
+            // Create a Fuse instance for Principal Investigators
+            fuzzySearchers.PrincipalInvestigator = new Fuse(
+                uniqueInvestigators.map((name) => ({ name })),
+                {
+                    keys: ["name"],
+                    threshold: 0.3, // Lower threshold for name matching
+                    includeScore: true,
+                    ignoreLocation: true,
+                }
+            );
+        }
+
+        // Get filter filtered results
         const filterResults = data.filter((item) => {
-            // apply filters
+            // Apply filters
             return Object.entries(filters).every(([key, filterValue]) => {
                 if (!filterValue) return true;
 
@@ -52,6 +79,23 @@ export function useFilteredData(
                     }
 
                     return true;
+                }
+
+                // Use fuzzy search for Principal Investigator
+                if (key === "PrincipalInvestigator") {
+                    // No need to create a new Fuse instance for each item
+                    // Instead, directly check if the investigator's name is a fuzzy match
+                    const searchResults =
+                        fuzzySearchers.PrincipalInvestigator!.search(
+                            filterValue
+                        );
+
+                    // Check if the current item's Principal Investigator is in the fuzzy search results
+                    return searchResults.some(
+                        (result) =>
+                            String(itemValue).toLowerCase() ===
+                            result.item.name.toLowerCase()
+                    );
                 }
 
                 // Default case: text matching
