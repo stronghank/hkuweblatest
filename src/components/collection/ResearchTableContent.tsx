@@ -44,6 +44,23 @@ const ResearchTableContent: React.FC<TableProps> = ({
         const aValue = a[sortField];
         const bValue = b[sortField];
 
+        const isAEmpty =
+            aValue === null ||
+            aValue === undefined ||
+            aValue === "" ||
+            aValue === "-";
+        const isBEmpty =
+            bValue === null ||
+            bValue === undefined ||
+            bValue === "" ||
+            bValue === "-";
+
+        // empty value is always greater than non-empty value
+        if (isAEmpty && isBEmpty) return 0;
+        if (isAEmpty) return 1;
+        if (isBEmpty) return -1;
+
+        // sort non-empty values
         if (typeof aValue === "string" && typeof bValue === "string") {
             return sortDirection === "asc"
                 ? aValue.localeCompare(bValue)
@@ -54,7 +71,17 @@ const ResearchTableContent: React.FC<TableProps> = ({
             return sortDirection === "asc" ? aValue - bValue : bValue - aValue;
         }
 
-        return 0;
+        // dealing with date fields
+        const aDate = new Date(aValue as string).getTime();
+        const bDate = new Date(bValue as string).getTime();
+        if (!isNaN(aDate) && !isNaN(bDate)) {
+            return sortDirection === "asc" ? aDate - bDate : bDate - aDate;
+        }
+
+        // dealing with other types (e.g., boolean)
+        return sortDirection === "asc"
+            ? String(aValue).localeCompare(String(bValue))
+            : String(bValue).localeCompare(String(aValue));
     });
 
     const getHighlights = () => {
