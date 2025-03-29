@@ -3,15 +3,8 @@ import { useMemo } from "react";
 import Fuse from "fuse.js";
 
 // Check if a field uses range-based filtering based on inputType
-const isRangeBasedFilter = (
-    columns: ColumnConfig[],
-    field: string
-): boolean => {
-    const column = columns.find((col) => col.field === field);
-    return (
-        column?.inputType === "yearRange" || column?.inputType === "numberRange"
-    );
-};
+const isRangeBasedFilter = (columns: ColumnConfig[], field: string): boolean =>
+    columns.some((col) => col.field === field && col.inputType === "range");
 
 export function useFilteredData(
     data: ResearchData[],

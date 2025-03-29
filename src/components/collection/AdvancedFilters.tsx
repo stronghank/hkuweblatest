@@ -15,13 +15,6 @@ const parseRangeValues = (rangeStr: string): [string, string] => {
     return [min || "", max || ""];
 };
 
-// Determine if a column uses range-based filtering
-const isRangeField = (column: ColumnConfig): boolean => {
-    return (
-        column.inputType === "yearRange" || column.inputType === "numberRange"
-    );
-};
-
 const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
     columns,
     filters,
@@ -92,7 +85,7 @@ const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                             const fieldName = column.field;
 
                             // For range fields (yearRange, numberRange)
-                            if (isRangeField(column)) {
+                            if (column.inputType === "range") {
                                 const [minValue, maxValue] = parseRangeValues(
                                     filters[fieldName] || ""
                                 );

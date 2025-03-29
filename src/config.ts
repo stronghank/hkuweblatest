@@ -69,7 +69,7 @@ const config: AppConfig = {
                         field: "SampleSize",
                         label: "Sample Size",
                         visible: true,
-                        inputType: "numberRange",
+                        inputType: "range",
                     },
                     {
                         field: "Population",
@@ -81,7 +81,7 @@ const config: AppConfig = {
                         field: "Year",
                         label: "Year",
                         visible: true,
-                        inputType: "yearRange",
+                        inputType: "range",
                     },
                     {
                         field: "PrincipalInvestigator",

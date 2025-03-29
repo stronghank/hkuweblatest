@@ -13,11 +13,7 @@ export interface ResearchData {
     Authors: string;
 }
 
-export type FilterInputType =
-    | "text"
-    | "editableSelect"
-    | "yearRange"
-    | "numberRange";
+export type FilterInputType = "text" | "editableSelect" | "range";
 
 export interface ColumnConfig {
     field: keyof ResearchData; // Field name in the data object
