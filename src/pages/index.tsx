@@ -269,11 +269,11 @@ const Index = () => {
       </section>
 
       {/* TEAM SECTION */}
-      <section className="py-16 bg-white px-4">
-        {/*<div className="container mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold text-center text-teal-800 mb-12">
-            Meet the RDC Workgroup Leads
-          </h2>
+      {/* <section className="py-16 bg-white px-4">
+                <div className="container mx-auto max-w-6xl">
+                    <h2 className="text-3xl font-bold text-center text-teal-800 mb-12">
+                        Meet the RDC Workgroup Leads
+                    </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
@@ -328,14 +328,14 @@ const Index = () => {
             </div>
           </div>
 
-          <div className="text-center mt-12">
-            <p className="text-lg text-teal-700 font-medium">
-              Join the HKUMed research community now and start your
-              collaboration journey!
-            </p>
-          </div>
-        </div>*/}
-      </section>
+                    <div className="text-center mt-12">
+                        <p className="text-lg text-teal-700 font-medium">
+                            Join the HKUMed research community now and start
+                            your collaboration journey!
+                        </p>
+                    </div>
+                </div>
+            </section> */}
     </div>
   );
 };

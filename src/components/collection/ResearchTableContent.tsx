@@ -1,14 +1,13 @@
 import { ColumnConfig, ResearchData } from "@/types/collection";
-import { capitalizeTitle, isAdminUser } from "@/utils/utils";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import router, { useRouter } from "next/router";
-import React, { useState } from "react";
+import { useRouter } from "next/router";
+import React from "react";
 import NoResultsMessage from "./NoResultsMessage";
 import config from "@/config";
 import HighlightText from "../shared/HighlightText";
 import SortableHeader from "./SortableHeader";
-import { columns } from "mssql";
+import { isAdminUser } from "@/utils/utils";
 
 interface TableProps {
     data: ResearchData[];
@@ -19,6 +18,12 @@ interface TableProps {
     selectedItems: number[];
     handleSelectItem: (id: number) => void;
     handleSelectAllOnPage: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    sortField: keyof ResearchData | null;
+    sortDirection: "asc" | "desc";
+    setSortField: React.Dispatch<
+        React.SetStateAction<keyof ResearchData | null>
+    >;
+    setSortDirection: React.Dispatch<React.SetStateAction<"asc" | "desc">>;
 }
 
 const ResearchTableContent: React.FC<TableProps> = ({
@@ -30,33 +35,16 @@ const ResearchTableContent: React.FC<TableProps> = ({
     selectedItems,
     handleSelectAllOnPage,
     handleSelectItem,
+    sortField,
+    sortDirection,
+    setSortField,
+    setSortDirection,
 }) => {
     const { defaultColumnWidths } = config.ui.pages.collection;
 
     const router = useRouter();
     const { data: session } = useSession();
     const isAdmin = isAdminUser(session?.user || null);
-    const [sortField, setSortField] = useState<keyof ResearchData | null>(null);
-    const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
-
-    const sortedData = [...data].sort((a, b) => {
-        if (!sortField) return 0;
-
-        const aValue = a[sortField];
-        const bValue = b[sortField];
-
-        if (typeof aValue === "string" && typeof bValue === "string") {
-            return sortDirection === "asc"
-                ? aValue.localeCompare(bValue)
-                : bValue.localeCompare(aValue);
-        }
-
-        if (typeof aValue === "number" && typeof bValue === "number") {
-            return sortDirection === "asc" ? aValue - bValue : bValue - aValue;
-        }
-
-        return 0;
-    });
 
     const getHighlights = () => {
         const highlights = [];
@@ -128,7 +116,7 @@ const ResearchTableContent: React.FC<TableProps> = ({
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                    {sortedData.map((item) => (
+                    {data.map((item) => (
                         <tr
                             key={item.Id}
                             className="hover:bg-gray-50 transition"
@@ -194,7 +182,7 @@ const ResearchTableContent: React.FC<TableProps> = ({
                                         key={column.field}
                                         className="p-3 text-gray-60 font-medium"
                                     >
-                                        NA
+                                        -
                                     </td>
                                 )
                             )}
@@ -202,7 +190,7 @@ const ResearchTableContent: React.FC<TableProps> = ({
                             <td className="p-3 text-center">
                                 <Link
                                     href={`/collection/${item.Id}?returnTo=${encodeURIComponent(
-                                        router.asPath // window.location.pathname + window.location.search
+                                        router.asPath
                                     )}`}
                                     className="inline-flex items-center justify-center p-2 text-teal-600 hover:text-teal-800 hover:bg-teal-50 rounded-full transition"
                                     title="View details"

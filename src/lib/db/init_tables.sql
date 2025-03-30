@@ -1,11 +1,6 @@
--- 创建数据库
-CREATE DATABASE hkuwebcatalog;
+USE hkuwebcatalog;
 GO
 
--- Create Schema hkuwebcatalog
-CREATE SCHEMA [hkuwebcatalog];
-
--- Create Table collection in MSSQL
 CREATE TABLE [collection] (
   [Id] INT NOT NULL IDENTITY(1,1),
   [Index] INT NULL,
@@ -33,7 +28,7 @@ CREATE TABLE [collection] (
   [LastModifyDt] DATETIME NULL,
   [CreatedBy] VARCHAR(100) NULL,
   PRIMARY KEY ([Id]),
-  UNIQUE ([Id])
+  UNIQUE ([Id])
 );
 
 -- Create Table department

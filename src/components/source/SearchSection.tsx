@@ -46,7 +46,6 @@ const SearchSection = ({
 
       if (
         searchResult &&
-        //searchResult.esearchresult &&
         searchResult.idlist &&
         searchResult.idlist.length > 0
       ) {
@@ -70,6 +69,13 @@ const SearchSection = ({
       toast.error("Error searching for papers. Please try again.");
     } finally {
       setIsSearching(false);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault(); // Prevent form submission on Enter key
+      handleSearch(e); // Call the search function
     }
   };
 
@@ -98,6 +104,7 @@ const SearchSection = ({
               name="title"
               value={searchForm.title}
               onChange={handleSearchChange}
+              onKeyDown={handleKeyDown}
               className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
               placeholder="Enter paper title"
               required
@@ -118,6 +125,7 @@ const SearchSection = ({
               name="journal"
               value={searchForm.journal}
               onChange={handleSearchChange}
+              onKeyDown={handleKeyDown}
               className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
               placeholder="Journal name"
             />
@@ -137,6 +145,7 @@ const SearchSection = ({
               name="year"
               value={searchForm.year}
               onChange={handleSearchChange}
+              onKeyDown={handleKeyDown}
               className="w-full rounded-md border border-gray-300 px-4 py-3 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
               placeholder="YYYY"
               pattern="\d{4}"

@@ -7,6 +7,7 @@ import ResearchTableHeader from "./ResearchTableHeader";
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useEffect, useState } from "react";
 import config from "@/config";
+import { useRouter } from "next/router";
 
 interface ResearchTableProps {
     columns: ColumnConfig[];
@@ -28,27 +29,126 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 }) => {
     const { itemsPerPage } = config.features.pagination;
     const { threshold, distance } = config.features.search;
+    const router = useRouter();
 
+    // === Original Data ===
     const [data, setData] = useState<ResearchData[]>([]);
+
+    // === Filtered Data ===
     const visibleColumns = columns.filter((col) => col.visible === true);
     const { filteredData, scores } = useFilteredData(
         data,
         searchTerm,
         filters,
+        columns,
         threshold,
         distance
     );
 
+    const [sortField, setSortField] = useState<keyof ResearchData | null>(null);
+    const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
+
+    // === Sorted Data ===
+    const sortedData = [...filteredData].sort((a, b) => {
+        if (!sortField) return 0;
+
+        // TODO: Sample Size 特殊处理
+        if (sortField === "SampleSize") {
+            // Extract the first number from each sampleSize string, handling comma-separated numbers
+            const extractNumber = (str: any): number => {
+                if (
+                    str === null ||
+                    str === undefined ||
+                    str === "" ||
+                    str === "-"
+                ) {
+                    return -1; // No number found, use -1 to sort it last
+                }
+
+                // First try to extract numeric patterns with commas (like "1,234,567")
+                const commaMatches = String(str).match(/[\d,]+/);
+                if (commaMatches && commaMatches.length > 0) {
+                    // Remove all commas and convert to integer
+                    const cleanNumber = commaMatches[0].replace(/,/g, "");
+                    if (/^\d+$/.test(cleanNumber)) {
+                        return parseInt(cleanNumber, 10);
+                    }
+                }
+
+                // Fallback to simpler extraction if comma pattern doesn't work
+                const matches = String(str).match(/\d+/);
+                if (matches && matches.length > 0) {
+                    return parseInt(matches[0], 10);
+                }
+
+                return -1; // No number found
+            };
+
+            const aNum = extractNumber(a[sortField]);
+            const bNum = extractNumber(b[sortField]);
+
+            console.log(aNum, bNum);
+
+            // Both empty/non-numeric
+            if (aNum === -1 && bNum === -1) return 0;
+            // Empty values last
+            if (aNum === -1) return 1;
+            if (bNum === -1) return -1;
+
+            // Sort by the extracted numbers
+            return sortDirection === "asc" ? aNum - bNum : bNum - aNum;
+        }
+
+        const aValue = a[sortField];
+        const bValue = b[sortField];
+
+        const isAEmpty =
+            aValue === null ||
+            aValue === undefined ||
+            aValue === "" ||
+            aValue === "-";
+        const isBEmpty =
+            bValue === null ||
+            bValue === undefined ||
+            bValue === "" ||
+            bValue === "-";
+
+        // empty value is always greater than non-empty value
+        if (isAEmpty && isBEmpty) return 0;
+        if (isAEmpty) return 1;
+        if (isBEmpty) return -1;
+
+        // sort non-empty values
+        if (typeof aValue === "string" && typeof bValue === "string") {
+            return sortDirection === "asc"
+                ? aValue.localeCompare(bValue)
+                : bValue.localeCompare(aValue);
+        }
+
+        if (typeof aValue === "number" && typeof bValue === "number") {
+            return sortDirection === "asc" ? aValue - bValue : bValue - aValue;
+        }
+
+        // dealing with date fields
+        const aDate = new Date(aValue as string).getTime();
+        const bDate = new Date(bValue as string).getTime();
+        if (!isNaN(aDate) && !isNaN(bDate)) {
+            return sortDirection === "asc" ? aDate - bDate : bDate - aDate;
+        }
+
+        // dealing with other types (e.g., boolean)
+        return sortDirection === "asc"
+            ? String(aValue).localeCompare(String(bValue))
+            : String(bValue).localeCompare(String(aValue));
+    });
+
     // ==== Pagination ====
     const [currentPage, setCurrentPage] = useState<number>(1);
-    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+    const totalPages = Math.ceil(sortedData.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
 
-    // ==== current page data ====
-    const currentData = filteredData.slice(
-        startIndex,
-        startIndex + itemsPerPage
-    );
+    // ==== Current Page Data ====
+    const currentData = sortedData.slice(startIndex, startIndex + itemsPerPage);
 
     // ==== Delete Modal ====
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
@@ -106,7 +206,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     };
 
     const handleSelectAllOnPage = () => {
-        const currentIds = data.map((item) => item.Id);
+        const currentIds = currentData.map((item) => item.Id);
 
         if (currentIds.every((id) => selectedItems.includes(id))) {
             // If all are selected, deselect all
@@ -157,12 +257,25 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             }
         };
         fetchData();
-    }, []);
+
+        // Check URL for sort parameters
+        const { sortField: urlSortField, sortDirection: urlSortDirection } =
+            router.query;
+        if (urlSortField && typeof urlSortField === "string") {
+            setSortField(urlSortField as keyof ResearchData);
+        }
+        if (
+            urlSortDirection &&
+            (urlSortDirection === "asc" || urlSortDirection === "desc")
+        ) {
+            setSortDirection(urlSortDirection);
+        }
+    }, [router.query]);
 
     return (
         <div className="bg-white rounded-xl shadow-md p-6">
             <ResearchTableHeader
-                filteredDataLength={filteredData.length}
+                filteredDataLength={sortedData.length}
                 columns={columns}
                 handleColumnChange={handleColumnChange}
                 selectedItems={selectedItems}
@@ -185,6 +298,10 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                 selectedItems={selectedItems}
                 handleSelectAllOnPage={handleSelectAllOnPage}
                 handleSelectItem={handleSelectItem}
+                sortField={sortField}
+                sortDirection={sortDirection}
+                setSortField={setSortField}
+                setSortDirection={setSortDirection}
             />
 
             <Pagination
@@ -192,7 +309,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                 totalPages={totalPages}
                 startIndex={startIndex}
                 itemsPerPage={itemsPerPage}
-                totalItems={filteredData.length}
+                totalItems={sortedData.length}
                 setCurrentPage={setCurrentPage}
             />
 
