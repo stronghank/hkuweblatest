@@ -99,6 +99,38 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             return sortDirection === "asc" ? aNum - bNum : bNum - aNum;
         }
 
+        if (sortField === "FeasibilityCategory") {
+            // Define the priority order (lower number = higher priority)
+            const priorityOrder: Record<string, number> = {
+                "Data Available": 1,
+                "Restrictions Apply": 2,
+                "No Primary Data Collected/Data Collection In Progress": 3,
+                "Data Sharing Currently Not Possible": 4,
+                "Contact Pi For Details": 5,
+            };
+
+            const aValue = a[sortField] as string;
+            const bValue = b[sortField] as string;
+
+            // Handle empty/null values
+            const isAEmpty = !aValue || aValue === "" || aValue === "-";
+            const isBEmpty = !bValue || bValue === "" || bValue === "-";
+
+            // Empty values last
+            if (isAEmpty && isBEmpty) return 0;
+            if (isAEmpty) return 1;
+            if (isBEmpty) return -1;
+
+            // Get priorities (default to highest number if not found in map)
+            const aPriority = priorityOrder[aValue] || 999;
+            const bPriority = priorityOrder[bValue] || 999;
+
+            // Compare based on priority
+            return sortDirection === "asc"
+                ? aPriority - bPriority
+                : bPriority - aPriority;
+        }
+
         const aValue = a[sortField];
         const bValue = b[sortField];
 
@@ -107,6 +139,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             aValue === undefined ||
             aValue === "" ||
             aValue === "-";
+
         const isBEmpty =
             bValue === null ||
             bValue === undefined ||

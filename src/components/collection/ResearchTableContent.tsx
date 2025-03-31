@@ -40,8 +40,6 @@ const ResearchTableContent: React.FC<TableProps> = ({
     setSortField,
     setSortDirection,
 }) => {
-    const { defaultColumnWidths } = config.ui.pages.collection;
-
     const router = useRouter();
     const { data: session } = useSession();
     const isAdmin = isAdminUser(session?.user || null);
@@ -165,10 +163,7 @@ const ResearchTableContent: React.FC<TableProps> = ({
                                         key={column.field}
                                         className="p-3 text-gray-800"
                                         style={{
-                                            minWidth:
-                                                defaultColumnWidths[
-                                                    column.field
-                                                ] || "auto",
+                                            minWidth: column.width || "auto",
                                             whiteSpace: "normal",
                                         }}
                                     >

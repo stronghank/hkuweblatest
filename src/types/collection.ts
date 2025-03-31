@@ -7,13 +7,15 @@ export interface ResearchData {
     SampleSize: string;
     Population: string;
     DataSource: string;
+    StudyType: string;
+    FeasibilityCategory: string;
     PrincipalInvestigator: string;
     PIDepartment: string;
     DOI: string;
     Authors: string;
 }
 
-export type FilterInputType = "text" | "editableSelect" | "range";
+export type FilterInputType = "text" | "multiselect" | "range";
 
 export interface ColumnConfig {
     field: keyof ResearchData; // Field name in the data object
@@ -22,4 +24,5 @@ export interface ColumnConfig {
     visible?: boolean; // Whether the column is visible
     inputType?: FilterInputType; // Type of input control
     options?: string[]; // Options for filtering
+    width?: string; // Width of the column (e.g., "200px")
 }
