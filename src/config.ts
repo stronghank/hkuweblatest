@@ -101,6 +101,18 @@ const config: AppConfig = {
                         visible: false,
                         inputType: "text",
                     },
+                    {
+                        field: "StudyType",
+                        label: "Study Type",
+                        visible: true,
+                        inputType: "text",
+                    },
+                    {
+                        field: "Feasibility",
+                        label: "Feasibility",
+                        visible: true,
+                        inputType: "text",
+                    },
                 ],
                 defaultColumnWidths: {
                     Title: "300px",

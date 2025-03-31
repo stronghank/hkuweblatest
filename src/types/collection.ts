@@ -7,13 +7,15 @@ export interface ResearchData {
     SampleSize: string;
     Population: string;
     DataSource: string;
+    StudyType: string;
+    Feasibility: string;
     PrincipalInvestigator: string;
     PIDepartment: string;
     DOI: string;
     Authors: string;
 }
 
-export type FilterInputType = "text" | "editableSelect" | "range";
+export type FilterInputType = "text" | "select" | "range";
 
 export interface ColumnConfig {
     field: keyof ResearchData; // Field name in the data object
