@@ -15,7 +15,7 @@ export interface ResearchData {
     Authors: string;
 }
 
-export type FilterInputType = "text" | "select" | "range";
+export type FilterInputType = "text" | "multiselect" | "range";
 
 export interface ColumnConfig {
     field: keyof ResearchData; // Field name in the data object

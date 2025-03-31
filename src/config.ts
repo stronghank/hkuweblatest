@@ -119,7 +119,7 @@ const config: AppConfig = {
                         field: "FeasibilityCategory",
                         label: "Feasibility",
                         visible: true,
-                        inputType: "select",
+                        inputType: "multiselect",
                         width: "200px",
                         options: [
                             "Data available",
