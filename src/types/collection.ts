@@ -24,4 +24,5 @@ export interface ColumnConfig {
     visible?: boolean; // Whether the column is visible
     inputType?: FilterInputType; // Type of input control
     options?: string[]; // Options for filtering
+    width?: string; // Width of the column (e.g., "200px")
 }

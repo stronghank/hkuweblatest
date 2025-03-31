@@ -12,7 +12,6 @@ interface AppConfig {
                 title: string;
                 subtitle: string;
                 defaultColumns: ColumnConfig[];
-                defaultColumnWidths: Record<string, string>;
             };
             source: {
                 title: string;
@@ -58,72 +57,72 @@ const config: AppConfig = {
                         label: "Title",
                         visible: true,
                         inputType: "text",
+                        width: "300px",
                     },
                     {
                         field: "Journal",
                         label: "Journal",
                         visible: false,
                         inputType: "text",
+                        width: "200px",
                     },
                     {
                         field: "SampleSize",
                         label: "Sample Size",
                         visible: true,
                         inputType: "range",
+                        width: "150px",
                     },
                     {
                         field: "Population",
                         label: "Population",
                         visible: true,
                         inputType: "text",
+                        width: "200px",
                     },
                     {
                         field: "Year",
                         label: "Year",
                         visible: true,
                         inputType: "range",
+                        width: "80px",
                     },
                     {
                         field: "PrincipalInvestigator",
                         label: "Principal Investigator",
                         visible: true,
                         inputType: "text",
+                        width: "200px",
                     },
                     {
                         field: "PIDepartment",
                         label: "PI Department",
                         visible: false,
                         inputType: "text",
+                        width: "180px",
                     },
                     {
                         field: "DataSource",
                         label: "Data Source",
                         visible: false,
                         inputType: "text",
+                        width: "150px",
                     },
                     {
                         field: "StudyType",
                         label: "Study Type",
                         visible: true,
                         inputType: "text",
+                        width: "150px",
                     },
                     {
                         field: "Feasibility",
                         label: "Feasibility",
                         visible: true,
                         inputType: "text",
+                        width: "200px",
                     },
                 ],
-                defaultColumnWidths: {
-                    Title: "300px",
-                    Journal: "200px",
-                    Year: "80px",
-                    SampleSize: "150px",
-                    Population: "200px",
-                    PrincipalInvestigator: "200px",
-                    PIDepartment: "180px",
-                    DataSource: "150px",
-                },
             },
             source: {
                 title: "Source Management",
