@@ -117,14 +117,14 @@ const config: AppConfig = {
                     },
                     {
                         field: "FeasibilityCategory",
-                        label: "Feasibility",
+                        label: "Feasibility of Data Sharing",
                         visible: true,
                         inputType: "multiselect",
                         width: "200px",
                         options: [
                             "Data available",
                             "Restrictions apply",
-                            "No primary data collected/Data collection in progress",
+                            "No Primary Data Collected / Data Collection In Progress",
                             "Data sharing currently not possible",
                             "Contact PI for details",
                         ],
@@ -198,7 +198,7 @@ const config: AppConfig = {
     features: {
         search: {
             debounceDelay: 500,
-            threshold: 0.4,
+            threshold: 0.6,
             distance: 100,
         },
         pagination: {

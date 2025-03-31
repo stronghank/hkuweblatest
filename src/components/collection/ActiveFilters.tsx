@@ -30,21 +30,59 @@ const ActiveFilters: React.FC<ActiveFiltersProps> = ({
         setCurrentPage(1);
     };
 
+    const formatFilterValue = (value: string): string => {
+        // 如果是范围类型 (例如: "10-20")
+        if (value.includes("-")) {
+            const [min, max] = value.split("-");
+            if (min && max) return `${min} - ${max}`;
+            if (min) return `≥ ${min}`;
+            if (max) return `≤ ${max}`;
+        }
+
+        const maxLength = 25;
+
+        // 如果是多选类型 (例如: "option1,option2,option3")
+        if (value.includes(",")) {
+            const options = value.split(",");
+            if (options.length > 1) {
+                let option1 = options[0];
+                if (options[0].length > maxLength) {
+                    option1 = `${options[0].substring(0, maxLength)}...`;
+                }
+                return `${option1}+${options.length - 1}`;
+            }
+            return value.replace(/,/g, ", ");
+        }
+
+        if (value.length > maxLength) {
+            return `${value.substring(0, maxLength)}...`;
+        }
+
+        return value;
+    };
+
+    const formatFilterKey = (key: string): string => {
+        if (key === "FeasibilityCategory") return "Feasibility";
+        else return key;
+    };
+
     if (!hasActiveFilters) return null;
 
     return (
         <div className="my-4 flex flex-wrap gap-4 px-4">
             {Object.entries(filters).map(([key, value]) => {
                 if (!value) return null;
+                const displayKey = formatFilterKey(key);
+                const displayValue = formatFilterValue(value);
                 return (
                     <div
                         key={key}
                         className="flex items-center bg-teal-50 border border-teal-200 rounded-full px-3 py-1 text-sm text-teal-800"
                     >
                         <span className="mr-1 font-medium capitalize">
-                            {key}:
+                            {displayKey}:
                         </span>
-                        <span>{value}</span>
+                        <span>{displayValue}</span>
                         <button
                             onClick={() => removeFilter(key)}
                             className="ml-2 text-teal-600 hover:text-teal-800"

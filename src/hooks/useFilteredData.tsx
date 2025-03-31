@@ -6,6 +6,11 @@ import Fuse from "fuse.js";
 const isRangeBasedFilter = (columns: ColumnConfig[], field: string): boolean =>
     columns.some((col) => col.field === field && col.inputType === "range");
 
+const isMultiselectFilter = (columns: ColumnConfig[], field: string): boolean =>
+    columns.some(
+        (col) => col.field === field && col.inputType === "multiselect"
+    );
+
 const FUZZY_SEARCH_FIELDS = ["PrincipalInvestigator"];
 
 export function useFilteredData(
@@ -148,6 +153,19 @@ function applyFilters(
                 }
 
                 return true;
+            }
+
+            if (isMultiselectFilter(columns, key)) {
+                const selectedValues = filterValue.split(",").filter(Boolean);
+
+                if (selectedValues.length === 0) return true;
+
+                const itemValueStr = String(itemValue);
+
+                return selectedValues.some(
+                    (selected) =>
+                        itemValueStr.toLowerCase() === selected.toLowerCase()
+                );
             }
 
             // Use fuzzy search for designated fields
