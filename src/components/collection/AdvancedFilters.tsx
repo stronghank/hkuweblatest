@@ -3,6 +3,7 @@ import { hasActiveFilters } from "@/utils/utils";
 import React, { useState, useEffect } from "react";
 import RangeFilter from "../filter/RangeFilter";
 import TextFilter from "../filter/TextFilter";
+import MultiselectFilter from "../filter/MultiSelectFilter";
 
 interface AdvancedFiltersProps {
     columns: ColumnConfig[];
@@ -160,78 +161,27 @@ const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                                 );
                             }
 
-                            // Replace select with actual multiselect checkboxes
                             if (column.inputType === "multiselect") {
                                 const selectedValues =
                                     multiselectValues[fieldName] || [];
 
                                 return (
-                                    <div key={fieldName} className="mb-2">
-                                        <label
-                                            htmlFor={`filter-${fieldName}`}
-                                            className="block text-sm font-medium text-gray-700 mb-1"
-                                        >
-                                            {column.label}
-                                        </label>
-                                        <div className="max-h-48 overflow-y-auto border border-gray-300 rounded-md p-2 bg-white">
-                                            {selectedValues.length > 0 && (
-                                                <div className="flex flex-wrap gap-1 mb-2">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => {
-                                                            setMultiselectValues(
-                                                                (prev) => ({
-                                                                    ...prev,
-                                                                    [fieldName]:
-                                                                        [],
-                                                                })
-                                                            );
-                                                            onFilterChange(
-                                                                fieldName,
-                                                                ""
-                                                            );
-                                                        }}
-                                                        className="text-xs bg-gray-200 hover:bg-gray-300 rounded px-1 py-0.5 text-gray-700 flex items-center"
-                                                    >
-                                                        Clear All
-                                                    </button>
-                                                </div>
-                                            )}
-                                            {column.options?.map((option) => (
-                                                <div
-                                                    key={option}
-                                                    className="flex items-center mb-1"
-                                                >
-                                                    <input
-                                                        id={`${fieldName}-${option}`}
-                                                        type="checkbox"
-                                                        checked={selectedValues.includes(
-                                                            option
-                                                        )}
-                                                        onChange={(e) =>
-                                                            handleMultiselectChange(
-                                                                fieldName,
-                                                                option,
-                                                                e.target.checked
-                                                            )
-                                                        }
-                                                        className="h-4 w-4 text-teal-600 border-gray-300 rounded focus:ring-teal-500"
-                                                    />
-                                                    <label
-                                                        htmlFor={`${fieldName}-${option}`}
-                                                        className="ml-2 text-sm text-gray-700"
-                                                    >
-                                                        {option}
-                                                    </label>
-                                                </div>
-                                            ))}
-                                        </div>
-                                        {selectedValues.length > 0 && (
-                                            <div className="mt-1 text-xs text-gray-500">
-                                                {selectedValues.length} selected
-                                            </div>
-                                        )}
-                                    </div>
+                                    <MultiselectFilter
+                                        key={fieldName}
+                                        fieldName={fieldName}
+                                        column={column}
+                                        selectedValues={selectedValues}
+                                        handleMultiselectChange={
+                                            handleMultiselectChange
+                                        }
+                                        clearSelection={() => {
+                                            setMultiselectValues((prev) => ({
+                                                ...prev,
+                                                [fieldName]: [],
+                                            }));
+                                            onFilterChange(fieldName, "");
+                                        }}
+                                    />
                                 );
                             }
 
