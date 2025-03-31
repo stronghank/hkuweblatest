@@ -29,7 +29,7 @@ for index, row in data.iterrows():
         f"'{row['DOI'].replace('\'', '\'\'')}'" if pd.notnull(row['DOI']) else "NULL",  # [DOI]
         f"'{row['Authors'].replace('\'', '\'\'')}'" if pd.notnull(row['Authors']) else "NULL",  # [Authors]
         "NULL",  # [Status] - No corresponding Excel column provided
-        "NULL",  # [StudyType] - No corresponding Excel column provided
+        f"'{row['Data Type'].replace('\'', '\'\'')}'" if pd.notnull(row['Data Type']) else "NULL",  # [StudyType] 
         f"'{row['Social Links'].replace('\'', '\'\'')}'" if pd.notnull(row['Social Links']) else "NULL",  # [SocialLink]
         f"'{row['Feasibility of Sharing'].replace('\'', '\'\'')}'" if pd.notnull(row['Feasibility of Sharing']) else "NULL",  # [Feasibility]
         f"'{row['Feasibility category'].replace('\'', '\'\'')}'" if pd.notnull(row['Feasibility category']) else "NULL",  # [Feasibility category]
