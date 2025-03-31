@@ -8,7 +8,7 @@ export interface ResearchData {
     Population: string;
     DataSource: string;
     StudyType: string;
-    Feasibility: string;
+    FeasibilityCategory: string;
     PrincipalInvestigator: string;
     PIDepartment: string;
     DOI: string;

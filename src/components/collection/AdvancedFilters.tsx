@@ -137,6 +137,42 @@ const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                                 );
                             }
 
+                            if (column.inputType === "select") {
+                                // For select fields
+                                return (
+                                    <div key={fieldName} className="mb-2">
+                                        <label
+                                            htmlFor={`filter-${fieldName}`}
+                                            className="block text-sm font-medium text-gray-700 mb-1"
+                                        >
+                                            {column.label}
+                                        </label>
+                                        <select
+                                            id={`filter-${fieldName}`}
+                                            name={fieldName}
+                                            value={filters[fieldName] || ""}
+                                            onChange={(e) =>
+                                                onFilterChange(
+                                                    fieldName,
+                                                    e.target.value
+                                                )
+                                            }
+                                            className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
+                                        >
+                                            <option value="">All</option>
+                                            {column.options?.map((option) => (
+                                                <option
+                                                    key={option}
+                                                    value={option}
+                                                >
+                                                    {option}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                );
+                            }
+
                             // For regular text fields
                             return (
                                 <div key={column.field} className="mb-2">
