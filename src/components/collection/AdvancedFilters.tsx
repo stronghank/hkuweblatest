@@ -1,6 +1,9 @@
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import { hasActiveFilters } from "@/utils/utils";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import RangeFilter from "../filter/RangeFilter";
+import TextFilter from "../filter/TextFilter";
+import MultiselectFilter from "../filter/MultiSelectFilter";
 
 interface AdvancedFiltersProps {
     columns: ColumnConfig[];
@@ -15,6 +18,12 @@ const parseRangeValues = (rangeStr: string): [string, string] => {
     return [min || "", max || ""];
 };
 
+// Parse multiselect values from filter string (format: value1,value2,value3)
+const parseMultiselectValues = (valueStr: string): string[] => {
+    if (!valueStr) return [];
+    return valueStr.split(",").filter(Boolean);
+};
+
 const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
     columns,
     filters,
@@ -24,10 +33,60 @@ const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
         hasActiveFilters(filters)
     );
 
+    // State to track selected options for each multiselect field
+    const [multiselectValues, setMultiselectValues] = useState<
+        Record<string, string[]>
+    >({});
+
+    // Initialize multiselect values from filters
+    useEffect(() => {
+        const initialValues: Record<string, string[]> = {};
+
+        columns.forEach((column) => {
+            if (column.inputType === "multiselect" && filters[column.field]) {
+                initialValues[column.field] = parseMultiselectValues(
+                    filters[column.field] || ""
+                );
+            }
+        });
+
+        setMultiselectValues(initialValues);
+    }, []); // Run once on mount
+
     // Handle range filter changes
     const handleRangeChange = (field: string, min: string, max: string) => {
         const rangeValue = min || max ? `${min}-${max}` : "";
         onFilterChange(field, rangeValue);
+    };
+
+    // Handle multiselect changes
+    const handleMultiselectChange = (
+        field: string,
+        value: string,
+        isChecked: boolean
+    ) => {
+        setMultiselectValues((prev) => {
+            const currentValues = prev[field] || [];
+
+            let newValues: string[];
+            if (isChecked) {
+                // Add value if checked
+                newValues = [...currentValues, value];
+            } else {
+                // Remove value if unchecked
+                newValues = currentValues.filter((v) => v !== value);
+            }
+
+            // Update the filter with comma-separated values
+            const filterValue = newValues.join(",");
+            onFilterChange(field, filterValue);
+
+            // Return updated state
+            return {
+                ...prev,
+                [field]: newValues,
+            };
+        });
     };
 
     return (
@@ -91,76 +150,50 @@ const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                                 );
 
                                 return (
-                                    <div key={fieldName} className="mb-2">
-                                        <label
-                                            htmlFor={`filter-${fieldName}`}
-                                            className="block text-sm font-medium text-gray-700 mb-1"
-                                        >
-                                            {column.label} Range
-                                        </label>
-                                        <div className="flex items-center space-x-2">
-                                            <input
-                                                id={`filter-${fieldName}-min`}
-                                                name={`${fieldName}-min`}
-                                                type="number"
-                                                value={minValue}
-                                                onChange={(e) =>
-                                                    handleRangeChange(
-                                                        fieldName,
-                                                        e.target.value,
-                                                        maxValue
-                                                    )
-                                                }
-                                                placeholder={`Min`}
-                                                className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
-                                            />
-                                            <span className="text-gray-500">
-                                                -
-                                            </span>
-                                            <input
-                                                id={`filter-${fieldName}-max`}
-                                                name={`${fieldName}-max`}
-                                                type="number"
-                                                value={maxValue}
-                                                onChange={(e) =>
-                                                    handleRangeChange(
-                                                        fieldName,
-                                                        minValue,
-                                                        e.target.value
-                                                    )
-                                                }
-                                                placeholder={`Max`}
-                                                className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
-                                            />
-                                        </div>
-                                    </div>
+                                    <RangeFilter
+                                        key={fieldName}
+                                        fieldName={fieldName}
+                                        column={column}
+                                        minValue={minValue}
+                                        maxValue={maxValue}
+                                        handleRangeChange={handleRangeChange}
+                                    />
+                                );
+                            }
+
+                            if (column.inputType === "multiselect") {
+                                const selectedValues =
+                                    multiselectValues[fieldName] || [];
+
+                                return (
+                                    <MultiselectFilter
+                                        key={fieldName}
+                                        fieldName={fieldName}
+                                        column={column}
+                                        selectedValues={selectedValues}
+                                        handleMultiselectChange={
+                                            handleMultiselectChange
+                                        }
+                                        clearSelection={() => {
+                                            setMultiselectValues((prev) => ({
+                                                ...prev,
+                                                [fieldName]: [],
+                                            }));
+                                            onFilterChange(fieldName, "");
+                                        }}
+                                    />
                                 );
                             }
 
                             // For regular text fields
                             return (
-                                <div key={column.field} className="mb-2">
-                                    <label
-                                        htmlFor={`filter-${fieldName}`}
-                                        className="block text-sm font-medium text-gray-700 mb-1"
-                                    >
-                                        {column.label}
-                                    </label>
-                                    <input
-                                        id={`filter-${fieldName}`}
-                                        name={fieldName}
-                                        type="text"
-                                        value={filters[column.field] || ""}
-                                        onChange={(e) => {
-                                            onFilterChange(
-                                                column.field,
-                                                e.target.value
-                                            );
-                                        }}
-                                        placeholder={`Filter by ${column.label.toLowerCase()}`}
-                                        className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors"
-                                    />
-                                </div>
+                                <TextFilter
+                                    key={fieldName}
+                                    column={column}
+                                    fieldName={fieldName}
+                                    filters={filters}
+                                    onFilterChange={onFilterChange}
+                                />
                             );
                         })}
                     </div>
