@@ -1,7 +1,7 @@
 import pandas as pd
 
 # Read the Excel file
-file_path = 'Updated_Revised_master_data_Mar 28_v5.xlsx'
+file_path = 'Updated_Revised_master_data_Mar 28_v9.xlsx'
 data = pd.read_excel(file_path)
 
 # Prepare the SQL INSERT statements
@@ -29,7 +29,7 @@ for index, row in data.iterrows():
         f"'{row['DOI'].replace('\'', '\'\'')}'" if pd.notnull(row['DOI']) else "NULL",  # [DOI]
         f"'{row['Authors'].replace('\'', '\'\'')}'" if pd.notnull(row['Authors']) else "NULL",  # [Authors]
         "NULL",  # [Status] - No corresponding Excel column provided
-        "NULL",  # [StudyType] - No corresponding Excel column provided
+        f"'{row['Data Type'].replace('\'', '\'\'')}'" if pd.notnull(row['Data Type']) else "NULL",  # [Study Type]
         f"'{row['Social Links'].replace('\'', '\'\'')}'" if pd.notnull(row['Social Links']) else "NULL",  # [SocialLink]
         f"'{row['Feasibility of Sharing'].replace('\'', '\'\'')}'" if pd.notnull(row['Feasibility of Sharing']) else "NULL",  # [Feasibility]
         f"'{row['Feasibility category'].replace('\'', '\'\'')}'" if pd.notnull(row['Feasibility category']) else "NULL",  # [Feasibility category]
