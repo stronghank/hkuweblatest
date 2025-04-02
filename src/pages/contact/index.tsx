@@ -393,6 +393,7 @@ const Contact = () => {
               </div>
                 */}
               {/* FAQs Section */}
+              {/* FAQs Section */}
               <div className="mt-8 bg-white rounded-lg shadow-md p-8">
                 <h2 className="text-2xl font-bold text-gray-800 mb-6">
                   Frequently Asked Questions
@@ -401,36 +402,102 @@ const Contact = () => {
                 <div className="space-y-6">
                   <div>
                     <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                      How can I access the research data?
+                      Where can I find more detailed information about a
+                      specific dataset?
                     </h3>
                     <p className="text-gray-600">
-                      You need to register an account and request access to
-                      specific datasets. Once approved, you can browse and
-                      download the data from our library collection.
+                      Each dataset lists the Principal Investigator (PI) and
+                      their contact details for direct inquiries about:
+                    </p>
+                    <ul className="list-disc list-inside text-gray-600">
+                      <li>Research methodology</li>
+                      <li>Potential collaboration</li>
+                      <li>Custom data requests</li>
+                    </ul>
+                    <p className="text-gray-600">
+                      For general assistance or if you can’t reach the PI,
+                      contact{" "}
+                      <a href="mailto:medfac@hku.hk" className="text-blue-600">
+                        medfac@hku.hk
+                      </a>
+                      .
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                      How do I cite data from this repository?
+                      How can the HKUMed Research Catalogue help me find
+                      collaborators for interdisciplinary projects?
                     </h3>
                     <p className="text-gray-600">
-                      Each dataset has a recommended citation format available
-                      on its detail page. Generally, you should include the
-                      authors, year, dataset title, and DOI in your citation.
+                      The catalogue provides transparent dataset descriptions
+                      with key details like study design, sample size, and PI
+                      contact information. Use the Advanced Search to filter by
+                      department, data type, or keywords. The system also
+                      highlights trending research tags and automatically
+                      notifies you of new relevant datasets via monthly faculty
+                      bulletins, making it easier to identify potential
+                      collaborators.
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                      I&apos;m a researcher. How can I contribute my data?
+                      I’m joining HKUMed – how do I contribute my existing
+                      research data to the catalogue?
                     </h3>
                     <p className="text-gray-600">
-                      Please use the &apos;Add Research Data&apos; option after
-                      logging in. You&apos;ll be guided through the submission
-                      process to upload your dataset and provide necessary
-                      metadata.
+                      Welcome! Follow these steps:
                     </p>
+                    <ul className="list-disc list-inside text-gray-600">
+                      <li>Set up your profile via the Help Page tutorials</li>
+                      <li>
+                        Use Batch Import for multiple datasets or manually add
+                        entries
+                      </li>
+                      <li>
+                        Tag datasets with relevant keywords to enhance
+                        discoverability
+                      </li>
+                      <li>Opt-in to monthly bulletins to showcase new data</li>
+                    </ul>
+                    <p className="text-gray-600">
+                      For assistance, contact{" "}
+                      <a href="mailto:medfac@hku.hk" className="text-blue-600">
+                        medfac@hku.hk
+                      </a>{" "}
+                      or attend our onboarding workshops.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-800 mb-2">
+                      What file formats are supported for data export and batch
+                      import in the catalogue?
+                    </h3>
+                    <p className="text-gray-600">The system supports:</p>
+                    <ul className="list-disc list-inside text-gray-600">
+                      <li>
+                        <strong>Export:</strong> Excel (.xlsx) for dataset
+                        analysis, and CSV for compatibility with statistical
+                        tools
+                      </li>
+                      <li>
+                        <strong>Import:</strong> Excel templates (downloadable
+                        from Source Management Page) for bulk uploads
+                      </li>
+                      <li>
+                        <strong>API Access:</strong> JSON format available for
+                        approved institutional integrations (contact{" "}
+                        <a
+                          href="mailto:medfac@hku.hk"
+                          className="text-blue-600"
+                        >
+                          medfac@hku.hk
+                        </a>{" "}
+                        for access)
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </div>

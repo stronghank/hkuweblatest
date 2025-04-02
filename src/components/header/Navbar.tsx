@@ -83,6 +83,7 @@ export default function Navbar() {
               Source Management
             </Link>
           </li>
+          {/*
           <li>
             <Link
               className={`${isActivePage("/guide") ? "active" : ""} link`}
@@ -91,6 +92,7 @@ export default function Navbar() {
               Useful Materials
             </Link>
           </li>
+          
           <li>
             <Link
               className={`${isActivePage("/upload") ? "active" : ""} link`}
@@ -99,6 +101,7 @@ export default function Navbar() {
               Upload
             </Link>
           </li>
+          */}
           <li>
             <Link
               className={`${isActivePage("/contact") ? "active" : ""} link`}
