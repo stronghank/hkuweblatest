@@ -1,7 +1,7 @@
 import pandas as pd
 
 # Read the Excel file
-file_path = 'Updated_Revised_master_data_April_v2.xlsx'
+file_path = 'Updated_Revised_master_data_April_v4.xlsx'
 data = pd.read_excel(file_path)
 
 # Prepare the SQL INSERT statements
