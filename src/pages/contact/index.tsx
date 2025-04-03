@@ -393,7 +393,6 @@ const Contact = () => {
               </div>
                 */}
               {/* FAQs Section */}
-              {/* FAQs Section */}
               <div className="mt-8 bg-white rounded-lg shadow-md p-8">
                 <h2 className="text-2xl font-bold text-gray-800 mb-6">
                   Frequently Asked Questions
@@ -410,7 +409,7 @@ const Contact = () => {
                       their contact details for direct inquiries about:
                     </p>
                     <ul className="list-disc list-inside text-gray-600">
-                      <li>Research methodology</li>
+                      <li>Research dataset and methodology</li>
                       <li>Potential collaboration</li>
                       <li>Custom data requests</li>
                     </ul>
@@ -430,14 +429,18 @@ const Contact = () => {
                       collaborators for interdisciplinary projects?
                     </h3>
                     <p className="text-gray-600">
-                      The catalogue provides transparent dataset descriptions
-                      with key details like study design, sample size, and PI
-                      contact information. Use the Advanced Search to filter by
-                      department, data type, or keywords. The system also
-                      highlights trending research tags and automatically
-                      notifies you of new relevant datasets via monthly faculty
-                      bulletins, making it easier to identify potential
-                      collaborators.
+                      The system is designed to facilitate the identification of
+                      potential collaborators through a searchable catalogue of
+                      research datasets available under different Principal
+                      Investigators (PIs) in HKUMed. The catalogue includes
+                      transparent dataset descriptions with key details such as
+                      data source, sample size, study population, study type,
+                      feasibility of data sharing, and PI contact information.
+                      Use the Advanced Search to filter by keywords in each
+                      field, and click the top of each column to sort. Click
+                      &quot;View Details&quot; for more information on each
+                      dataset, and contact the listed PI directly for
+                      collaboration.
                     </p>
                   </div>
 
@@ -450,24 +453,29 @@ const Contact = () => {
                       Welcome! Follow these steps:
                     </p>
                     <ul className="list-disc list-inside text-gray-600">
-                      <li>Set up your profile via the Help Page tutorials</li>
+                      <li>
+                        Contact{" "}
+                        <a
+                          href="mailto:medfac@hku.hk"
+                          className="text-blue-600"
+                        >
+                          medfac@hku.hk
+                        </a>{" "}
+                        to request a Data Contributor account.
+                      </li>
+                      <li>
+                        Login to the Data Contributor account and navigate to
+                        the Source Management page.
+                      </li>
                       <li>
                         Use Batch Import for multiple datasets or manually add
-                        entries
+                        entries for each dataset.
                       </li>
                       <li>
                         Tag datasets with relevant keywords to enhance
-                        discoverability
+                        discoverability.
                       </li>
-                      <li>Opt-in to monthly bulletins to showcase new data</li>
                     </ul>
-                    <p className="text-gray-600">
-                      For assistance, contact{" "}
-                      <a href="mailto:medfac@hku.hk" className="text-blue-600">
-                        medfac@hku.hk
-                      </a>{" "}
-                      or attend our onboarding workshops.
-                    </p>
                   </div>
 
                   <div>
@@ -480,11 +488,11 @@ const Contact = () => {
                       <li>
                         <strong>Export:</strong> Excel (.xlsx) for dataset
                         analysis, and CSV for compatibility with statistical
-                        tools
+                        tools.
                       </li>
                       <li>
                         <strong>Import:</strong> Excel templates (downloadable
-                        from Source Management Page) for bulk uploads
+                        from the Source Management Page) for bulk uploads.
                       </li>
                       <li>
                         <strong>API Access:</strong> JSON format available for
@@ -495,7 +503,7 @@ const Contact = () => {
                         >
                           medfac@hku.hk
                         </a>{" "}
-                        for access)
+                        for access).
                       </li>
                     </ul>
                   </div>
