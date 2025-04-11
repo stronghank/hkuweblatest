@@ -8,6 +8,15 @@ import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useEffect, useState } from "react";
 import config from "@/config";
 import { useRouter } from "next/router";
+import useResearchData from "@/hooks/useResearchData";
+
+// const FeasibilityCategoryMapping: any = {
+//     1: "Data Available",
+//     2: "Restrictions Apply",
+//     3: "No Primary Data Collected/Data Collection In Progress",
+//     4: "Data Sharing Currently Not Possible",
+//     5: "Contact Pi For Details",
+// };
 
 interface ResearchTableProps {
     columns: ColumnConfig[];
@@ -32,7 +41,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     const router = useRouter();
 
     // === Original Data ===
-    const [data, setData] = useState<ResearchData[]>([]);
+    const { data, isLoaded, error } = useResearchData();
 
     // === Filtered Data ===
     const visibleColumns = columns.filter((col) => col.visible === true);
@@ -99,40 +108,10 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             return sortDirection === "asc" ? aNum - bNum : bNum - aNum;
         }
 
-        if (sortField === "FeasibilityCategory") {
-            // Define the priority order (lower number = higher priority)
-            const priorityOrder: Record<string, number> = {
-                "Data Available": 1,
-                "Restrictions Apply": 2,
-                "No Primary Data Collected/Data Collection In Progress": 3,
-                "Data Sharing Currently Not Possible": 4,
-                "Contact Pi For Details": 5,
-            };
-
-            const aValue = a[sortField] as string;
-            const bValue = b[sortField] as string;
-
-            // Handle empty/null values
-            const isAEmpty = !aValue || aValue === "" || aValue === "-";
-            const isBEmpty = !bValue || bValue === "" || bValue === "-";
-
-            // Empty values last
-            if (isAEmpty && isBEmpty) return 0;
-            if (isAEmpty) return 1;
-            if (isBEmpty) return -1;
-
-            // Get priorities (default to highest number if not found in map)
-            const aPriority = priorityOrder[aValue] || 999;
-            const bPriority = priorityOrder[bValue] || 999;
-
-            // Compare based on priority
-            return sortDirection === "asc"
-                ? aPriority - bPriority
-                : bPriority - aPriority;
-        }
-
         const aValue = a[sortField];
         const bValue = b[sortField];
+
+        console.log(aValue, bValue);
 
         const isAEmpty =
             aValue === null ||
@@ -175,6 +154,17 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             : String(bValue).localeCompare(String(aValue));
     });
 
+    // const processedData = sortedData.map((item) => {
+    //     if (
+    //         item.FeasibilityCategory &&
+    //         item.FeasibilityCategory in FeasibilityCategoryMapping
+    //     ) {
+    //         item.FeasibilityCategory =
+    //             FeasibilityCategoryMapping[item.FeasibilityCategory];
+    //     }
+    //     return item;
+    // });
+
     // ==== Pagination ====
     const [currentPage, setCurrentPage] = useState<number>(1);
     const totalPages = Math.ceil(sortedData.length / itemsPerPage);
@@ -215,7 +205,6 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             }
 
             // Refresh data after deletion
-            await refreshData();
             setSelectedItems([]);
             setIsDeleteModalOpen(false);
         } catch (err) {
@@ -258,53 +247,6 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         }
     };
 
-    const refreshData = async () => {
-        try {
-            const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
-            const response = await fetch(`${subPath}/api/collection`);
-            if (!response.ok) {
-                throw new Error("Network response was not ok");
-            }
-            const result = await response.json();
-            setData(result);
-        } catch (err) {
-            setData([]);
-            console.log(err);
-        }
-    };
-
-    // ==== Get Research Data ====
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
-                const response = await fetch(`${subPath}/api/collection`);
-                if (!response.ok) {
-                    throw new Error("Network response was not ok");
-                }
-                const result = await response.json();
-                setData(result);
-            } catch (err) {
-                setData([]);
-                console.log(err);
-            }
-        };
-        fetchData();
-
-        // Check URL for sort parameters
-        const { sortField: urlSortField, sortDirection: urlSortDirection } =
-            router.query;
-        if (urlSortField && typeof urlSortField === "string") {
-            setSortField(urlSortField as keyof ResearchData);
-        }
-        if (
-            urlSortDirection &&
-            (urlSortDirection === "asc" || urlSortDirection === "desc")
-        ) {
-            setSortDirection(urlSortDirection);
-        }
-    }, [router.query]);
-
     return (
         <div className="bg-white rounded-xl shadow-md p-6">
             <ResearchTableHeader
@@ -322,20 +264,26 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                 setCurrentPage={setCurrentPage}
             />
 
-            <ResearchTableContent
-                data={currentData}
-                columns={visibleColumns}
-                filters={filters}
-                searchTerm={searchTerm}
-                scores={scores}
-                selectedItems={selectedItems}
-                handleSelectAllOnPage={handleSelectAllOnPage}
-                handleSelectItem={handleSelectItem}
-                sortField={sortField}
-                sortDirection={sortDirection}
-                setSortField={setSortField}
-                setSortDirection={setSortDirection}
-            />
+            {isLoaded ? (
+                <ResearchTableContent
+                    data={currentData}
+                    columns={visibleColumns}
+                    filters={filters}
+                    searchTerm={searchTerm}
+                    scores={scores}
+                    selectedItems={selectedItems}
+                    handleSelectAllOnPage={handleSelectAllOnPage}
+                    handleSelectItem={handleSelectItem}
+                    sortField={sortField}
+                    sortDirection={sortDirection}
+                    setSortField={setSortField}
+                    setSortDirection={setSortDirection}
+                />
+            ) : (
+                <div className="flex justify-center items-center h-64 text-gray-500">
+                    {error ? <p>Error: {error}</p> : <p>Loading data...</p>}
+                </div>
+            )}
 
             <Pagination
                 currentPage={currentPage}
