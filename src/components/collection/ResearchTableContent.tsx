@@ -8,6 +8,7 @@ import config from "@/config";
 import HighlightText from "../shared/HighlightText";
 import SortableHeader from "./SortableHeader";
 import { isAdminUser } from "@/utils/utils";
+import { columns } from "mssql";
 
 interface TableProps {
     data: ResearchData[];
