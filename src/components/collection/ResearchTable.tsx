@@ -13,15 +13,15 @@ import { Table, Button } from "antd";
 import { TableRowSelection } from "antd/es/table/interface";
 import { useSession } from "next-auth/react";
 import { isAdminUser } from "@/utils/utils";
-import { every } from "lodash";
+import Link from "next/link";
 
-// const FeasibilityCategoryMapping: any = {
-//     1: "Data Available",
-//     2: "Restrictions Apply",
-//     3: "No Primary Data Collected/Data Collection In Progress",
-//     4: "Data Sharing Currently Not Possible",
-//     5: "Contact Pi For Details",
-// };
+const FeasibilityCategoryMapping: any = {
+    "Data Available": 1,
+    "Restrictions Apply": 2,
+    "No Primary Data Collected/Data Collection In Progress": 3,
+    "Data Sharing Currently Not Possible": 4,
+    "Contact Pi For Details": 5,
+};
 
 interface ResearchTableProps {
     // columns: ColumnConfig[];
@@ -184,42 +184,124 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     const [deleteError, setDeleteError] = useState<string | null>(null);
 
     // ==== Delete operation ====
-    // Selection handling
-    const handleSelectItem = (id: number) => {
-        setSelectedItems((prev) =>
-            prev.includes(id)
-                ? prev.filter((itemId) => itemId !== id)
-                : [...prev, id]
-        );
-    };
-
-    const handleSelectAllOnPage = () => {
-        const currentIds = currentData.map((item) => item.Id);
-
-        if (currentIds.every((id) => selectedItems.includes(id))) {
-            // If all are selected, deselect all
-            setSelectedItems((prev) =>
-                prev.filter((id) => !currentIds.includes(id))
-            );
-        } else {
-            // Otherwise select all
-            const newSelectedItems = [...selectedItems];
-            currentIds.forEach((id) => {
-                if (!newSelectedItems.includes(id)) {
-                    newSelectedItems.push(id);
-                }
-            });
-            setSelectedItems(newSelectedItems);
-        }
-    };
-
     const columns = [
         {
             title: "Title",
             dataIndex: "Title",
             key: "Title",
+            sorter: (a, b) => String(a.Title).localeCompare(String(b.Title)),
+        },
+        {
+            dataIndex: "Journal",
+            title: "Journal",
+            key: "Journal",
+            sorter: (a, b) =>
+                String(a.Journal).localeCompare(String(b.Journal)),
+        },
+        {
+            dataIndex: "SampleSize",
+            title: "Sample Size",
+            key: "SampleSize",
+            sorter: (a, b) =>
+                String(a.SampleSize).localeCompare(String(b.SampleSize)),
+        },
+        {
+            dataIndex: "Population",
+            title: "Population",
+            key: "Population",
+            sorter: (a, b) =>
+                String(a.Population).localeCompare(String(b.Population)),
+        },
+        {
+            dataIndex: "Year",
+            title: "Year",
+            key: "Year",
+            sorter: (a, b) => String(a.Year).localeCompare(String(b.Year)),
+        },
+        {
+            dataIndex: "PrincipalInvestigator",
+            title: "Principal Investigator",
+            key: "PrincipalInvestigator",
+            sorter: (a, b) =>
+                String(a.PrincipalInvestigator).localeCompare(
+                    String(b.PrincipalInvestigator)
+                ),
+        },
+        {
+            dataIndex: "PIDepartment",
+            title: "PI Department",
+            key: "PIDepartment",
+            sorter: (a, b) =>
+                String(a.PIDepartment).localeCompare(String(b.PIDepartment)),
+        },
+        {
+            dataIndex: "DataSource",
+            title: "Data Source",
+            key: "DataSource",
+            sorter: (a, b) =>
+                String(a.DataSource).localeCompare(String(b.DataSource)),
+        },
+        {
+            dataIndex: "StudyType",
+            title: "Study Type",
+            key: "StudyType",
+            sorter: (a, b) =>
+                String(a.StudyType).localeCompare(String(b.StudyType)),
+        },
+        {
+            dataIndex: "FeasibilityCategory",
+            title: "Feasibility of Data Sharing",
+            key: "FeasibilityCategory",
+            sorter: (a, b) => {
+                return (
+                    FeasibilityCategoryMapping[a.FeasibilityCategory] -
+                    FeasibilityCategoryMapping[b.FeasibilityCategory]
+                );
+            },
+            // options: [
+            //     "Data available",
+            //     "Restrictions apply",
+            //     "No Primary Data Collected / Data Collection In Progress",
+            //     "Data sharing currently not possible",
+            //     "Contact PI for details",
+            // ],
+        },
+        {
+            title: "Detail",
+            key: "Detail",
+            render: (_: any, item: ResearchData) => (
+                <Link
+                    href={`/collection/${item.Id}?returnTo=${encodeURIComponent(
+                        router.asPath
+                    )}`}
+                    className="inline-flex items-center justify-center p-2 text-teal-600 hover:text-teal-800 hover:bg-teal-50 rounded-full transition"
+                    title="View details"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                        />
+                    </svg>
+                </Link>
+            ),
         },
     ];
+
     const { data: session } = useSession();
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
