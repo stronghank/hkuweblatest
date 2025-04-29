@@ -41,7 +41,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     const router = useRouter();
 
     // === Original Data ===
-    const { data, isLoaded, error } = useResearchData();
+    const { data, isLoaded, error, fetchData } = useResearchData();
 
     // === Filtered Data ===
     const visibleColumns = columns.filter((col) => col.visible === true);
@@ -207,6 +207,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             // Refresh data after deletion
             setSelectedItems([]);
             setIsDeleteModalOpen(false);
+            fetchData();
         } catch (err) {
             setDeleteError(
                 err instanceof Error
