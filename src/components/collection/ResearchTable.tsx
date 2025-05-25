@@ -70,9 +70,9 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 
     const renderField = (text: any, searchWords: string[] = []) => {
         const displayText =
-            text && text.toString().trim() !== "" ? text.toString() : "N/A";
+            text && text.toString().trim() !== "" ? text.toString() : "-";
 
-        if (searchWords.length > 0 && displayText !== "N/A") {
+        if (searchWords.length > 0 && displayText !== "-") {
             return (
                 <Highlighter
                     highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
@@ -84,9 +84,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         }
 
         return (
-            <span
-                className={displayText === "N/A" ? "text-gray-400 italic" : ""}
-            >
+            <span className={displayText === "-" ? "text-gray-800 italic" : ""}>
                 {displayText}
             </span>
         );
