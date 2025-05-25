@@ -11,6 +11,7 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import PageHeader from "@/components/shared/PageHeader";
 import { useDebounce } from "@/hooks/useDebounce";
 import config from "@/config";
+import { columns } from "mssql";
 
 const LibraryCollection: React.FC = () => {
     const { title, subtitle, defaultColumns } = config.ui.pages.collection;
@@ -38,20 +39,22 @@ const LibraryCollection: React.FC = () => {
     // Debounce search term
     const debouncedSearchTerm = useDebounce(searchTerm, delay);
 
-    // Initializing filters from URL
-    const createInitialFilters = () => {
+    const [filters, setFilters] = useState<Record<string, string>>({});
+
+    useEffect(() => {
         const initialFilters: Record<string, string> = {};
 
         visibleColumns.forEach((column) => {
             const fieldName = column.field;
-            initialFilters[fieldName] =
-                searchParams.get(`filter_${fieldName}`) || "";
+
+            if (fieldName && fieldName.trim() !== "") {
+                initialFilters[fieldName] =
+                    searchParams.get(`filter_${fieldName}`) || "";
+            }
         });
 
-        return initialFilters;
-    };
-
-    const [filters, setFilters] = useState(createInitialFilters());
+        setFilters(initialFilters);
+    }, [columns]);
 
     // Debounce the entire filters object
     const debouncedFilters = useDebounce(filters, delay);
@@ -62,6 +65,7 @@ const LibraryCollection: React.FC = () => {
 
             visibleColumns.forEach((column) => {
                 const fieldName = column.field;
+                console.log(fieldName);
                 newFilters[fieldName] = prev[fieldName] || "";
             });
 
