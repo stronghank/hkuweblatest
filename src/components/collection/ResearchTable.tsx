@@ -107,6 +107,15 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         };
     };
 
+    const searchTerms: string[] = [];
+
+    searchTerms.push(searchTerm);
+    for (const filter of Object.values(filters)) {
+        if (filter !== "" && !["SampleSize", "Year"].includes(filter)) {
+            searchTerms.push(filter);
+        }
+    }
+
     // ==== Delete operation ====
     const columns = [
         {
@@ -114,16 +123,14 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             dataIndex: "Title",
             key: "Title",
             ...getSorter("Title"),
-            render: (text: any) =>
-                renderField(text, searchTerm ? [searchTerm] : []),
+            render: (text: any) => renderField(text, searchTerms),
         },
         {
             dataIndex: "Journal",
             title: "Journal",
             key: "Journal",
             ...getSorter("Journal"),
-            render: (text: any) =>
-                renderField(text, searchTerm ? [searchTerm] : []),
+            render: (text: any) => renderField(text, searchTerms),
         },
         {
             dataIndex: "SampleSize",
@@ -137,8 +144,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             title: "Population",
             key: "Population",
             ...getSorter("Population"),
-            render: (text: any) =>
-                renderField(text, searchTerm ? [searchTerm] : []),
+            render: (text: any) => renderField(text, searchTerms),
         },
         {
             dataIndex: "Year",
@@ -152,32 +158,28 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             title: "Principal Investigator",
             key: "PrincipalInvestigator",
             ...getSorter("PrincipalInvestigator"),
-            render: (text: any) =>
-                renderField(text, searchTerm ? [searchTerm] : []),
+            render: (text: any) => renderField(text, searchTerms),
         },
         {
             dataIndex: "PIDepartment",
             title: "PI Department",
             key: "PIDepartment",
             ...getSorter("PIDepartment"),
-            render: (text: any) =>
-                renderField(text, searchTerm ? [searchTerm] : []),
+            render: (text: any) => renderField(text, searchTerms),
         },
         {
             dataIndex: "DataSource",
             title: "Data Source",
             key: "DataSource",
             ...getSorter("DataSource"),
-            render: (text: any) =>
-                renderField(text, searchTerm ? [searchTerm] : []),
+            render: (text: any) => renderField(text, searchTerms),
         },
         {
             dataIndex: "StudyType",
             title: "Study Type",
             key: "StudyType",
             ...getSorter("StudyType"),
-            render: (text: any) =>
-                renderField(text, searchTerm ? [searchTerm] : []),
+            render: (text: any) => renderField(text, searchTerms),
         },
         {
             dataIndex: "FeasibilityCategory",
@@ -283,6 +285,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                         type: "checkbox",
                         ...rowSelection,
                     }}
+                    loading={!isLoaded}
                 />
             </div>
 
