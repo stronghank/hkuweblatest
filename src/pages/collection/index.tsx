@@ -181,7 +181,7 @@ const LibraryCollection: React.FC = () => {
             {/* Results Section */}
             <ResearchTable
                 searchTerm={debouncedSearchTerm}
-                columns={columns}
+                column_configs={columns}
                 setColumns={setColumns}
                 setSearchTerm={setSearchTerm}
                 filters={debouncedFilters} // Pass debounced filters to ResearchTable

@@ -4,6 +4,7 @@ import DeleteModal from "./DeleteModal";
 import Pagination from "./Pagination";
 import ResearchTableContent from "./ResearchTableContent";
 import ResearchTableHeader from "./ResearchTableHeader";
+import AdvancedFilters from "./AdvancedFilters";
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useEffect, useRef, useState } from "react";
 import config from "@/config";
@@ -31,7 +32,7 @@ const FeasibilityCategoryMapping: any = {
 };
 
 interface ResearchTableProps {
-    columns_identifier: ColumnConfig[];
+    column_configs: ColumnConfig[];
     searchTerm: string;
     filters: Record<string, string>;
     onFilterChange: (key: string, value: string) => void;
@@ -41,7 +42,7 @@ interface ResearchTableProps {
 }
 
 const ResearchTable: React.FC<ResearchTableProps> = ({
-    columns_identifier,
+    column_configs,
     searchTerm,
     filters,
     onFilterChange,
@@ -55,11 +56,11 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     // === Original Data ===
     const { data, isLoaded, error, fetchData } = useResearchData();
 
-    const filteredData = useFilteredData(
+    const { filteredData, scores } = useFilteredData(
         data,
         searchTerm,
         filters,
-        columns_identifier
+        column_configs
     );
 
     // ==== Delete Modal ====
@@ -67,15 +68,29 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     const [isDeleting, setIsDeleting] = useState<boolean>(false);
     const [deleteError, setDeleteError] = useState<string | null>(null);
 
-    const [searchText, setSearchText] = useState("");
-    const [searchedColumn, setSearchedColumn] = useState("");
-    const searchInput = useRef<InputRef>(null); // Use InputRef from antd
+    const renderField = (text: any, searchWords: string[] = []) => {
+        const displayText =
+            text && text.toString().trim() !== "" ? text.toString() : "N/A";
 
-    interface DataType extends ResearchData {
-        key: React.Key;
-    }
+        if (searchWords.length > 0 && displayText !== "N/A") {
+            return (
+                <Highlighter
+                    highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
+                    searchWords={searchWords}
+                    autoEscape
+                    textToHighlight={displayText}
+                />
+            );
+        }
 
-    type DataIndex = keyof ResearchData;
+        return (
+            <span
+                className={displayText === "N/A" ? "text-gray-400 italic" : ""}
+            >
+                {displayText}
+            </span>
+        );
+    };
 
     const getSorter = (column: keyof ResearchData) => {
         return {
@@ -99,68 +114,78 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             dataIndex: "Title",
             key: "Title",
             ...getSorter("Title"),
+            render: (text: any) =>
+                renderField(text, searchTerm ? [searchTerm] : []),
         },
         {
             dataIndex: "Journal",
             title: "Journal",
             key: "Journal",
             ...getSorter("Journal"),
+            render: (text: any) =>
+                renderField(text, searchTerm ? [searchTerm] : []),
         },
         {
             dataIndex: "SampleSize",
             title: "Sample Size",
             key: "SampleSize",
             ...getSorter("SampleSize"),
+            render: (text: any) => renderField(text),
         },
         {
             dataIndex: "Population",
             title: "Population",
             key: "Population",
             ...getSorter("Population"),
+            render: (text: any) =>
+                renderField(text, searchTerm ? [searchTerm] : []),
         },
         {
             dataIndex: "Year",
             title: "Year",
             key: "Year",
             ...getSorter("Year"),
+            render: (text: any) => renderField(text),
         },
         {
             dataIndex: "PrincipalInvestigator",
             title: "Principal Investigator",
             key: "PrincipalInvestigator",
             ...getSorter("PrincipalInvestigator"),
+            render: (text: any) =>
+                renderField(text, searchTerm ? [searchTerm] : []),
         },
         {
             dataIndex: "PIDepartment",
             title: "PI Department",
             key: "PIDepartment",
             ...getSorter("PIDepartment"),
+            render: (text: any) =>
+                renderField(text, searchTerm ? [searchTerm] : []),
         },
         {
             dataIndex: "DataSource",
             title: "Data Source",
             key: "DataSource",
             ...getSorter("DataSource"),
+            render: (text: any) =>
+                renderField(text, searchTerm ? [searchTerm] : []),
         },
         {
             dataIndex: "StudyType",
             title: "Study Type",
             key: "StudyType",
             ...getSorter("StudyType"),
+            render: (text: any) =>
+                renderField(text, searchTerm ? [searchTerm] : []),
         },
         {
             dataIndex: "FeasibilityCategory",
             title: "Feasibility of Data Sharing",
             key: "FeasibilityCategory",
             ...getSorter("FeasibilityCategory"),
+            render: (text: any) => renderField(text),
         },
-        // options: [
-        //     "Data available",
-        //     "Restrictions apply",
-        //     "No Primary Data Collected / Data Collection In Progress",
-        //     "Data sharing currently not possible",
-        //     "Contact PI for details",
-        // ],
         {
             title: "Detail",
             key: "Detail",
@@ -229,7 +254,6 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                         <Button
                             danger
                             onClick={() => setIsDeleteModalOpen(true)}
-                            // className="ml-2 bg-red-600 text-white py-2 px-3 rounded-md text-sm flex items-center"
                             disabled={Boolean(!selectedRowKeys.length)}
                         >
                             <svg
@@ -252,7 +276,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                 </div>
 
                 <Table
-                    dataSource={data}
+                    dataSource={filteredData}
                     columns={columns}
                     rowKey="Id"
                     rowSelection={{
@@ -261,51 +285,6 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                     }}
                 />
             </div>
-
-            {/* <ResearchTableHeader
-                filteredDataLength={sortedData.length}
-                columns={columns}
-                handleColumnChange={handleColumnChange}
-                selectedItems={selectedItems}
-                setIsDeleteModalOpen={setIsDeleteModalOpen}
-            />
-
-            <ActiveFilters
-                filters={filters}
-                onFilterChange={onFilterChange}
-                setSearchTerm={setSearchTerm}
-                setCurrentPage={setCurrentPage}
-            />
-
-            {isLoaded ? (
-                <ResearchTableContent
-                    data={currentData}
-                    columns={visibleColumns}
-                    filters={filters}
-                    searchTerm={searchTerm}
-                    scores={scores}
-                    selectedItems={selectedItems}
-                    handleSelectAllOnPage={handleSelectAllOnPage}
-                    handleSelectItem={handleSelectItem}
-                    sortField={sortField}
-                    sortDirection={sortDirection}
-                    setSortField={setSortField}
-                    setSortDirection={setSortDirection}
-                />
-            ) : (
-                <div className="flex justify-center items-center h-64 text-gray-500">
-                    {error ? <p>Error: {error}</p> : <p>Loading data...</p>}
-                </div>
-            )}
-
-            <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                startIndex={startIndex}
-                itemsPerPage={itemsPerPage}
-                totalItems={sortedData.length}
-                setCurrentPage={setCurrentPage}
-            /> */}
 
             <DeleteModal
                 isOpen={isDeleteModalOpen}
