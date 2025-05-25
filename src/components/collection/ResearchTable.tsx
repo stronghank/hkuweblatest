@@ -31,7 +31,7 @@ const FeasibilityCategoryMapping: any = {
 };
 
 interface ResearchTableProps {
-    // columns: ColumnConfig[];
+    columns_identifier: ColumnConfig[];
     searchTerm: string;
     filters: Record<string, string>;
     onFilterChange: (key: string, value: string) => void;
@@ -41,7 +41,7 @@ interface ResearchTableProps {
 }
 
 const ResearchTable: React.FC<ResearchTableProps> = ({
-    // columns,
+    columns_identifier,
     searchTerm,
     filters,
     onFilterChange,
@@ -55,135 +55,12 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     // === Original Data ===
     const { data, isLoaded, error, fetchData } = useResearchData();
 
-    // === Filtered Data ===
-    // const visibleColumns = columns.filter((col) => col.visible === true);
-    // const { filteredData, scores } = useFilteredData(
-    //     data,
-    //     searchTerm,
-    //     filters,
-    //     columns,
-    //     threshold,
-    //     distance
-    // );
-
-    // const [sortField, setSortField] = useState<keyof ResearchData | null>(null);
-    // const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
-
-    // // === Sorted Data ===
-    // const sortedData = [...filteredData].sort((a, b) => {
-    //     if (!sortField) return 0;
-
-    //     // TODO: Sample Size 特殊处理
-    //     if (sortField === "SampleSize") {
-    //         // Extract the first number from each sampleSize string, handling comma-separated numbers
-    //         const extractNumber = (str: any): number => {
-    //             if (
-    //                 str === null ||
-    //                 str === undefined ||
-    //                 str === "" ||
-    //                 str === "-"
-    //             ) {
-    //                 return -1; // No number found, use -1 to sort it last
-    //             }
-
-    //             // First try to extract numeric patterns with commas (like "1,234,567")
-    //             const commaMatches = String(str).match(/[\d,]+/);
-    //             if (commaMatches && commaMatches.length > 0) {
-    //                 // Remove all commas and convert to integer
-    //                 const cleanNumber = commaMatches[0].replace(/,/g, "");
-    //                 if (/^\d+$/.test(cleanNumber)) {
-    //                     return parseInt(cleanNumber, 10);
-    //                 }
-    //             }
-
-    //             // Fallback to simpler extraction if comma pattern doesn't work
-    //             const matches = String(str).match(/\d+/);
-    //             if (matches && matches.length > 0) {
-    //                 return parseInt(matches[0], 10);
-    //             }
-
-    //             return -1; // No number found
-    //         };
-
-    //         const aNum = extractNumber(a[sortField]);
-    //         const bNum = extractNumber(b[sortField]);
-
-    //         console.log(aNum, bNum);
-
-    //         // Both empty/non-numeric
-    //         if (aNum === -1 && bNum === -1) return 0;
-    //         // Empty values last
-    //         if (aNum === -1) return 1;
-    //         if (bNum === -1) return -1;
-
-    //         // Sort by the extracted numbers
-    //         return sortDirection === "asc" ? aNum - bNum : bNum - aNum;
-    //     }
-
-    //     const aValue = a[sortField];
-    //     const bValue = b[sortField];
-
-    //     console.log(aValue, bValue);
-
-    //     const isAEmpty =
-    //         aValue === null ||
-    //         aValue === undefined ||
-    //         aValue === "" ||
-    //         aValue === "-";
-
-    //     const isBEmpty =
-    //         bValue === null ||
-    //         bValue === undefined ||
-    //         bValue === "" ||
-    //         bValue === "-";
-
-    //     // empty value is always greater than non-empty value
-    //     if (isAEmpty && isBEmpty) return 0;
-    //     if (isAEmpty) return 1;
-    //     if (isBEmpty) return -1;
-
-    //     // sort non-empty values
-    //     if (typeof aValue === "string" && typeof bValue === "string") {
-    //         return sortDirection === "asc"
-    //             ? aValue.localeCompare(bValue)
-    //             : bValue.localeCompare(aValue);
-    //     }
-
-    //     if (typeof aValue === "number" && typeof bValue === "number") {
-    //         return sortDirection === "asc" ? aValue - bValue : bValue - aValue;
-    //     }
-
-    //     // dealing with date fields
-    //     const aDate = new Date(aValue as string).getTime();
-    //     const bDate = new Date(bValue as string).getTime();
-    //     if (!isNaN(aDate) && !isNaN(bDate)) {
-    //         return sortDirection === "asc" ? aDate - bDate : bDate - aDate;
-    //     }
-
-    //     // dealing with other types (e.g., boolean)
-    //     return sortDirection === "asc"
-    //         ? String(aValue).localeCompare(String(bValue))
-    //         : String(bValue).localeCompare(String(aValue));
-    // });
-
-    // const processedData = sortedData.map((item) => {
-    //     if (
-    //         item.FeasibilityCategory &&
-    //         item.FeasibilityCategory in FeasibilityCategoryMapping
-    //     ) {
-    //         item.FeasibilityCategory =
-    //             FeasibilityCategoryMapping[item.FeasibilityCategory];
-    //     }
-    //     return item;
-    // });
-
-    // ==== Pagination ====
-    // const [currentPage, setCurrentPage] = useState<number>(1);
-    // const totalPages = Math.ceil(sortedData.length / itemsPerPage);
-    // const startIndex = (currentPage - 1) * itemsPerPage;
-
-    // // ==== Current Page Data ====
-    // const currentData = sortedData.slice(startIndex, startIndex + itemsPerPage);
+    const filteredData = useFilteredData(
+        data,
+        searchTerm,
+        filters,
+        columns_identifier
+    );
 
     // ==== Delete Modal ====
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
@@ -200,121 +77,20 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 
     type DataIndex = keyof ResearchData;
 
-    const handleSearch = (
-        selectedKeys: string[],
-        confirm: (param?: FilterConfirmProps) => void,
-        dataIndex: DataIndex
-    ) => {
-        confirm();
-        setSearchText(selectedKeys[0]);
-        setSearchedColumn(dataIndex);
+    const getSorter = (column: keyof ResearchData) => {
+        return {
+            sorter: (a: ResearchData, b: ResearchData) => {
+                if (column === "FeasibilityCategory") {
+                    return (
+                        FeasibilityCategoryMapping[a.FeasibilityCategory] -
+                        FeasibilityCategoryMapping[b.FeasibilityCategory]
+                    );
+                } else {
+                    return String(a[column]).localeCompare(String(b[column]));
+                }
+            },
+        };
     };
-
-    const handleReset = (clearFilters: () => void) => {
-        clearFilters();
-        setSearchText("");
-        // You might need to trigger confirm after reset depending on desired behavior
-        // confirm();
-    };
-
-    const getColumnSearchProps = (
-        dataIndex: DataIndex
-    ): ColumnType<DataType> => ({
-        filterDropdown: ({
-            setSelectedKeys,
-            selectedKeys,
-            confirm,
-            clearFilters,
-            close,
-        }) => (
-            <div style={{ padding: 8 }} onKeyDown={(e) => e.stopPropagation()}>
-                <Input
-                    ref={searchInput}
-                    placeholder={`Search ${dataIndex}`}
-                    value={selectedKeys[0]}
-                    onChange={(e) =>
-                        setSelectedKeys(e.target.value ? [e.target.value] : [])
-                    }
-                    onPressEnter={() =>
-                        handleSearch(
-                            selectedKeys as string[],
-                            confirm,
-                            dataIndex
-                        )
-                    }
-                    style={{ marginBottom: 8, display: "block" }}
-                />
-                <Space>
-                    <Button
-                        type="primary"
-                        onClick={() =>
-                            handleSearch(
-                                selectedKeys as string[],
-                                confirm,
-                                dataIndex
-                            )
-                        }
-                        // icon={}
-                        size="small"
-                        style={{ width: 90 }}
-                    >
-                        Search
-                    </Button>
-                    <Button
-                        onClick={() =>
-                            clearFilters && handleReset(clearFilters)
-                        }
-                        size="small"
-                        style={{ width: 90 }}
-                    >
-                        Reset
-                    </Button>
-                    <Button
-                        type="link"
-                        size="small"
-                        onClick={() => {
-                            close();
-                        }}
-                    >
-                        Close
-                    </Button>
-                </Space>
-            </div>
-        ),
-        // filterIcon: (filtered: boolean) => (
-        //     // <SearchOutlined
-        //     //     style={{ color: filtered ? "#1677ff" : undefined }}
-        //     // />
-        //     return null;
-        // ),
-        // --- The core keyword matching logic ---
-        onFilter: (value, record) => {
-            const recordValue = record[dataIndex];
-            return recordValue
-                ? String(recordValue)
-                      .toLowerCase()
-                      .includes(String(value).toLowerCase())
-                : false; // Handle null/undefined values
-        },
-        // --- End of core logic ---
-        onFilterDropdownOpenChange: (visible) => {
-            if (visible) {
-                setTimeout(() => searchInput.current?.select(), 100);
-            }
-        },
-        // Optional: Render highlighting for the search term in the table cell
-        render: (text) =>
-            searchedColumn === dataIndex ? (
-                <Highlighter
-                    highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
-                    searchWords={[searchText]}
-                    autoEscape
-                    textToHighlight={text ? text.toString() : ""}
-                />
-            ) : (
-                text
-            ),
-    });
 
     // ==== Delete operation ====
     const columns = [
@@ -322,84 +98,69 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             title: "Title",
             dataIndex: "Title",
             key: "Title",
-            ...getColumnSearchProps("Title"),
-            sorter: (a, b) => String(a.Title).localeCompare(String(b.Title)),
+            ...getSorter("Title"),
         },
         {
             dataIndex: "Journal",
             title: "Journal",
             key: "Journal",
-            sorter: (a, b) =>
-                String(a.Journal).localeCompare(String(b.Journal)),
+            ...getSorter("Journal"),
         },
         {
             dataIndex: "SampleSize",
             title: "Sample Size",
             key: "SampleSize",
-            sorter: (a, b) =>
-                String(a.SampleSize).localeCompare(String(b.SampleSize)),
+            ...getSorter("SampleSize"),
         },
         {
             dataIndex: "Population",
             title: "Population",
             key: "Population",
-            sorter: (a, b) =>
-                String(a.Population).localeCompare(String(b.Population)),
+            ...getSorter("Population"),
         },
         {
             dataIndex: "Year",
             title: "Year",
             key: "Year",
-            sorter: (a, b) => String(a.Year).localeCompare(String(b.Year)),
+            ...getSorter("Year"),
         },
         {
             dataIndex: "PrincipalInvestigator",
             title: "Principal Investigator",
             key: "PrincipalInvestigator",
-            sorter: (a, b) =>
-                String(a.PrincipalInvestigator).localeCompare(
-                    String(b.PrincipalInvestigator)
-                ),
+            ...getSorter("PrincipalInvestigator"),
         },
         {
             dataIndex: "PIDepartment",
             title: "PI Department",
             key: "PIDepartment",
-            sorter: (a, b) =>
-                String(a.PIDepartment).localeCompare(String(b.PIDepartment)),
+            ...getSorter("PIDepartment"),
         },
         {
             dataIndex: "DataSource",
             title: "Data Source",
             key: "DataSource",
-            sorter: (a, b) =>
-                String(a.DataSource).localeCompare(String(b.DataSource)),
+            ...getSorter("DataSource"),
         },
         {
             dataIndex: "StudyType",
             title: "Study Type",
             key: "StudyType",
-            sorter: (a, b) =>
-                String(a.StudyType).localeCompare(String(b.StudyType)),
+            ...getSorter("StudyType"),
         },
         {
             dataIndex: "FeasibilityCategory",
             title: "Feasibility of Data Sharing",
             key: "FeasibilityCategory",
-            sorter: (a, b) => {
-                return (
-                    FeasibilityCategoryMapping[a.FeasibilityCategory] -
-                    FeasibilityCategoryMapping[b.FeasibilityCategory]
-                );
-            },
-            // options: [
-            //     "Data available",
-            //     "Restrictions apply",
-            //     "No Primary Data Collected / Data Collection In Progress",
-            //     "Data sharing currently not possible",
-            //     "Contact PI for details",
-            // ],
+            ...getSorter("FeasibilityCategory"),
         },
+        // options: [
+        //     "Data available",
+        //     "Restrictions apply",
+        //     "No Primary Data Collected / Data Collection In Progress",
+        //     "Data sharing currently not possible",
+        //     "Contact PI for details",
+        // ],
         {
             title: "Detail",
             key: "Detail",
