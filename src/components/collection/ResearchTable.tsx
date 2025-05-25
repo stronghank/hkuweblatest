@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import config from "@/config";
 import { useRouter } from "next/router";
 import useResearchData from "@/hooks/useResearchData";
-import { Table, Button, Input, Space, InputRef } from "antd";
+import { Table, Button, Input, Space, InputRef, Select } from "antd";
 import {
     ColumnType,
     FilterConfirmProps,
@@ -22,6 +22,7 @@ import DetailLink from "./DetailLink";
 import { fetchData } from "next-auth/client/_utils";
 import { record } from "zod";
 import Highlighter from "react-highlight-words";
+import { columns } from "mssql";
 
 const FeasibilityCategoryMapping: any = {
     "Data Available": 1,
@@ -114,8 +115,50 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         }
     }
 
+    const ALL_COLUMNS = [
+        { key: "Title", title: "Title" },
+        { key: "Journal", title: "Journal" },
+        { key: "SampleSize", title: "Sample Size" },
+        { key: "Population", title: "Population" },
+        { key: "Year", title: "Year" },
+        { key: "PrincipalInvestigator", title: "Principal Investigator" },
+        { key: "PIDepartment", title: "PI Department" },
+        { key: "DataSource", title: "Data Source" },
+        { key: "StudyType", title: "Study Type" },
+        { key: "FeasibilityCategory", title: "Feasibility of Data Sharing" },
+        { key: "Detail", title: "Detail" },
+    ];
+
+    const DEFAULT_VISIBLE_COLUMNS = [
+        "Title",
+        "Journal",
+        "Year",
+        "PrincipalInvestigator",
+        "Detail",
+    ];
+
+    const [visibleColumns, setVisibleColumns] = useState<string[]>(() => {
+        const saved = localStorage.getItem("researchTable_visibleColumns");
+        if (saved) {
+            try {
+                return JSON.parse(saved);
+            } catch {
+                return DEFAULT_VISIBLE_COLUMNS;
+            }
+        }
+
+        return DEFAULT_VISIBLE_COLUMNS;
+    });
+
+    useEffect(() => {
+        localStorage.setItem(
+            "researchTable_visibleColumns",
+            JSON.stringify(visibleColumns)
+        );
+    }, [visibleColumns]);
+
     // ==== Delete operation ====
-    const columns = [
+    const allColumns = [
         {
             title: "Title",
             dataIndex: "Title",
@@ -193,6 +236,10 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         },
     ];
 
+    const columns = allColumns.filter((col) =>
+        visibleColumns.includes(col.key)
+    );
+
     const { data: session } = useSession();
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
@@ -246,10 +293,29 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         }
     };
 
+    const handleColumnVisibilityChange = (selectedColumns: string[]) => {
+        const columnsWithDetail = selectedColumns.includes("Detail")
+            ? selectedColumns
+            : [...selectedColumns, "Detail"];
+        setVisibleColumns(columnsWithDetail);
+    };
+
     return (
         <div className="bg-white rounded-xl shadow-md p-6">
             <div className="flex gap-4 flex-col">
                 <div className="flex gap-8 justify-end">
+                    <Select
+                        mode="multiple"
+                        placeholder="Select Columns"
+                        onChange={handleColumnVisibilityChange}
+                        style={{ minWidth: 200 }}
+                        maxTagCount="responsive"
+                        options={ALL_COLUMNS.map((col) => ({
+                            label: col.title,
+                            value: col.key,
+                            disabled: col.key === "Detail", // Detail 列不允许取消选择
+                        }))}
+                    />
                     {isAdmin && (
                         <Button
                             danger
@@ -270,7 +336,10 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                                     d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
                                 />
                             </svg>
-                            Delete Selected ({selectedRowKeys.length})
+                            Delete Selected{" "}
+                            {selectedRowKeys.length > 0
+                                ? `(${selectedRowKeys.length})`
+                                : ""}
                         </Button>
                     )}
                 </div>
