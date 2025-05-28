@@ -11,7 +11,6 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import PageHeader from "@/components/shared/PageHeader";
 import { useDebounce } from "@/hooks/useDebounce";
 import config from "@/config";
-import { columns } from "mssql";
 
 const LibraryCollection: React.FC = () => {
     const { title, subtitle, defaultColumns } = config.ui.pages.collection;

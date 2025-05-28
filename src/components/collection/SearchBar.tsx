@@ -17,7 +17,11 @@ const SearchBar: React.FC<SearchBarProps> = ({
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         if (e.key === "Enter") {
             e.preventDefault();
-            router.push(`/collection?search=${encodeURIComponent(searchTerm)}`);
+            router.push(
+                `/collection?search=${encodeURIComponent(searchTerm)}`,
+                undefined,
+                { shallow: true }
+            );
         }
     };
 
