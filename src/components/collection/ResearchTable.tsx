@@ -309,6 +309,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                         placeholder="Select Columns"
                         onChange={handleColumnVisibilityChange}
                         style={{ minWidth: 200 }}
+                        value={visibleColumns}
                         maxTagCount="responsive"
                         options={ALL_COLUMNS.map((col) => ({
                             label: col.title,
@@ -353,6 +354,8 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                         ...rowSelection,
                     }}
                     loading={!isLoaded}
+                    scroll={{ x: 1000 }}
+                    size="small"
                 />
             </div>
 

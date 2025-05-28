@@ -86,16 +86,56 @@ export function useFilteredData(
         // 6. Apply Search on filtered data
         const fuseOptions = {
             includeScore: true,
-            keys: Object.keys(filters),
+            // keys: Object.keys(filters),
+            keys: ["Title", "PrincipalInvestigator"],
             threshold: threshold,
             distance: distance,
             useExtendedSearch: true,
             ignoreLocation: true,
+            shouldSort: true,
         };
 
         const fuse = new Fuse(filterResults, fuseOptions);
 
+        // process search term to handle AND OR conditions
+        // const processSearchTerm = (term: string): string => {
+        //     if (!term || term.trim() === "") return "";
+
+        //     // 使用正则表达式分割，保留分隔符
+        //     const parts = term.trim().split(/\s+(AND|OR|NOT)\s+/i);
+        //     const result: string[] = [];
+
+        //     console.log(parts);
+
+        //     for (let i = 0; i < parts.length; i++) {
+        //         const part = parts[i];
+
+        //         if (part.toUpperCase() === "AND") {
+        //             result.push(" ");
+        //         } else if (part.toUpperCase() === "OR") {
+        //             result.push("|");
+        //         } else if (part.toUpperCase() === "NOT") {
+        //             // NOT 操作符需要处理下一个部分
+        //             i++; // 跳到下一个部分
+        //             if (i < parts.length) {
+        //                 const nextPart = parts[i].trim();
+        //                 result.push(`!"${nextPart}"`);
+        //             }
+        //         } else if (part !== "") {
+        //             result.push(`"${part}"`);
+        //         }
+        //     }
+
+        //     return result.join("");
+        // };
+
+        // const processedSearchTerm = processSearchTerm(searchTerm);
+
+        // console.log("Processed Search Term:", processedSearchTerm);
+
         const searchResults = fuse.search(searchTerm);
+
+        console.log(searchResults);
 
         // 7. Format Results
         return {
