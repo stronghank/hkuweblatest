@@ -88,12 +88,13 @@ export function useFilteredData(
         const fuseOptions = {
             includeScore: true,
             // keys: Object.keys(filters),
-            keys: ["Title", "PrincipalInvestigator"],
+            keys: ["Title", "PrincipalInvestigator", "Journal"],
             threshold: threshold,
             distance: distance,
             useExtendedSearch: true,
             ignoreLocation: true,
             shouldSort: true,
+            ignoreFieldNorm: true, // 忽略字段长度带来的印象 (保持title和其他字段的权重一致)
         };
 
         const fuse = new Fuse(filterResults, fuseOptions);
@@ -103,6 +104,8 @@ export function useFilteredData(
             searchTerm,
             fuseOptions.keys
         );
+
+        console.log("Fuse Search Query:", fuseSearchQuery);
 
         const searchResults = fuse.search(fuseSearchQuery);
 

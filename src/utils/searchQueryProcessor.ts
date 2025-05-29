@@ -80,7 +80,7 @@ export function processFuseSearchQuery(
             pattern = term; // Fuse.js直接使用!term格式
         }
 
-        // 对于所有特殊修饰符，Fuse.js都是直接使用原始格式
+        // 对于所有特殊修饰符，直接使用原始格式
         return { [key]: pattern };
     }
 
