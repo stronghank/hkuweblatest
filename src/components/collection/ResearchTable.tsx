@@ -36,24 +36,13 @@ interface ResearchTableProps {
     column_configs: ColumnConfig[];
     searchTerm: string;
     filters: Record<string, string>;
-    onFilterChange: (key: string, value: string) => void;
-    setSearchTerm: (searchTerm: string) => void;
-    setColumns: (columns: ColumnConfig[]) => void;
-    handleColumnChange: (updatedColumns: ColumnConfig[]) => void;
 }
 
 const ResearchTable: React.FC<ResearchTableProps> = ({
     column_configs,
     searchTerm,
     filters,
-    onFilterChange,
-    setSearchTerm,
-    handleColumnChange,
 }) => {
-    const { itemsPerPage } = config.features.pagination;
-    const { threshold, distance } = config.features.search;
-    const router = useRouter();
-
     // === Original Data ===
     const { data, isLoaded, error, fetchData } = useResearchData();
 
@@ -69,10 +58,26 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     const [isDeleting, setIsDeleting] = useState<boolean>(false);
     const [deleteError, setDeleteError] = useState<string | null>(null);
 
-    const renderField = (text: any, searchWords: string[] = []) => {
+    const renderField = (
+        text: any,
+        searchTerm: string,
+        filters: string[] = []
+    ) => {
         const displayText =
             text && text.toString().trim() !== "" ? text.toString() : "-";
 
+        let searchWords: string[] = [];
+        if (searchTerm.trim() != "") {
+            searchWords = searchTerm
+                .replace(/AND|OR|!|\^|'|"/, "")
+                .split(/\s+/)
+                .filter((word) => word.trim() !== "");
+        }
+        if (filters.length > 0) {
+            searchWords = searchWords.concat(
+                filters.map((filter) => filter.trim())
+            );
+        }
         if (searchWords.length > 0 && displayText !== "-") {
             return (
                 <Highlighter
@@ -105,15 +110,6 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             },
         };
     };
-
-    const searchTerms: string[] = [];
-
-    searchTerms.push(searchTerm);
-    for (const filter of Object.values(filters)) {
-        if (filter !== "" && !["SampleSize", "Year"].includes(filter)) {
-            searchTerms.push(filter);
-        }
-    }
 
     const ALL_COLUMNS = [
         { key: "Title", title: "Title" },
@@ -164,70 +160,80 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             dataIndex: "Title",
             key: "Title",
             ...getSorter("Title"),
-            render: (text: any) => renderField(text, searchTerms),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
         },
         {
             dataIndex: "Journal",
             title: "Journal",
             key: "Journal",
             ...getSorter("Journal"),
-            render: (text: any) => renderField(text, searchTerms),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
         },
         {
             dataIndex: "SampleSize",
             title: "Sample Size",
             key: "SampleSize",
             ...getSorter("SampleSize"),
-            render: (text: any) => renderField(text),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
         },
         {
             dataIndex: "Population",
             title: "Population",
             key: "Population",
             ...getSorter("Population"),
-            render: (text: any) => renderField(text, searchTerms),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
         },
         {
             dataIndex: "Year",
             title: "Year",
             key: "Year",
             ...getSorter("Year"),
-            render: (text: any) => renderField(text),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
         },
         {
             dataIndex: "PrincipalInvestigator",
             title: "Principal Investigator",
             key: "PrincipalInvestigator",
             ...getSorter("PrincipalInvestigator"),
-            render: (text: any) => renderField(text, searchTerms),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
         },
         {
             dataIndex: "PIDepartment",
             title: "PI Department",
             key: "PIDepartment",
             ...getSorter("PIDepartment"),
-            render: (text: any) => renderField(text, searchTerms),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
         },
         {
             dataIndex: "DataSource",
             title: "Data Source",
             key: "DataSource",
             ...getSorter("DataSource"),
-            render: (text: any) => renderField(text, searchTerms),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
         },
         {
             dataIndex: "StudyType",
             title: "Study Type",
             key: "StudyType",
             ...getSorter("StudyType"),
-            render: (text: any) => renderField(text, searchTerms),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
         },
         {
             dataIndex: "FeasibilityCategory",
             title: "Feasibility of Data Sharing",
             key: "FeasibilityCategory",
             ...getSorter("FeasibilityCategory"),
-            render: (text: any) => renderField(text),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
         },
         {
             title: "Detail",
