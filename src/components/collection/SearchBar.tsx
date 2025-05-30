@@ -22,6 +22,8 @@ const SearchBar: React.FC<SearchBarProps> = ({
                 undefined,
                 { shallow: true }
             );
+
+            // 提取关键词
         }
     };
 

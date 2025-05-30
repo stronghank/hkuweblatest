@@ -23,3 +23,14 @@ model PageView {
     userAgent   String
 }
 
+model SearchQuery {
+    id String @id @default(cuid())
+    timestamp DateTime @default(now())
+    query String
+    userId String
+    resultsCount Int
+    hitsCount Int
+}
+
+
+

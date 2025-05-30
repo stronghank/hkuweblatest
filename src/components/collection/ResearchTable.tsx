@@ -1,28 +1,14 @@
 import { useFilteredData } from "@/hooks/useFilteredData";
-import ActiveFilters from "./ActiveFilters";
 import DeleteModal from "./DeleteModal";
-import Pagination from "./Pagination";
-import ResearchTableContent from "./ResearchTableContent";
-import ResearchTableHeader from "./ResearchTableHeader";
-import AdvancedFilters from "./AdvancedFilters";
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useEffect, useRef, useState } from "react";
-import config from "@/config";
-import { useRouter } from "next/router";
 import useResearchData from "@/hooks/useResearchData";
 import { Table, Button, Input, Space, InputRef, Select } from "antd";
-import {
-    ColumnType,
-    FilterConfirmProps,
-    TableRowSelection,
-} from "antd/es/table/interface";
+import { TableRowSelection } from "antd/es/table/interface";
 import { useSession } from "next-auth/react";
-import { isAdminUser } from "@/utils/utils";
+import { extractKeywords, isAdminUser } from "@/utils/utils";
 import DetailLink from "./DetailLink";
-import { fetchData } from "next-auth/client/_utils";
-import { record } from "zod";
 import Highlighter from "react-highlight-words";
-import { columns } from "mssql";
 
 const FeasibilityCategoryMapping: any = {
     "Data Available": 1,
@@ -66,23 +52,40 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         const displayText =
             text && text.toString().trim() !== "" ? text.toString() : "-";
 
-        let searchWords: string[] = [];
-        if (searchTerm.trim() != "") {
-            searchWords = searchTerm
-                .replace(/AND|OR|!|\^|'|"/, "")
-                .split(/\s+/)
-                .filter((word) => word.trim() !== "");
+        let keywords: string[] = [];
+        if (searchTerm.trim() !== "") {
+            keywords = extractKeywords(searchTerm);
         }
+
+        // remove empty filters and filters that are just "-"
+        filters = filters.filter(
+            (filter) => filter.trim() !== "" && filter.trim() !== "-"
+        );
+
+        const processedFilterKeywords: string[] = [];
         if (filters.length > 0) {
-            searchWords = searchWords.concat(
-                filters.map((filter) => filter.trim())
-            );
+            filters.forEach((filter) => {
+                const trimmedFilter = filter.trim();
+                if (trimmedFilter.includes("-")) {
+                    const rangeValues = trimmedFilter.split("-");
+                    rangeValues.forEach((value) => {
+                        if (value.trim() !== "") {
+                            processedFilterKeywords.push(value.trim());
+                        }
+                    });
+                } else {
+                    processedFilterKeywords.push(trimmedFilter);
+                }
+            });
         }
-        if (searchWords.length > 0 && displayText !== "-") {
+
+        keywords = keywords.concat(processedFilterKeywords.filter(Boolean));
+
+        if (keywords.length > 0 && displayText !== "-") {
             return (
                 <Highlighter
                     highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
-                    searchWords={searchWords}
+                    searchWords={keywords}
                     autoEscape
                     textToHighlight={displayText}
                 />
