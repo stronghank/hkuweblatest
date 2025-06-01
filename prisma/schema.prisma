@@ -24,12 +24,14 @@ model PageView {
 }
 
 model SearchQuery {
-    id String @id @default(cuid())
-    timestamp DateTime @default(now())
-    query String
-    userId String
-    resultsCount Int
-    hitsCount Int
+    id              String @id @default(cuid())
+    timestamp       DateTime @default(now())
+    query           String
+    keywords        Json
+    userId          String
+    resultsCount    Int
+    top5Results     Json
+    top5AvgScore    Float
 }
 
 

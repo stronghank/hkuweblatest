@@ -9,6 +9,8 @@ import { useSession } from "next-auth/react";
 import { extractKeywords, isAdminUser } from "@/utils/utils";
 import DetailLink from "./DetailLink";
 import Highlighter from "react-highlight-words";
+import Cookies from "js-cookie";
+import { v4 as uuidv4 } from "uuid";
 
 const FeasibilityCategoryMapping: any = {
     "Data Available": 1,
@@ -31,13 +33,94 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 }) => {
     // === Original Data ===
     const { data, isLoaded, error, fetchData } = useResearchData();
-
+    const { data: session, status } = useSession();
     const { filteredData, scores } = useFilteredData(
         data,
         searchTerm,
         filters,
         column_configs
     );
+
+    console.log("Filtered Data:", filteredData.slice(0, 10));
+    console.log("scores:", scores.slice(0, 10));
+
+    useEffect(() => {
+        function getTop5AvgScore(scores: number[]): number {
+            if (!scores || scores.length <= 0) return 0;
+
+            let weightSum = 0;
+            for (const [index, _] of scores.entries()) {
+                weightSum += 1.0 / (index + 1);
+            }
+
+            let top5Avg = 0;
+            for (const [index, score] of scores.entries()) {
+                let weight = 1.0 / (index + 1);
+                weight = weight / weightSum; // Normalize weight
+                top5Avg += score * weight;
+            }
+
+            return top5Avg;
+        }
+
+        const trackSearchQuery = async () => {
+            if (!searchTerm.trim() || !session?.user?.email) return;
+
+            try {
+                const keywords = extractKeywords(searchTerm);
+                const resultsCount = filteredData.length;
+                const top5AvgScore = getTop5AvgScore(
+                    scores.map((score) => score.score).slice(0, 5)
+                );
+                const top5Results = scores.map((score) => score.id).slice(0, 5);
+
+                let userId = null;
+                if (status === "authenticated") {
+                    userId = session.user.email;
+                } else if (Cookies.get("anonymousUserId")) {
+                    userId = Cookies.get("anonymousUserId");
+                } else {
+                    userId = "anonymous-" + uuidv4();
+                    Cookies.set("anonymousUserId", userId, {
+                        expires: 30 / (24 * 60), // 30 minutes
+                        secure: process.env.NODE_ENV === "production",
+                        sameSite: "strict",
+                    });
+                }
+
+                console.log("Tracking search query:", {
+                    query: searchTerm,
+                    keywords,
+                    userId,
+                    resultsCount,
+                    top5AvgScore,
+                    top5Results,
+                });
+
+                await fetch(
+                    `${process.env.NEXT_PUBLIC_SUB_PATH}/api/track/searchquery`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            query: searchTerm,
+                            keywords,
+                            userId,
+                            resultsCount,
+                            top5AvgScore: top5AvgScore,
+                            top5Results: top5Results,
+                        }),
+                    }
+                );
+            } catch (error) {
+                console.error("Error tracking search query:", error);
+            }
+        };
+
+        trackSearchQuery();
+    }, [filteredData, scores, searchTerm, filters]);
 
     // ==== Delete Modal ====
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
@@ -249,7 +332,6 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         visibleColumns.includes(col.key)
     );
 
-    const { data: session } = useSession();
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
     const isAdmin = isAdminUser(session?.user || null);

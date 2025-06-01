@@ -27,7 +27,7 @@ export function useFilteredData(
 
     return useMemo(() => {
         // 1. Check if data is empty
-        if (!data || data.length === 0) return { filteredData: [], scores: {} };
+        if (!data || data.length === 0) return { filteredData: [], scores: [] };
 
         // 2. Check if any filters are active
         const hasActiveFilters = Object.values(filters).some(
@@ -36,7 +36,7 @@ export function useFilteredData(
 
         // if no filters or search term, return all data
         if (!hasActiveFilters && !searchTerm) {
-            return { filteredData: data, scores: {} };
+            return { filteredData: data, scores: [] };
         }
 
         // 3. Prepare fuzzy searchers
@@ -82,7 +82,7 @@ export function useFilteredData(
             : data;
 
         // 5. If no search term, return filtered data
-        if (!searchTerm) return { filteredData: filterResults, scores: {} };
+        if (!searchTerm) return { filteredData: filterResults, scores: [] };
 
         // 6. Apply Search on filtered data
         const fuseOptions = {
@@ -93,7 +93,7 @@ export function useFilteredData(
             distance: distance,
             useExtendedSearch: true,
             ignoreLocation: true,
-            shouldSort: true,
+            shouldSort: true, // Ensure results are sorted by relevance
             ignoreFieldNorm: true, // 忽略字段长度带来的印象 (保持title和其他字段的权重一致)
         };
 
@@ -112,13 +112,11 @@ export function useFilteredData(
         // 7. Format Results
         return {
             filteredData: searchResults.map((result) => result.item),
-            scores: searchResults.reduce(
-                (acc, result) => {
-                    acc[result.item.Id] = result.score as number;
-                    return acc;
-                },
-                {} as Record<string, number>
-            ),
+            scores:
+                searchResults.map((result) => ({
+                    id: result.item.Id,
+                    score: result.score || -1,
+                })) || [],
         };
     }, [data, searchTerm, filters, columns, threshold, distance]);
 }
