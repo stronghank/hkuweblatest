@@ -1,0 +1,183 @@
+/**
+ * 处理搜索查询并转换为 Fuse.js 兼容的查询格式
+ *
+ * 功能特性：
+ * 1. 支持 AND 和 OR 操作符，AND 优先级高于 OR
+ * 2. 每个搜索词会在所有指定的 keys 中搜索
+ * 3. 支持 Fuse.js 的特殊修饰符：
+ *    - 'term  : 包含匹配（模糊搜索）
+ *    - =term  : 精确匹配
+ *    - ^term  : 前缀匹配
+ *    - !term  : 否定匹配
+ * 4. 自动扁平化嵌套的 $or 查询以提高性能
+ *
+ * @param query - 搜索查询字符串或对象
+ * @param keys - 要搜索的字段名数组
+ * @returns Fuse.js 兼容的查询对象
+ *
+ * @example
+ * // 简单 OR 查询
+ * processFuseSearchQuery("covid OR choi", ["title", "author"])
+ * // 返回: { $or: [{ title: "covid" }, { author: "covid" }, { title: "choi" }, { author: "choi" }] }
+ *
+ * // 特殊修饰符示例
+ * processFuseSearchQuery("^covid AND !choi", ["title", "author"])
+ * // 前缀匹配covid且不包含choi
+ *
+ * // 精确匹配示例
+ * processFuseSearchQuery('="scheme language"', ["title", "author"])
+ * // 精确匹配"scheme language"字符串
+ */
+function processFuseSearchQuery(query, keys) {
+    function processTerm(term, key) {
+        if (typeof term !== "string") return { [key]: term };
+        let pattern = term;
+        let isExact = false;
+        let isPrefix = false;
+        let isNegation = false;
+        let isInclude = false;
+        // Handle modifiers
+        if (term.startsWith("'") && !term.startsWith("'=")) {
+            // 包含匹配（模糊搜索）- 'term
+            isInclude = true;
+            pattern = term; // Fuse.js直接使用带引号的字符串
+        } else if (term.startsWith("=")) {
+            // 精确匹配 - =term
+            isExact = true;
+            pattern = term; // Fuse.js直接使用=term格式
+        } else if (term.startsWith("^")) {
+            // 前缀匹配 - ^term
+            isPrefix = true;
+            pattern = term; // Fuse.js直接使用^term格式
+        } else if (term.startsWith("!")) {
+            // 否定匹配 - !term
+            isNegation = true;
+            pattern = term; // Fuse.js直接使用!term格式
+        }
+        // 对于所有特殊修饰符，Fuse.js都是直接使用原始格式
+        return { [key]: pattern };
+    }
+    // Create a term that can match in any of the specified keys
+    function createMultiKeyTerm(term) {
+        return {
+            $or: keys.map((key) => processTerm(term, key)),
+        };
+    }
+    // Flatten nested $or and $and operations where possible
+    function flattenQuery(query) {
+        if (query.$or) {
+            const flattenedOr = [];
+            query.$or.forEach((item) => {
+                if (item.$or) {
+                    // Flatten nested $or
+                    flattenedOr.push(...item.$or);
+                } else {
+                    flattenedOr.push(item);
+                }
+            });
+            return { $or: flattenedOr };
+        } else if (query.$and) {
+            const flattenedAnd = [];
+            query.$and.forEach((item) => {
+                if (item.$and) {
+                    // Flatten nested $and
+                    flattenedAnd.push(...item.$and);
+                } else {
+                    flattenedAnd.push(item);
+                }
+            });
+            return { $and: flattenedAnd };
+        }
+        return query;
+    }
+    // Parse string query with proper operator precedence (AND has higher precedence than OR)
+    function parseStringQuery(queryString) {
+        // First, split by OR (lowest precedence)
+        const orParts = queryString.split(" OR ").map((part) => part.trim());
+        if (orParts.length > 1) {
+            // Handle OR operations
+            const orQuery = {
+                $or: orParts.map((part) => parseStringQuery(part)),
+            };
+
+            // Check if all parts are simple multi-key terms (no AND/OR operations)
+            const allSimpleTerms = orParts.every(
+                (part) => !part.includes(" AND ") && !part.includes(" OR ")
+            );
+
+            if (allSimpleTerms) {
+                // Flatten simple OR terms for better performance
+                return flattenQuery(orQuery);
+            } else {
+                // Keep structure for complex queries
+                return orQuery;
+            }
+        }
+        // Then, split by AND (higher precedence)
+        const andParts = queryString.split(" AND ").map((part) => part.trim());
+        if (andParts.length > 1) {
+            // Handle AND operations
+            const andQuery = {
+                $and: andParts.map((part) => createMultiKeyTerm(part)),
+            };
+            return flattenQuery(andQuery);
+        }
+        // Single term - create multi-key search
+        return createMultiKeyTerm(queryString);
+    }
+    // Process $or clause
+    function processOrClause(orClause) {
+        const orPatterns = orClause.map((item) => {
+            const key = Object.keys(item)[0];
+            if (!key) throw new Error("Invalid query item");
+            const term = item[key];
+            if (typeof term === "object" && (term.$and || term.$or)) {
+                return processQuery(term);
+            }
+            if (typeof term === "string") {
+                return processTerm(term, key);
+            }
+            return item;
+        });
+        return { $or: orPatterns };
+    }
+    // Process $and clause
+    function processAndClause(andClause) {
+        const andPatterns = andClause.map((item) => {
+            const key = Object.keys(item)[0];
+            if (!key) throw new Error("Invalid query item");
+            const term = item[key];
+            if (typeof term === "object" && (term.$and || term.$or)) {
+                return processQuery(term);
+            }
+            if (typeof term === "string") {
+                return processTerm(term, key);
+            }
+            return item;
+        });
+        return { $and: andPatterns };
+    }
+    // Main query processor
+    function processQuery(query) {
+        if (query.$or) {
+            return processOrClause(query.$or);
+        } else if (query.$and) {
+            return processAndClause(query.$and);
+        } else {
+            const key = Object.keys(query)[0];
+            if (!key) throw new Error("Invalid query object");
+            const term = query[key];
+            if (typeof term === "string") {
+                return processTerm(term, key);
+            }
+            return query;
+        }
+    }
+    // Handle string queries vs object queries
+    if (typeof query === "string") {
+        return parseStringQuery(query);
+    }
+    return processQuery(query);
+}
+
+module.exports = { processFuseSearchQuery };

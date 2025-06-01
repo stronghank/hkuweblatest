@@ -2,6 +2,7 @@ import ColumnSelector from "./ColumnSelector";
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useSession } from "next-auth/react";
 import { Role } from "@/pages/api/auth/[...nextauth]";
+import { isAdminUser } from "@/utils/utils";
 
 interface ResearchTableHeaderProps {
     filteredDataLength: number;
@@ -20,9 +21,9 @@ const ResearchTableHeader: React.FC<ResearchTableHeaderProps> = ({
 }) => {
     const { data: session } = useSession();
 
-    const isAdminUser =
-        session?.user.roles.includes(Role.LibraryAdmin) &&
-        session?.user.roles.includes(Role.SystemAdmin);
+    const isAdmin = isAdminUser(session?.user || null);
+
+    console.log("ISADMIN", isAdmin);
 
     return (
         <div className="mb-4 flex justify-between items-center">
@@ -40,10 +41,10 @@ const ResearchTableHeader: React.FC<ResearchTableHeaderProps> = ({
                 />
 
                 {/* Delete Button for admins */}
-                {isAdminUser && selectedItems.length > 0 && (
+                {isAdmin && selectedItems.length > 0 && (
                     <button
                         onClick={() => setIsDeleteModalOpen(true)}
-                        className="ml-2 bg-red-600 hover:bg-red-700 text-white py-1 px-3 rounded-md text-sm flex items-center"
+                        className="ml-2 bg-red-600 hover:bg-red-700 text-white py-2 px-3 rounded-md text-sm flex items-center"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"

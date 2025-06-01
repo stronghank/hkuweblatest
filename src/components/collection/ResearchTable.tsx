@@ -4,195 +4,265 @@ import DeleteModal from "./DeleteModal";
 import Pagination from "./Pagination";
 import ResearchTableContent from "./ResearchTableContent";
 import ResearchTableHeader from "./ResearchTableHeader";
+import AdvancedFilters from "./AdvancedFilters";
 import { ColumnConfig, ResearchData } from "@/types/collection";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import config from "@/config";
 import { useRouter } from "next/router";
+import useResearchData from "@/hooks/useResearchData";
+import { Table, Button, Input, Space, InputRef, Select } from "antd";
+import {
+    ColumnType,
+    FilterConfirmProps,
+    TableRowSelection,
+} from "antd/es/table/interface";
+import { useSession } from "next-auth/react";
+import { isAdminUser } from "@/utils/utils";
+import DetailLink from "./DetailLink";
+import { fetchData } from "next-auth/client/_utils";
+import { record } from "zod";
+import Highlighter from "react-highlight-words";
+import { columns } from "mssql";
+
+const FeasibilityCategoryMapping: any = {
+    "Data Available": 1,
+    "Restrictions Apply": 2,
+    "No Primary Data Collected/Data Collection In Progress": 3,
+    "Data Sharing Currently Not Possible": 4,
+    "Contact Pi For Details": 5,
+};
 
 interface ResearchTableProps {
-    columns: ColumnConfig[];
+    column_configs: ColumnConfig[];
     searchTerm: string;
     filters: Record<string, string>;
-    onFilterChange: (key: string, value: string) => void;
-    setSearchTerm: (searchTerm: string) => void;
-    setColumns: (columns: ColumnConfig[]) => void;
-    handleColumnChange: (updatedColumns: ColumnConfig[]) => void;
 }
 
 const ResearchTable: React.FC<ResearchTableProps> = ({
-    columns,
+    column_configs,
     searchTerm,
     filters,
-    onFilterChange,
-    setSearchTerm,
-    handleColumnChange,
 }) => {
-    const { itemsPerPage } = config.features.pagination;
-    const { threshold, distance } = config.features.search;
-    const router = useRouter();
-
     // === Original Data ===
-    const [data, setData] = useState<ResearchData[]>([]);
+    const { data, isLoaded, error, fetchData } = useResearchData();
 
-    // === Filtered Data ===
-    const visibleColumns = columns.filter((col) => col.visible === true);
     const { filteredData, scores } = useFilteredData(
         data,
         searchTerm,
         filters,
-        columns,
-        threshold,
-        distance
+        column_configs
     );
-
-    const [sortField, setSortField] = useState<keyof ResearchData | null>(null);
-    const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
-
-    // === Sorted Data ===
-    const sortedData = [...filteredData].sort((a, b) => {
-        if (!sortField) return 0;
-
-        // TODO: Sample Size 特殊处理
-        if (sortField === "SampleSize") {
-            // Extract the first number from each sampleSize string, handling comma-separated numbers
-            const extractNumber = (str: any): number => {
-                if (
-                    str === null ||
-                    str === undefined ||
-                    str === "" ||
-                    str === "-"
-                ) {
-                    return -1; // No number found, use -1 to sort it last
-                }
-
-                // First try to extract numeric patterns with commas (like "1,234,567")
-                const commaMatches = String(str).match(/[\d,]+/);
-                if (commaMatches && commaMatches.length > 0) {
-                    // Remove all commas and convert to integer
-                    const cleanNumber = commaMatches[0].replace(/,/g, "");
-                    if (/^\d+$/.test(cleanNumber)) {
-                        return parseInt(cleanNumber, 10);
-                    }
-                }
-
-                // Fallback to simpler extraction if comma pattern doesn't work
-                const matches = String(str).match(/\d+/);
-                if (matches && matches.length > 0) {
-                    return parseInt(matches[0], 10);
-                }
-
-                return -1; // No number found
-            };
-
-            const aNum = extractNumber(a[sortField]);
-            const bNum = extractNumber(b[sortField]);
-
-            console.log(aNum, bNum);
-
-            // Both empty/non-numeric
-            if (aNum === -1 && bNum === -1) return 0;
-            // Empty values last
-            if (aNum === -1) return 1;
-            if (bNum === -1) return -1;
-
-            // Sort by the extracted numbers
-            return sortDirection === "asc" ? aNum - bNum : bNum - aNum;
-        }
-
-        if (sortField === "FeasibilityCategory") {
-            // Define the priority order (lower number = higher priority)
-            const priorityOrder: Record<string, number> = {
-                "Data Available": 1,
-                "Restrictions Apply": 2,
-                "No Primary Data Collected/Data Collection In Progress": 3,
-                "Data Sharing Currently Not Possible": 4,
-                "Contact Pi For Details": 5,
-            };
-
-            const aValue = a[sortField] as string;
-            const bValue = b[sortField] as string;
-
-            // Handle empty/null values
-            const isAEmpty = !aValue || aValue === "" || aValue === "-";
-            const isBEmpty = !bValue || bValue === "" || bValue === "-";
-
-            // Empty values last
-            if (isAEmpty && isBEmpty) return 0;
-            if (isAEmpty) return 1;
-            if (isBEmpty) return -1;
-
-            // Get priorities (default to highest number if not found in map)
-            const aPriority = priorityOrder[aValue] || 999;
-            const bPriority = priorityOrder[bValue] || 999;
-
-            // Compare based on priority
-            return sortDirection === "asc"
-                ? aPriority - bPriority
-                : bPriority - aPriority;
-        }
-
-        const aValue = a[sortField];
-        const bValue = b[sortField];
-
-        const isAEmpty =
-            aValue === null ||
-            aValue === undefined ||
-            aValue === "" ||
-            aValue === "-";
-
-        const isBEmpty =
-            bValue === null ||
-            bValue === undefined ||
-            bValue === "" ||
-            bValue === "-";
-
-        // empty value is always greater than non-empty value
-        if (isAEmpty && isBEmpty) return 0;
-        if (isAEmpty) return 1;
-        if (isBEmpty) return -1;
-
-        // sort non-empty values
-        if (typeof aValue === "string" && typeof bValue === "string") {
-            return sortDirection === "asc"
-                ? aValue.localeCompare(bValue)
-                : bValue.localeCompare(aValue);
-        }
-
-        if (typeof aValue === "number" && typeof bValue === "number") {
-            return sortDirection === "asc" ? aValue - bValue : bValue - aValue;
-        }
-
-        // dealing with date fields
-        const aDate = new Date(aValue as string).getTime();
-        const bDate = new Date(bValue as string).getTime();
-        if (!isNaN(aDate) && !isNaN(bDate)) {
-            return sortDirection === "asc" ? aDate - bDate : bDate - aDate;
-        }
-
-        // dealing with other types (e.g., boolean)
-        return sortDirection === "asc"
-            ? String(aValue).localeCompare(String(bValue))
-            : String(bValue).localeCompare(String(aValue));
-    });
-
-    // ==== Pagination ====
-    const [currentPage, setCurrentPage] = useState<number>(1);
-    const totalPages = Math.ceil(sortedData.length / itemsPerPage);
-    const startIndex = (currentPage - 1) * itemsPerPage;
-
-    // ==== Current Page Data ====
-    const currentData = sortedData.slice(startIndex, startIndex + itemsPerPage);
 
     // ==== Delete Modal ====
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
     const [isDeleting, setIsDeleting] = useState<boolean>(false);
     const [deleteError, setDeleteError] = useState<string | null>(null);
 
+    const renderField = (
+        text: any,
+        searchTerm: string,
+        filters: string[] = []
+    ) => {
+        const displayText =
+            text && text.toString().trim() !== "" ? text.toString() : "-";
+
+        let searchWords: string[] = [];
+        if (searchTerm.trim() != "") {
+            searchWords = searchTerm
+                .replace(/AND|OR|!|\^|'|"/, "")
+                .split(/\s+/)
+                .filter((word) => word.trim() !== "");
+        }
+        if (filters.length > 0) {
+            searchWords = searchWords.concat(
+                filters.map((filter) => filter.trim())
+            );
+        }
+        if (searchWords.length > 0 && displayText !== "-") {
+            return (
+                <Highlighter
+                    highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
+                    searchWords={searchWords}
+                    autoEscape
+                    textToHighlight={displayText}
+                />
+            );
+        }
+
+        return (
+            <span className={displayText === "-" ? "text-gray-800 italic" : ""}>
+                {displayText}
+            </span>
+        );
+    };
+
+    const getSorter = (column: keyof ResearchData) => {
+        return {
+            sorter: (a: ResearchData, b: ResearchData) => {
+                if (column === "FeasibilityCategory") {
+                    return (
+                        FeasibilityCategoryMapping[a.FeasibilityCategory] -
+                        FeasibilityCategoryMapping[b.FeasibilityCategory]
+                    );
+                } else {
+                    return String(a[column]).localeCompare(String(b[column]));
+                }
+            },
+        };
+    };
+
+    const ALL_COLUMNS = [
+        { key: "Title", title: "Title" },
+        { key: "Journal", title: "Journal" },
+        { key: "SampleSize", title: "Sample Size" },
+        { key: "Population", title: "Population" },
+        { key: "Year", title: "Year" },
+        { key: "PrincipalInvestigator", title: "Principal Investigator" },
+        { key: "PIDepartment", title: "PI Department" },
+        { key: "DataSource", title: "Data Source" },
+        { key: "StudyType", title: "Study Type" },
+        { key: "FeasibilityCategory", title: "Feasibility of Data Sharing" },
+        { key: "Detail", title: "Detail" },
+    ];
+
+    const DEFAULT_VISIBLE_COLUMNS = [
+        "Title",
+        "Journal",
+        "Year",
+        "PrincipalInvestigator",
+        "Detail",
+    ];
+
+    const [visibleColumns, setVisibleColumns] = useState<string[]>(() => {
+        const saved = localStorage.getItem("researchTable_visibleColumns");
+        if (saved) {
+            try {
+                return JSON.parse(saved);
+            } catch {
+                return DEFAULT_VISIBLE_COLUMNS;
+            }
+        }
+
+        return DEFAULT_VISIBLE_COLUMNS;
+    });
+
+    useEffect(() => {
+        localStorage.setItem(
+            "researchTable_visibleColumns",
+            JSON.stringify(visibleColumns)
+        );
+    }, [visibleColumns]);
+
     // ==== Delete operation ====
-    const [selectedItems, setSelectedItems] = useState<number[]>([]);
+    const allColumns = [
+        {
+            title: "Title",
+            dataIndex: "Title",
+            key: "Title",
+            ...getSorter("Title"),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
+        },
+        {
+            dataIndex: "Journal",
+            title: "Journal",
+            key: "Journal",
+            ...getSorter("Journal"),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
+        },
+        {
+            dataIndex: "SampleSize",
+            title: "Sample Size",
+            key: "SampleSize",
+            ...getSorter("SampleSize"),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
+        },
+        {
+            dataIndex: "Population",
+            title: "Population",
+            key: "Population",
+            ...getSorter("Population"),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
+        },
+        {
+            dataIndex: "Year",
+            title: "Year",
+            key: "Year",
+            ...getSorter("Year"),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
+        },
+        {
+            dataIndex: "PrincipalInvestigator",
+            title: "Principal Investigator",
+            key: "PrincipalInvestigator",
+            ...getSorter("PrincipalInvestigator"),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
+        },
+        {
+            dataIndex: "PIDepartment",
+            title: "PI Department",
+            key: "PIDepartment",
+            ...getSorter("PIDepartment"),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
+        },
+        {
+            dataIndex: "DataSource",
+            title: "Data Source",
+            key: "DataSource",
+            ...getSorter("DataSource"),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
+        },
+        {
+            dataIndex: "StudyType",
+            title: "Study Type",
+            key: "StudyType",
+            ...getSorter("StudyType"),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
+        },
+        {
+            dataIndex: "FeasibilityCategory",
+            title: "Feasibility of Data Sharing",
+            key: "FeasibilityCategory",
+            ...getSorter("FeasibilityCategory"),
+            render: (text: any) =>
+                renderField(text, searchTerm, Object.values(filters)),
+        },
+        {
+            title: "Detail",
+            key: "Detail",
+            render: (_: any, item: ResearchData) => <DetailLink item={item} />,
+        },
+    ];
+
+    const columns = allColumns.filter((col) =>
+        visibleColumns.includes(col.key)
+    );
+
+    const { data: session } = useSession();
+    const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+
+    const isAdmin = isAdminUser(session?.user || null);
+
+    const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
+        console.log("selectedRowKeys changed: ", newSelectedRowKeys);
+        setSelectedRowKeys(newSelectedRowKeys);
+    };
+
+    const rowSelection: TableRowSelection<ResearchData> = {
+        selectedRowKeys,
+        onChange: onSelectChange,
+    };
 
     const handleDeleteSelected = async () => {
-        if (selectedItems.length === 0) return;
+        if (selectedRowKeys.length === 0) return;
 
         setIsDeleting(true);
         setDeleteError(null);
@@ -206,7 +276,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                     headers: {
                         "Content-Type": "application/json",
                     },
-                    body: JSON.stringify({ ids: selectedItems }),
+                    body: JSON.stringify({ ids: selectedRowKeys }),
                 }
             );
 
@@ -215,9 +285,9 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
             }
 
             // Refresh data after deletion
-            await refreshData();
-            setSelectedItems([]);
+            setSelectedRowKeys([]);
             setIsDeleteModalOpen(false);
+            fetchData();
         } catch (err) {
             setDeleteError(
                 err instanceof Error
@@ -229,126 +299,75 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         }
     };
 
-    // Selection handling
-    const handleSelectItem = (id: number) => {
-        setSelectedItems((prev) =>
-            prev.includes(id)
-                ? prev.filter((itemId) => itemId !== id)
-                : [...prev, id]
-        );
+    const handleColumnVisibilityChange = (selectedColumns: string[]) => {
+        const columnsWithDetail = selectedColumns.includes("Detail")
+            ? selectedColumns
+            : [...selectedColumns, "Detail"];
+        setVisibleColumns(columnsWithDetail);
     };
-
-    const handleSelectAllOnPage = () => {
-        const currentIds = currentData.map((item) => item.Id);
-
-        if (currentIds.every((id) => selectedItems.includes(id))) {
-            // If all are selected, deselect all
-            setSelectedItems((prev) =>
-                prev.filter((id) => !currentIds.includes(id))
-            );
-        } else {
-            // Otherwise select all
-            const newSelectedItems = [...selectedItems];
-            currentIds.forEach((id) => {
-                if (!newSelectedItems.includes(id)) {
-                    newSelectedItems.push(id);
-                }
-            });
-            setSelectedItems(newSelectedItems);
-        }
-    };
-
-    const refreshData = async () => {
-        try {
-            const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
-            const response = await fetch(`${subPath}/api/collection`);
-            if (!response.ok) {
-                throw new Error("Network response was not ok");
-            }
-            const result = await response.json();
-            setData(result);
-        } catch (err) {
-            setData([]);
-            console.log(err);
-        }
-    };
-
-    // ==== Get Research Data ====
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const subPath = process.env.NEXT_PUBLIC_SUB_PATH;
-                const response = await fetch(`${subPath}/api/collection`);
-                if (!response.ok) {
-                    throw new Error("Network response was not ok");
-                }
-                const result = await response.json();
-                setData(result);
-            } catch (err) {
-                setData([]);
-                console.log(err);
-            }
-        };
-        fetchData();
-
-        // Check URL for sort parameters
-        const { sortField: urlSortField, sortDirection: urlSortDirection } =
-            router.query;
-        if (urlSortField && typeof urlSortField === "string") {
-            setSortField(urlSortField as keyof ResearchData);
-        }
-        if (
-            urlSortDirection &&
-            (urlSortDirection === "asc" || urlSortDirection === "desc")
-        ) {
-            setSortDirection(urlSortDirection);
-        }
-    }, [router.query]);
 
     return (
         <div className="bg-white rounded-xl shadow-md p-6">
-            <ResearchTableHeader
-                filteredDataLength={sortedData.length}
-                columns={columns}
-                handleColumnChange={handleColumnChange}
-                selectedItems={selectedItems}
-                setIsDeleteModalOpen={setIsDeleteModalOpen}
-            />
+            <div className="flex gap-4 flex-col">
+                <div className="flex gap-8 justify-end">
+                    <Select
+                        mode="multiple"
+                        placeholder="Select Columns"
+                        onChange={handleColumnVisibilityChange}
+                        style={{ minWidth: 200 }}
+                        value={visibleColumns}
+                        maxTagCount="responsive"
+                        options={ALL_COLUMNS.map((col) => ({
+                            label: col.title,
+                            value: col.key,
+                            disabled: col.key === "Detail", // Detail 列不允许取消选择
+                        }))}
+                    />
+                    {isAdmin && (
+                        <Button
+                            danger
+                            onClick={() => setIsDeleteModalOpen(true)}
+                            disabled={Boolean(!selectedRowKeys.length)}
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-4 w-4 mr-1"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                />
+                            </svg>
+                            Delete Selected{" "}
+                            {selectedRowKeys.length > 0
+                                ? `(${selectedRowKeys.length})`
+                                : ""}
+                        </Button>
+                    )}
+                </div>
 
-            <ActiveFilters
-                filters={filters}
-                onFilterChange={onFilterChange}
-                setSearchTerm={setSearchTerm}
-                setCurrentPage={setCurrentPage}
-            />
-
-            <ResearchTableContent
-                data={currentData}
-                columns={visibleColumns}
-                filters={filters}
-                searchTerm={searchTerm}
-                scores={scores}
-                selectedItems={selectedItems}
-                handleSelectAllOnPage={handleSelectAllOnPage}
-                handleSelectItem={handleSelectItem}
-                sortField={sortField}
-                sortDirection={sortDirection}
-                setSortField={setSortField}
-                setSortDirection={setSortDirection}
-            />
-
-            <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                startIndex={startIndex}
-                itemsPerPage={itemsPerPage}
-                totalItems={sortedData.length}
-                setCurrentPage={setCurrentPage}
-            />
+                <Table
+                    dataSource={filteredData}
+                    columns={columns}
+                    rowKey="Id"
+                    rowSelection={{
+                        type: "checkbox",
+                        ...rowSelection,
+                    }}
+                    loading={!isLoaded}
+                    scroll={{ x: 1000 }}
+                    size="small"
+                />
+            </div>
 
             <DeleteModal
                 isOpen={isDeleteModalOpen}
-                selectedCount={selectedItems.length}
+                selectedCount={selectedRowKeys.length}
                 isDeleting={isDeleting}
                 error={deleteError}
                 onClose={() => setIsDeleteModalOpen(false)}
