@@ -1,3 +1,4 @@
+import { extractKeywords } from "@/utils/utils";
 import { useRouter } from "next/router";
 import React from "react";
 
@@ -22,8 +23,6 @@ const SearchBar: React.FC<SearchBarProps> = ({
                 undefined,
                 { shallow: true }
             );
-
-            // 提取关键词
         }
     };
 

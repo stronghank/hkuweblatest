@@ -57,16 +57,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         ? session.user.email
                         : anonymousUserId;
 
-                await fetch(`${process.env.NEXT_PUBLIC_SUB_PATH}/api/track`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        path,
-                        userId,
-                        userAgent,
-                        sessionId: sessionId,
-                    }),
-                });
+                await fetch(
+                    `${process.env.NEXT_PUBLIC_SUB_PATH}/api/track/pageview`,
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            path,
+                            userId,
+                            userAgent,
+                            sessionId: sessionId,
+                        }),
+                    }
+                );
             } catch (error) {
                 console.error("Failed to track page view:", error);
             }
