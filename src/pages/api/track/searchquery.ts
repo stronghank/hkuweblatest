@@ -9,8 +9,15 @@ export default async function handler(
         return res.status(405).json({ error: "Method Not Allowed" });
     }
 
-    const { query, keywords, userId, resultsCount, top5AvgScore, top5Results } =
-        req.body;
+    const {
+        query,
+        keywords,
+        userId,
+        resultsCount,
+        top5AvgScore,
+        top5Results,
+        bestScore,
+    } = req.body;
 
     if (!query || !userId) {
         return res.status(400).json({ error: "Invalid query parameter" });
@@ -25,6 +32,7 @@ export default async function handler(
                 resultsCount,
                 top5AvgScore,
                 top5Results,
+                bestScore,
             },
         });
 

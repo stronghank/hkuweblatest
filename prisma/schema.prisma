@@ -32,6 +32,7 @@ model SearchQuery {
     resultsCount    Int
     top5Results     Json
     top5AvgScore    Float
+    bestScore       Float
 }
 
 

@@ -46,7 +46,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 
     useEffect(() => {
         function getTop5AvgScore(scores: number[]): number {
-            if (!scores || scores.length <= 0) return 0;
+            if (!scores || scores.length <= 0) return -1;
 
             let weightSum = 0;
             for (const [index, _] of scores.entries()) {
@@ -73,6 +73,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                     scores.map((score) => score.score).slice(0, 5)
                 );
                 const top5Results = scores.map((score) => score.id).slice(0, 5);
+                const bestScore = scores[0]?.score || -1;
 
                 let userId = null;
                 if (status === "authenticated") {
@@ -88,15 +89,6 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                     });
                 }
 
-                console.log("Tracking search query:", {
-                    query: searchTerm,
-                    keywords,
-                    userId,
-                    resultsCount,
-                    top5AvgScore,
-                    top5Results,
-                });
-
                 await fetch(
                     `${process.env.NEXT_PUBLIC_SUB_PATH}/api/track/searchquery`,
                     {
@@ -109,8 +101,9 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
                             keywords,
                             userId,
                             resultsCount,
-                            top5AvgScore: top5AvgScore,
-                            top5Results: top5Results,
+                            top5AvgScore,
+                            top5Results,
+                            bestScore,
                         }),
                     }
                 );
@@ -120,7 +113,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         };
 
         trackSearchQuery();
-    }, [filteredData, scores, searchTerm, filters]);
+    }, [filteredData, scores, searchTerm, filters, status]);
 
     // ==== Delete Modal ====
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
