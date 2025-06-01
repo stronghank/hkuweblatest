@@ -69,10 +69,10 @@ export const authOptions: NextAuthOptions = {
             return token;
         },
         async session({ session, token }) {
-            if (session.user) {
+            if (session.user && token.sub) {
                 session.user.roles = token.roles as string[];
                 session.user.isAdmin = token.isAdmin as boolean;
-                session.user.id = (token && token.sub) || null;
+                session.user.id = token.sub;
                 session.sessionId = token.sessionId as string;
             }
 

@@ -1,19 +1,24 @@
 export declare module "next-auth" {
     interface User {
-        id?: string | null;
-        uid: string;
-        hkuno?: string;
+        id: string;
         name?: string | null;
         email?: string | null;
-        image?: string | null;
-        account_type?: string;
         roles: string[];
-        isAdmin?: boolean;
     }
 
     interface Session {
         accessToken?: string;
-        user: User;
+        user: {
+            id: string;
+            uid: string;
+            hkuno?: string;
+            name?: string | null;
+            email?: string | null;
+            image?: string | null;
+            account_type?: string;
+            roles: string[];
+            isAdmin?: boolean;
+        };
         sessionId?: string;
     }
 }

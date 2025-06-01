@@ -39,3 +39,7 @@ local
 .vercel
 
 /generated/prisma
+
+/prisma/migrations
+
+/src/lib/db/analysis.db
