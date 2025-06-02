@@ -1,26 +1,26 @@
-# Build stage
-FROM node:22.11.0-alpine AS builder
+# Use official Node.js image as the base image
+FROM node:22.11.0-alpine
+
+# Set the working directory in the container
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci
+RUN chown -R node:node /app
 
+# Copy package.json and package-lock.json to the working directory
+COPY package.json package-lock.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy the entire project to the working directory
 COPY . .
+
+# Build the Next.js application
 RUN npm run build
 
-# Production stage
-FROM node:22.11.0-alpine
-WORKDIR /app
-
-COPY --from=builder /app/package.json ./
-COPY --from=builder /app/package-lock.json ./
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/next.config.js ./
-COPY --from=builder /app/babel.config.js ./
-COPY --from=builder /app/src ./src
-
+# Expose the port that Next.js is running on
 EXPOSE 3000
-USER node
+
+# Start the Next.js application
+#CMD ["npm", "start"]
 CMD ["npm", "run", "start"]
