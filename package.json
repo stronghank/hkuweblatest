@@ -15,6 +15,8 @@
   },
   "dependencies": {
     "@ant-design/icons": "5.x",
+    "@babel/plugin-transform-runtime": "^7.27.4",
+    "@babel/runtime": "^7.23.9",
     "@langchain/core": "^0.3.42",
     "@langchain/openai": "^0.4.4",
     "antd": "^5.24.9",
