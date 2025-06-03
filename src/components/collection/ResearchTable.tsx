@@ -40,6 +40,12 @@ const PILink: React.FC<{ piName: string; scholars: Scholar[] }> = ({
   const router = useRouter();
   const scholar = scholars.find((s) => s.ShortName === piName.trim());
 
+  // Log if a scholar is found or not
+  console.log(
+    `PILink: Looking for PI "${piName.trim()}". Found scholar:`,
+    scholar
+  );
+
   if (!scholar) {
     return <span>{piName}</span>;
   }
@@ -115,8 +121,14 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
   // Add state for scholars data
   const [scholars, setScholars] = useState<Scholar[]>([]);
 
+  // Log the state of scholars data whenever it changes
+  useEffect(() => {
+    console.log("Scholars state updated:", scholars);
+  }, [scholars]);
+
   // Fetch scholars data on component mount
   useEffect(() => {
+    console.log("Fetching scholars data...");
     const fetchScholars = async () => {
       try {
         const response = await fetch(
@@ -124,7 +136,14 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         );
         if (response.ok) {
           const data = await response.json();
+          console.log("Scholars data fetched successfully:", data);
           setScholars(data);
+        } else {
+          console.error(
+            "Failed to fetch scholars data:",
+            response.status,
+            response.statusText
+          );
         }
       } catch (error) {
         console.error("Error fetching scholars:", error);
@@ -132,7 +151,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     };
 
     fetchScholars();
-  }, []);
+  }, []); // Empty dependency array means this runs once on mount
 
   const renderField = (
     text: any,

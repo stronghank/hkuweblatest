@@ -11,22 +11,22 @@ export default async function handler(
 
   // Ensure environment variables are defined
   if (
-    !process.env.MS_SQL_USER ||
-    !process.env.MS_SQL_PASSWORD ||
-    !process.env.MS_SQL_SERVER ||
-    !process.env.MS_SQL_DATABASE
+    !process.env.DB_USER ||
+    !process.env.DB_PASSWORD ||
+    !process.env.DB_SERVER ||
+    !process.env.DB_DATABASE
   ) {
-    console.error("Missing MS SQL environment variables");
+    console.error("Missing DB environment variables");
     return res
       .status(500)
       .json({ message: "Database connection configuration incomplete." });
   }
 
   const config: MsSqlConfig = {
-    user: process.env.MS_SQL_USER,
-    password: process.env.MS_SQL_PASSWORD,
-    server: process.env.MS_SQL_SERVER,
-    database: process.env.MS_SQL_DATABASE,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    server: process.env.DB_SERVER,
+    database: process.env.DB_DATABASE,
     options: {
       encrypt: true, // For Azure SQL or other SSL enabled servers
       trustServerCertificate: true, // Change to false for production if using proper certificate
