@@ -39,6 +39,14 @@ CREATE TABLE department (
     Remarks NVARCHAR(255) NULL
 );
 
+-- Create Table department
+CREATE TABLE scholar (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL,
+    ShortName NVARCHAR(50) NULL,
+    Link NVARCHAR(255) NULL
+);
+
 -- Insert inital data
 INSERT INTO [dbo].[department] ([Name], [ShortName], [Remarks])
 VALUES
