@@ -25,7 +25,7 @@ const TabbedChartContainer = forwardRef<
         ref
     ) => {
         return (
-            <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6 flex flex-col">
+            <div className="relative bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6 flex flex-col">
                 <TabButtons
                     activeTab={activeTab}
                     onTabChange={onTabChange}

@@ -9,72 +9,170 @@ interface TabButtonsProps {
         count?: number;
     }>;
     size?: "sm" | "md" | "lg";
+    style?: "minimal" | "underline" | "dot" | "compact";
 }
 
 const TabButtons: React.FC<TabButtonsProps> = ({
     activeTab,
     onTabChange,
     tabs,
-    size = "md",
+    size = "sm",
+    style = "underline",
 }) => {
     const sizeClasses = {
-        sm: "px-3 py-1.5 text-xs",
-        md: "px-4 py-2 text-sm",
-        lg: "px-6 py-3 text-base",
+        sm: "text-xs",
+        md: "text-sm",
+        lg: "text-base",
     };
 
+    const spacingClasses = {
+        sm: "px-2 py-1",
+        md: "px-3 py-1.5",
+        lg: "px-4 py-2",
+    };
+
+    // 极简风格 - 纯文字加下划线
+    if (style === "underline") {
+        return (
+            <div className="absolute bottom-3 right-3 z-10">
+                <div className="flex items-center space-x-3">
+                    {tabs.map((tab, index) => (
+                        <button
+                            key={tab.key}
+                            onClick={() => onTabChange(tab.key)}
+                            className={`
+                                ${sizeClasses[size]}
+                                ${designSystem.typography.weight.medium}
+                                ${designSystem.transitions.fast}
+                                relative pb-1
+                                ${
+                                    activeTab === tab.key
+                                        ? "text-gray-900"
+                                        : "text-gray-500 hover:text-gray-700"
+                                }
+                            `}
+                        >
+                            {tab.label}
+
+                            {/* 下划线指示器 */}
+                            <div
+                                className={`
+                                absolute bottom-0 left-0 right-0 h-0.5 rounded-full
+                                ${designSystem.transitions.fast}
+                                ${
+                                    activeTab === tab.key
+                                        ? "bg-blue-500 opacity-100"
+                                        : "bg-transparent opacity-0"
+                                }
+                            `}
+                            />
+
+                            {/* 悬停时的下划线 */}
+                            {activeTab !== tab.key && (
+                                <div
+                                    className={`
+                                    absolute bottom-0 left-0 right-0 h-0.5 rounded-full
+                                    bg-gray-300 opacity-0 hover:opacity-50
+                                    ${designSystem.transitions.fast}
+                                `}
+                                />
+                            )}
+                        </button>
+                    ))}
+                </div>
+            </div>
+        );
+    }
+
+    // 圆点风格 - 更加简洁
+    if (style === "dot") {
+        return (
+            <div className="absolute bottom-3 right-3 z-10">
+                <div className="flex items-center space-x-4">
+                    {tabs.map((tab, index) => (
+                        <button
+                            key={tab.key}
+                            onClick={() => onTabChange(tab.key)}
+                            className={`
+                                ${sizeClasses[size]}
+                                ${designSystem.typography.weight.medium}
+                                ${designSystem.transitions.fast}
+                                relative flex items-center space-x-1.5
+                                ${
+                                    activeTab === tab.key
+                                        ? "text-gray-900"
+                                        : "text-gray-500 hover:text-gray-700"
+                                }
+                            `}
+                        >
+                            {/* 圆点指示器 */}
+                            <div
+                                className={`
+                                w-1.5 h-1.5 rounded-full
+                                ${designSystem.transitions.fast}
+                                ${
+                                    activeTab === tab.key
+                                        ? "bg-blue-500"
+                                        : "bg-gray-300 hover:bg-gray-400"
+                                }
+                            `}
+                            />
+                            <span>{tab.label}</span>
+                        </button>
+                    ))}
+                </div>
+            </div>
+        );
+    }
+
+    // 紧凑风格 - 带轻微背景
+    if (style === "compact") {
+        return (
+            <div className="absolute bottom-2 right-2 z-10">
+                <div className="flex bg-white/80 backdrop-blur-sm rounded-lg px-1 py-0.5 shadow-sm border border-gray-200/50">
+                    {tabs.map((tab, index) => (
+                        <button
+                            key={tab.key}
+                            onClick={() => onTabChange(tab.key)}
+                            className={`
+                                px-2 py-1 text-xs font-medium rounded-md
+                                ${designSystem.transitions.fast}
+                                ${
+                                    activeTab === tab.key
+                                        ? "text-blue-600 bg-blue-50"
+                                        : "text-gray-600 hover:text-gray-800 hover:bg-gray-50"
+                                }
+                            `}
+                        >
+                            {tab.label}
+                        </button>
+                    ))}
+                </div>
+            </div>
+        );
+    }
+
+    // 最简风格 - 纯文字
     return (
-        <div className="mb-6 flex-shrink-0">
-            <div
-                className={`
-                inline-flex bg-gray-100 rounded-xl p-1 
-                shadow-inner border border-gray-200/50
-            `}
-            >
+        <div className="absolute bottom-3 right-3 z-10">
+            <div className="flex items-center space-x-3 text-xs">
                 {tabs.map((tab, index) => (
                     <button
                         key={tab.key}
                         onClick={() => onTabChange(tab.key)}
                         className={`
-                            ${sizeClasses[size]}
                             ${designSystem.typography.weight.medium}
-                            rounded-lg relative
-                            ${designSystem.transitions.normal}
-                            flex items-center space-x-2
+                            ${designSystem.transitions.fast}
                             ${
                                 activeTab === tab.key
-                                    ? `
-                                    bg-white text-blue-600 shadow-sm
-                                    ring-1 ring-blue-200 ring-opacity-50
-                                    transform scale-105
-                                `
-                                    : `
-                                    text-gray-600 hover:text-blue-600 
-                                    hover:bg-white/60 hover:scale-102
-                                `
+                                    ? "text-gray-900 opacity-100"
+                                    : "text-gray-500 opacity-70 hover:opacity-90 hover:text-gray-700"
                             }
                         `}
                     >
-                        <span>{tab.label}</span>
-                        {tab.count !== undefined && (
-                            <span
-                                className={`
-                                inline-flex items-center justify-center
-                                min-w-[1.25rem] h-5 px-1.5 rounded-full text-xs font-medium
-                                ${
-                                    activeTab === tab.key
-                                        ? "bg-blue-100 text-blue-700"
-                                        : "bg-gray-200 text-gray-600"
-                                }
-                            `}
-                            >
-                                {tab.count}
-                            </span>
-                        )}
-
-                        {/* Active indicator */}
-                        {activeTab === tab.key && (
-                            <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-blue-600 rounded-full"></div>
+                        {tab.label}
+                        {index < tabs.length - 1 && (
+                            <span className="ml-3 text-gray-300">|</span>
                         )}
                     </button>
                 ))}

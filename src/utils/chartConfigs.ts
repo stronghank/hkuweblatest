@@ -186,39 +186,43 @@ export const createQueryTrendConfig = (data: AnalysisData) => ({
 });
 
 // 关键词分布图表配置
-export const createKeywordDistributionConfig = (data: AnalysisData) => ({
-    title: {
-        text: "Search Keywords Distribution",
-        top: 10,
-        left: "center",
-    },
-    ...baseConfig,
-    grid: {
-        ...baseConfig.grid,
-        bottom: 80,
-    },
-    xAxis: {
-        type: "category",
-        data: data.searchQueries.keywordDistribution.map(
-            (item) => item.keyword
-        ),
-        axisLabel: {
-            rotate: 45,
+export const createKeywordDistributionConfig = (data: AnalysisData) => {
+    const sortedKeywordDistribution = data.searchQueries.keywordDistribution
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 10);
+
+    return {
+        title: {
+            text: "Search Keywords Distribution",
+            top: 10,
+            left: "center",
         },
-    },
-    yAxis: { type: "value" },
-    series: [
-        {
-            type: "bar",
-            data: data.searchQueries.keywordDistribution.map(
-                (item) => item.count
-            ),
-            itemStyle: {
-                color: "#5470c6",
+        ...baseConfig,
+        grid: {
+            ...baseConfig.grid,
+            bottom: 80,
+        },
+        xAxis: {
+            type: "category",
+            data: sortedKeywordDistribution.map((item) => item.keyword),
+            axisLabel: {
+                rotate: 45,
             },
         },
-    ],
-});
+        yAxis: { type: "value" },
+        series: [
+            {
+                type: "bar",
+                data: data.searchQueries.keywordDistribution.map(
+                    (item) => item.count
+                ),
+                itemStyle: {
+                    color: "#5470c6",
+                },
+            },
+        ],
+    };
+};
 
 // 命中率图表配置
 export const createHitRateConfig = (data: AnalysisData) => ({
