@@ -1,14 +1,111 @@
 import { UAParser } from "ua-parser-js";
 import _ from "lodash";
 import prisma from "@/lib/prisma";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as echarts from "echarts";
+import PageHeader from "@/components/shared/PageHeader";
 
-const AnalysisBoard = ({ data }) => {
+// TypeScript interfaces
+interface TrendData {
+    date?: string;
+    week?: string;
+    month?: string;
+    pageViews: number;
+}
+
+interface ActiveUsersData {
+    date?: string;
+    week?: string;
+    month?: string;
+    uniqueUsers: number;
+}
+
+interface PageDistributionData {
+    path: string;
+    pageViews: number;
+}
+
+interface DeviceDistributionData {
+    deviceType: string;
+    pageViews: number;
+}
+
+interface SessionDurationData {
+    date: string;
+    avgDurationSeconds: number;
+}
+
+interface QueryTrendData {
+    date: string;
+    queryCount: number;
+}
+
+interface KeywordDistributionData {
+    keyword: string;
+    count: number;
+}
+
+interface HitRateData {
+    date: string;
+    hitRate: number;
+}
+
+interface ScoreData {
+    date: string;
+    avgScore?: number;
+    bestScore?: number;
+}
+
+interface TopResultsData {
+    resultId: string;
+    count: number;
+}
+
+interface AnalysisData {
+    pageViews: {
+        dailyTrend: TrendData[];
+        weeklyTrend: TrendData[];
+        monthlyTrend: TrendData[];
+        activeUsers: {
+            daily: ActiveUsersData[];
+            weekly: ActiveUsersData[];
+            monthly: ActiveUsersData[];
+        };
+        pageDistribution: PageDistributionData[];
+        deviceDistribution: DeviceDistributionData[];
+        avgSessionDuration: {
+            daily: SessionDurationData[];
+        };
+    };
+    searchQueries: {
+        queryTrend: QueryTrendData[];
+        keywordDistribution: KeywordDistributionData[];
+        hitRate: {
+            daily: HitRateData[];
+        };
+        resultQuality: {
+            dailyAvgScore: ScoreData[];
+            dailyBestScore: ScoreData[];
+        };
+        topResults: TopResultsData[];
+    };
+    singleMetrics: {
+        totalPageViews: number;
+        totalUniqueUsers: number;
+        totalQueries: number;
+        avgHitRate: number;
+        avgSearchScore: number;
+    };
+}
+
+const AnalysisBoard = ({ data }: { data: AnalysisData }) => {
+    console.log(data);
+
+    // Tab state for trend charts
+    const [trendTab, setTrendTab] = useState("daily");
+
     // Chart refs
-    const dailyTrendRef = useRef(null);
-    const weeklyTrendRef = useRef(null);
-    const monthlyTrendRef = useRef(null);
+    const trendChartRef = useRef(null);
     const activeUsersRef = useRef(null);
     const pageDistributionRef = useRef(null);
     const deviceDistributionRef = useRef(null);
@@ -22,75 +119,78 @@ const AnalysisBoard = ({ data }) => {
     useEffect(() => {
         if (!data) return;
 
-        // 1. 日访问量趋势
-        const dailyTrendChart = echarts.init(dailyTrendRef.current);
-        dailyTrendChart.setOption({
-            title: { text: "日访问量趋势" },
+        // Trend Chart (Daily/Weekly/Monthly based on tab)
+        const trendChart = echarts.init(trendChartRef.current);
+
+        let chartData, chartTitle;
+        switch (trendTab) {
+            case "daily":
+                chartData = data.pageViews.dailyTrend;
+                chartTitle = "Daily Page Views Trend";
+                break;
+            case "weekly":
+                chartData = data.pageViews.weeklyTrend;
+                chartTitle = "Weekly Page Views Trend";
+                break;
+            case "monthly":
+                chartData = data.pageViews.monthlyTrend;
+                chartTitle = "Monthly Page Views Trend";
+                break;
+            default:
+                chartData = data.pageViews.dailyTrend;
+                chartTitle = "Daily Page Views Trend";
+        }
+
+        trendChart.setOption({
+            title: {
+                text: chartTitle,
+                top: 10,
+                left: "center",
+            },
             tooltip: { trigger: "axis" },
+            grid: {
+                top: 50,
+                left: 50,
+                right: 50,
+                bottom: 50,
+                containLabel: true,
+            },
             xAxis: {
                 type: "category",
-                data: data.pageViews.dailyTrend.map((item) => item.date),
+                data: chartData.map(
+                    (item) => item.date || item.week || item.month
+                ),
             },
             yAxis: { type: "value" },
             series: [
                 {
                     type: "line",
-                    data: data.pageViews.dailyTrend.map(
-                        (item) => item.pageViews
-                    ),
+                    data: chartData.map((item) => item.pageViews),
                     smooth: true,
                 },
             ],
         });
 
-        // 2. 周访问量趋势
-        const weeklyTrendChart = echarts.init(weeklyTrendRef.current);
-        weeklyTrendChart.setOption({
-            title: { text: "周访问量趋势" },
-            tooltip: { trigger: "axis" },
-            xAxis: {
-                type: "category",
-                data: data.pageViews.weeklyTrend.map((item) => item.week),
-            },
-            yAxis: { type: "value" },
-            series: [
-                {
-                    type: "line",
-                    data: data.pageViews.weeklyTrend.map(
-                        (item) => item.pageViews
-                    ),
-                    smooth: true,
-                },
-            ],
-        });
-
-        // 3. 月访问量趋势
-        const monthlyTrendChart = echarts.init(monthlyTrendRef.current);
-        monthlyTrendChart.setOption({
-            title: { text: "月访问量趋势" },
-            tooltip: { trigger: "axis" },
-            xAxis: {
-                type: "category",
-                data: data.pageViews.monthlyTrend.map((item) => item.month),
-            },
-            yAxis: { type: "value" },
-            series: [
-                {
-                    type: "line",
-                    data: data.pageViews.monthlyTrend.map(
-                        (item) => item.pageViews
-                    ),
-                    smooth: true,
-                },
-            ],
-        });
-
-        // 4. 活跃用户数
+        // Active Users Chart
         const activeUsersChart = echarts.init(activeUsersRef.current);
         activeUsersChart.setOption({
-            title: { text: "活跃用户数趋势" },
+            title: {
+                text: "Active Users Trend",
+                top: 10,
+                left: "center",
+            },
             tooltip: { trigger: "axis" },
-            legend: { data: ["日活跃", "周活跃", "月活跃"] },
+            legend: {
+                data: ["Daily Active", "Weekly Active", "Monthly Active"],
+                top: 40,
+            },
+            grid: {
+                top: 80,
+                left: 50,
+                right: 50,
+                bottom: 50,
+                containLabel: true,
+            },
             xAxis: {
                 type: "category",
                 data: data.pageViews.activeUsers.daily.map((item) => item.date),
@@ -98,7 +198,7 @@ const AnalysisBoard = ({ data }) => {
             yAxis: { type: "value" },
             series: [
                 {
-                    name: "日活跃",
+                    name: "Daily Active",
                     type: "line",
                     data: data.pageViews.activeUsers.daily.map(
                         (item) => item.uniqueUsers
@@ -108,19 +208,31 @@ const AnalysisBoard = ({ data }) => {
             ],
         });
 
-        // 5. 页面访问分布 (饼图)
+        // Page Distribution Chart
         const pageDistributionChart = echarts.init(pageDistributionRef.current);
         pageDistributionChart.setOption({
-            title: { text: "页面访问分布" },
+            title: {
+                text: "Page Access Distribution",
+                top: 10,
+                left: "center",
+            },
             tooltip: {
                 trigger: "item",
                 formatter: "{a} <br/>{b}: {c} ({d}%)",
             },
+            grid: {
+                top: 50,
+                left: 50,
+                right: 50,
+                bottom: 50,
+                containLabel: true,
+            },
             series: [
                 {
-                    name: "页面访问",
+                    name: "Page Access",
                     type: "pie",
                     radius: "50%",
+                    center: ["50%", "60%"],
                     data: data.pageViews.pageDistribution.map((item) => ({
                         name: item.path,
                         value: item.pageViews,
@@ -136,21 +248,26 @@ const AnalysisBoard = ({ data }) => {
             ],
         });
 
-        // 6. 设备类型分布
+        // Device Distribution Chart
         const deviceDistributionChart = echarts.init(
             deviceDistributionRef.current
         );
         deviceDistributionChart.setOption({
-            title: { text: "设备类型分布" },
+            title: {
+                text: "Device Type Distribution",
+                top: 10,
+                left: "center",
+            },
             tooltip: {
                 trigger: "item",
                 formatter: "{a} <br/>{b}: {c} ({d}%)",
             },
             series: [
                 {
-                    name: "设备类型",
+                    name: "Device Type",
                     type: "pie",
                     radius: "50%",
+                    center: ["50%", "60%"],
                     data: data.pageViews.deviceDistribution.map((item) => ({
                         name: item.deviceType,
                         value: item.pageViews,
@@ -166,11 +283,22 @@ const AnalysisBoard = ({ data }) => {
             ],
         });
 
-        // 7. 会话时长
+        // Session Duration Chart
         const sessionDurationChart = echarts.init(sessionDurationRef.current);
         sessionDurationChart.setOption({
-            title: { text: "平均会话时长" },
+            title: {
+                text: "Average Session Duration",
+                top: 10,
+                left: "center",
+            },
             tooltip: { trigger: "axis" },
+            grid: {
+                top: 50,
+                left: 50,
+                right: 50,
+                bottom: 50,
+                containLabel: true,
+            },
             xAxis: {
                 type: "category",
                 data: data.pageViews.avgSessionDuration.daily.map(
@@ -179,7 +307,7 @@ const AnalysisBoard = ({ data }) => {
             },
             yAxis: {
                 type: "value",
-                name: "时长(秒)",
+                name: "Duration (seconds)",
             },
             series: [
                 {
@@ -192,11 +320,22 @@ const AnalysisBoard = ({ data }) => {
             ],
         });
 
-        // 8. 搜索查询量趋势
+        // Query Trend Chart
         const queryTrendChart = echarts.init(queryTrendRef.current);
         queryTrendChart.setOption({
-            title: { text: "搜索查询量趋势" },
+            title: {
+                text: "Search Query Trend",
+                top: 10,
+                left: "center",
+            },
             tooltip: { trigger: "axis" },
+            grid: {
+                top: 50,
+                left: 50,
+                right: 50,
+                bottom: 50,
+                containLabel: true,
+            },
             xAxis: {
                 type: "category",
                 data: data.searchQueries.queryTrend.map((item) => item.date),
@@ -213,13 +352,24 @@ const AnalysisBoard = ({ data }) => {
             ],
         });
 
-        // 9. 搜索关键词分布 (柱状图)
+        // Keyword Distribution Chart
         const keywordDistributionChart = echarts.init(
             keywordDistributionRef.current
         );
         keywordDistributionChart.setOption({
-            title: { text: "搜索关键词分布" },
+            title: {
+                text: "Search Keywords Distribution",
+                top: 10,
+                left: "center",
+            },
             tooltip: { trigger: "axis" },
+            grid: {
+                top: 50,
+                left: 50,
+                right: 50,
+                bottom: 80,
+                containLabel: true,
+            },
             xAxis: {
                 type: "category",
                 data: data.searchQueries.keywordDistribution.map(
@@ -243,11 +393,22 @@ const AnalysisBoard = ({ data }) => {
             ],
         });
 
-        // 10. 搜索命中率
+        // Hit Rate Chart
         const hitRateChart = echarts.init(hitRateRef.current);
         hitRateChart.setOption({
-            title: { text: "搜索命中率" },
+            title: {
+                text: "Search Hit Rate",
+                top: 10,
+                left: "center",
+            },
             tooltip: { trigger: "axis" },
+            grid: {
+                top: 50,
+                left: 50,
+                right: 50,
+                bottom: 50,
+                containLabel: true,
+            },
             xAxis: {
                 type: "category",
                 data: data.searchQueries.hitRate.daily.map((item) => item.date),
@@ -271,12 +432,27 @@ const AnalysisBoard = ({ data }) => {
             ],
         });
 
-        // 11. 搜索结果质量
+        // Result Quality Chart
         const resultQualityChart = echarts.init(resultQualityRef.current);
         resultQualityChart.setOption({
-            title: { text: "搜索结果质量" },
+            title: {
+                text: "Search Result Quality",
+                top: 10,
+                left: "center",
+            },
             tooltip: { trigger: "axis" },
-            legend: { data: ["平均得分", "最佳得分"] },
+            legend: {
+                data: ["Average Score", "Best Score"],
+                top: 40,
+                left: "center",
+            },
+            grid: {
+                top: 80,
+                left: 50,
+                right: 50,
+                bottom: 50,
+                containLabel: true,
+            },
             xAxis: {
                 type: "category",
                 data: data.searchQueries.resultQuality.dailyAvgScore.map(
@@ -286,7 +462,7 @@ const AnalysisBoard = ({ data }) => {
             yAxis: { type: "value" },
             series: [
                 {
-                    name: "平均得分",
+                    name: "Average Score",
                     type: "line",
                     data: data.searchQueries.resultQuality.dailyAvgScore.map(
                         (item) => item.avgScore
@@ -294,7 +470,7 @@ const AnalysisBoard = ({ data }) => {
                     smooth: true,
                 },
                 {
-                    name: "最佳得分",
+                    name: "Best Score",
                     type: "line",
                     data: data.searchQueries.resultQuality.dailyBestScore.map(
                         (item) => item.bestScore
@@ -304,16 +480,29 @@ const AnalysisBoard = ({ data }) => {
             ],
         });
 
-        // 12. 热门搜索结果
+        // Top Results Chart - Sort by count and take top 10
         const topResultsChart = echarts.init(topResultsRef.current);
+        const sortedTopResults = data.searchQueries.topResults
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 10);
+
         topResultsChart.setOption({
-            title: { text: "热门搜索结果" },
+            title: {
+                text: "Top 10 Popular Search Results",
+                top: 10,
+                left: "center",
+            },
             tooltip: { trigger: "axis" },
+            grid: {
+                top: 50,
+                left: 50,
+                right: 50,
+                bottom: 80,
+                containLabel: true,
+            },
             xAxis: {
                 type: "category",
-                data: data.searchQueries.topResults.map(
-                    (item) => item.resultId
-                ),
+                data: sortedTopResults.map((item) => item.resultId),
                 axisLabel: {
                     rotate: 45,
                 },
@@ -322,9 +511,7 @@ const AnalysisBoard = ({ data }) => {
             series: [
                 {
                     type: "bar",
-                    data: data.searchQueries.topResults.map(
-                        (item) => item.count
-                    ),
+                    data: sortedTopResults.map((item) => item.count),
                     itemStyle: {
                         color: "#91cc75",
                     },
@@ -332,11 +519,9 @@ const AnalysisBoard = ({ data }) => {
             ],
         });
 
-        // 清理函数
+        // Cleanup function
         return () => {
-            dailyTrendChart.dispose();
-            weeklyTrendChart.dispose();
-            monthlyTrendChart.dispose();
+            trendChart.dispose();
             activeUsersChart.dispose();
             pageDistributionChart.dispose();
             deviceDistributionChart.dispose();
@@ -347,180 +532,143 @@ const AnalysisBoard = ({ data }) => {
             resultQualityChart.dispose();
             topResultsChart.dispose();
         };
-    }, [data]);
+    }, [data, trendTab]);
 
     return (
-        <div style={{ padding: "20px" }}>
-            <h1>网站分析仪表板</h1>
+        <div className="mx-auto bg-gray-50 min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+            <PageHeader
+                title="Analysis Dashboard"
+                subtitle="Tracking and analysis user behavior"
+            />
 
-            {/* 单项指标概览 */}
-            <div
-                style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(5, 1fr)",
-                    gap: "20px",
-                    marginBottom: "30px",
-                }}
-            >
-                <div
-                    style={{
-                        background: "#f5f5f5",
-                        padding: "20px",
-                        borderRadius: "8px",
-                        textAlign: "center",
-                    }}
-                >
-                    <h3>总访问量</h3>
-                    <p
-                        style={{
-                            fontSize: "24px",
-                            fontWeight: "bold",
-                            color: "#1890ff",
-                        }}
-                    >
+            {/* Single Metrics */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-8">
+                <div className="bg-white p-5 rounded-lg shadow-sm text-center">
+                    <h3 className="text-sm font-medium text-gray-600 mb-2">
+                        Total Visits
+                    </h3>
+                    <p className="text-2xl font-bold text-blue-600">
                         {data?.singleMetrics?.totalPageViews || 0}
                     </p>
                 </div>
-                <div
-                    style={{
-                        background: "#f5f5f5",
-                        padding: "20px",
-                        borderRadius: "8px",
-                        textAlign: "center",
-                    }}
-                >
-                    <h3>独立用户</h3>
-                    <p
-                        style={{
-                            fontSize: "24px",
-                            fontWeight: "bold",
-                            color: "#52c41a",
-                        }}
-                    >
+                <div className="bg-white p-5 rounded-lg shadow-sm text-center">
+                    <h3 className="text-sm font-medium text-gray-600 mb-2">
+                        Unique Users
+                    </h3>
+                    <p className="text-2xl font-bold text-green-600">
                         {data?.singleMetrics?.totalUniqueUsers || 0}
                     </p>
                 </div>
-                <div
-                    style={{
-                        background: "#f5f5f5",
-                        padding: "20px",
-                        borderRadius: "8px",
-                        textAlign: "center",
-                    }}
-                >
-                    <h3>总查询数</h3>
-                    <p
-                        style={{
-                            fontSize: "24px",
-                            fontWeight: "bold",
-                            color: "#722ed1",
-                        }}
-                    >
+                <div className="bg-white p-5 rounded-lg shadow-sm text-center">
+                    <h3 className="text-sm font-medium text-gray-600 mb-2">
+                        Total Queries
+                    </h3>
+                    <p className="text-2xl font-bold text-purple-600">
                         {data?.singleMetrics?.totalQueries || 0}
                     </p>
                 </div>
-                <div
-                    style={{
-                        background: "#f5f5f5",
-                        padding: "20px",
-                        borderRadius: "8px",
-                        textAlign: "center",
-                    }}
-                >
-                    <h3>平均命中率</h3>
-                    <p
-                        style={{
-                            fontSize: "24px",
-                            fontWeight: "bold",
-                            color: "#fa8c16",
-                        }}
-                    >
+                <div className="bg-white p-5 rounded-lg shadow-sm text-center">
+                    <h3 className="text-sm font-medium text-gray-600 mb-2">
+                        Average Hit Rate
+                    </h3>
+                    <p className="text-2xl font-bold text-orange-600">
                         {((data?.singleMetrics?.avgHitRate || 0) * 100).toFixed(
                             1
                         )}
                         %
                     </p>
                 </div>
-                <div
-                    style={{
-                        background: "#f5f5f5",
-                        padding: "20px",
-                        borderRadius: "8px",
-                        textAlign: "center",
-                    }}
-                >
-                    <h3>平均搜索得分</h3>
-                    <p
-                        style={{
-                            fontSize: "24px",
-                            fontWeight: "bold",
-                            color: "#eb2f96",
-                        }}
-                    >
+                <div className="bg-white p-5 rounded-lg shadow-sm text-center">
+                    <h3 className="text-sm font-medium text-gray-600 mb-2">
+                        Average Search Score
+                    </h3>
+                    <p className="text-2xl font-bold text-pink-600">
                         {(data?.singleMetrics?.avgSearchScore || 0).toFixed(3)}
                     </p>
                 </div>
             </div>
 
-            {/* 图表网格 */}
-            <div
-                style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(2, 1fr)",
-                    gap: "20px",
-                }}
-            >
-                {/* 网站访问量相关指标 */}
-                <div
-                    ref={dailyTrendRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
-                <div
-                    ref={weeklyTrendRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
-                <div
-                    ref={monthlyTrendRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
-                <div
-                    ref={activeUsersRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
-                <div
-                    ref={pageDistributionRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
-                <div
-                    ref={deviceDistributionRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
-                <div
-                    ref={sessionDurationRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
+            {/* Chart Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                {/* Trend Chart with Tabs */}
+                <div className="bg-white rounded-lg shadow-sm p-4 flex flex-col">
+                    {/* Tab Buttons */}
+                    <div className="flex mb-4 border-b border-gray-200 flex-shrink-0">
+                        <button
+                            onClick={() => setTrendTab("daily")}
+                            className={`px-4 py-2 mr-2 rounded-t-md transition-colors ${
+                                trendTab === "daily"
+                                    ? "bg-blue-600 text-white"
+                                    : "text-gray-600 hover:text-blue-600"
+                            }`}
+                        >
+                            Daily
+                        </button>
+                        <button
+                            onClick={() => setTrendTab("weekly")}
+                            className={`px-4 py-2 mr-2 rounded-t-md transition-colors ${
+                                trendTab === "weekly"
+                                    ? "bg-blue-600 text-white"
+                                    : "text-gray-600 hover:text-blue-600"
+                            }`}
+                        >
+                            Weekly
+                        </button>
+                        <button
+                            onClick={() => setTrendTab("monthly")}
+                            className={`px-4 py-2 rounded-t-md transition-colors ${
+                                trendTab === "monthly"
+                                    ? "bg-blue-600 text-white"
+                                    : "text-gray-600 hover:text-blue-600"
+                            }`}
+                        >
+                            Monthly
+                        </button>
+                    </div>
+                    {/* Chart Container */}
+                    <div
+                        ref={trendChartRef}
+                        className="w-full flex-1 min-h-[280px]"
+                    ></div>
+                </div>
 
-                {/* 搜索性能相关指标 */}
-                <div
-                    ref={queryTrendRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
-                <div
-                    ref={keywordDistributionRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
-                <div
-                    ref={hitRateRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
-                <div
-                    ref={resultQualityRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
-                <div
-                    ref={topResultsRef}
-                    style={{ width: "100%", height: "400px" }}
-                ></div>
+                {/* All other charts with consistent white card styling */}
+                <div className="bg-white rounded-lg shadow-sm p-4">
+                    <div ref={activeUsersRef} className="w-full h-80"></div>
+                </div>
+                <div className="bg-white rounded-lg shadow-sm p-4">
+                    <div
+                        ref={pageDistributionRef}
+                        className="w-full h-80"
+                    ></div>
+                </div>
+                <div className="bg-white rounded-lg shadow-sm p-4">
+                    <div
+                        ref={deviceDistributionRef}
+                        className="w-full h-80"
+                    ></div>
+                </div>
+                <div className="bg-white rounded-lg shadow-sm p-4">
+                    <div ref={sessionDurationRef} className="w-full h-80"></div>
+                </div>
+                <div className="bg-white rounded-lg shadow-sm p-4">
+                    <div ref={queryTrendRef} className="w-full h-80"></div>
+                </div>
+                <div className="bg-white rounded-lg shadow-sm p-4">
+                    <div
+                        ref={keywordDistributionRef}
+                        className="w-full h-80"
+                    ></div>
+                </div>
+                <div className="bg-white rounded-lg shadow-sm p-4">
+                    <div ref={hitRateRef} className="w-full h-80"></div>
+                </div>
+                <div className="bg-white rounded-lg shadow-sm p-4">
+                    <div ref={resultQualityRef} className="w-full h-80"></div>
+                </div>
+                <div className="bg-white rounded-lg shadow-sm p-4">
+                    <div ref={topResultsRef} className="w-full h-80"></div>
+                </div>
             </div>
         </div>
     );
@@ -555,6 +703,14 @@ const getWeekNumber = (date: Date) => {
 const getMonth = (date: Date) => {
     const d = new Date(date);
     return `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, "0")}`;
+};
+
+const getPagePath = (path: string) => {
+    return path.split("?")[0]; // Remove query parameters
+};
+
+const getValidScores = (scores: Number[]) => {
+    return scores.filter((score) => score != -1); // Filter out invalid scores
 };
 
 export async function getServerSideProps() {
@@ -637,7 +793,7 @@ export async function getServerSideProps() {
             ),
         },
         pageDistribution: _.map(
-            _.countBy(pageViews, "path"),
+            _.countBy(pageViews, (pv) => getPagePath(pv.path)),
             (pageViews, path) => ({ path, pageViews })
         ),
         deviceDistribution: _.map(
@@ -654,7 +810,9 @@ export async function getServerSideProps() {
                     const sessions = _.groupBy(pvs, "sessionId");
                     const durations = _.map(sessions, (session) => {
                         const timestamps = _.map(session, "timestamp");
-                        return (_.max(timestamps) - _.min(timestamps)) / 1000;
+                        const max_timestamp = _.max(timestamps)?.getTime() || 0;
+                        const min_timestamp = _.min(timestamps)?.getTime() || 0;
+                        return (max_timestamp - min_timestamp) / 1000;
                     });
                     return {
                         date,
@@ -693,23 +851,27 @@ export async function getServerSideProps() {
                 _.groupBy(searchQueries, (sq) => formatDate(sq.timestamp)),
                 (sqs, date) => ({
                     date,
-                    avgScore: sqs.length ? _.meanBy(sqs, "top5AvgScore") : 0,
+                    avgScore: sqs.length
+                        ? _.meanBy(sqs, (sq) =>
+                              sq.top5AvgScore != -1 ? sq.top5AvgScore : null
+                          )
+                        : 0,
                 })
             ),
             dailyBestScore: _.map(
                 _.groupBy(searchQueries, (sq) => formatDate(sq.timestamp)),
                 (sqs, date) => ({
                     date,
-                    bestScore: sqs.length ? _.meanBy(sqs, "bestScore") : 0,
+                    bestScore: sqs.length
+                        ? _.meanBy(sqs, (sqs) =>
+                              sqs.bestScore != -1 ? sqs.bestScore : null
+                          )
+                        : 0,
                 })
             ),
         },
         topResults: _.map(
-            _.countBy(
-                _.flatMap(searchQueries, (sq) =>
-                    (sq.top5Results || []).map((r) => r.id)
-                )
-            ),
+            _.countBy(_.flatMap(searchQueries, (sq) => sq.top5Results || [])),
             (count, resultId) => ({ resultId, count })
         ),
     };
@@ -723,7 +885,9 @@ export async function getServerSideProps() {
             ? _.meanBy(searchQueries, (sq) => (sq.resultsCount > 0 ? 1 : 0))
             : 0,
         avgSearchScore: searchQueries.length
-            ? _.meanBy(searchQueries, "top5AvgScore")
+            ? _.meanBy(searchQueries, (sq) =>
+                  sq.top5AvgScore != -1 ? sq.top5AvgScore : 0
+              )
             : 0,
     };
 
