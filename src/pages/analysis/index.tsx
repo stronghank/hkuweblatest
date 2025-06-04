@@ -63,9 +63,9 @@ interface TopResultsData {
 
 interface AnalysisData {
     pageViews: {
-        dailyTrend: TrendData[];
-        weeklyTrend: TrendData[];
-        monthlyTrend: TrendData[];
+        dailyVisits: TrendData[];
+        weeklyVisits: TrendData[];
+        monthlyVisits: TrendData[];
         activeUsers: {
             daily: ActiveUsersData[];
             weekly: ActiveUsersData[];
@@ -90,7 +90,7 @@ interface AnalysisData {
         topResults: TopResultsData[];
     };
     singleMetrics: {
-        totalPageViews: number;
+        totalVisits: number;
         totalUniqueUsers: number;
         totalQueries: number;
         avgHitRate: number;
@@ -125,19 +125,19 @@ const AnalysisBoard = ({ data }: { data: AnalysisData }) => {
         let chartData, chartTitle;
         switch (trendTab) {
             case "daily":
-                chartData = data.pageViews.dailyTrend;
+                chartData = data.pageViews.dailyVisits;
                 chartTitle = "Daily Page Views Trend";
                 break;
             case "weekly":
-                chartData = data.pageViews.weeklyTrend;
+                chartData = data.pageViews.weeklyVisits;
                 chartTitle = "Weekly Page Views Trend";
                 break;
             case "monthly":
-                chartData = data.pageViews.monthlyTrend;
+                chartData = data.pageViews.monthlyVisits;
                 chartTitle = "Monthly Page Views Trend";
                 break;
             default:
-                chartData = data.pageViews.dailyTrend;
+                chartData = data.pageViews.dailyVisits;
                 chartTitle = "Daily Page Views Trend";
         }
 
@@ -546,9 +546,9 @@ const AnalysisBoard = ({ data }: { data: AnalysisData }) => {
                 <div className="bg-white p-5 rounded-lg shadow-sm text-center">
                     <h3 className="text-sm font-medium text-gray-600 mb-2">
                         Total Visits
-                    </h3>
+                    </h3>{" "}
                     <p className="text-2xl font-bold text-blue-600">
-                        {data?.singleMetrics?.totalPageViews || 0}
+                        {data?.singleMetrics?.totalVisits || 0}
                     </p>
                 </div>
                 <div className="bg-white p-5 rounded-lg shadow-sm text-center">
@@ -683,7 +683,18 @@ const getDateRange = () => {
 };
 
 // Helper function to format date as YYYY-MM-DD
-const formatDate = (date: Date) => date.toISOString().split("T")[0];
+const formatDate = (date: Date): string => {
+    if (!(date instanceof Date) || isNaN(date.getTime())) {
+        throw new Error("Invalid date provided");
+    }
+
+    const parts = date.toISOString().split("T");
+    if (!parts[0]) {
+        throw new Error("Failed to format date");
+    }
+
+    return parts[0];
+};
 
 // Helper function to get week number (e.g., 2025-W22)
 const getWeekNumber = (date: Date) => {
@@ -709,21 +720,9 @@ const getPagePath = (path: string) => {
     return path.split("?")[0]; // Remove query parameters
 };
 
-const getValidScores = (scores: Number[]) => {
-    return scores.filter((score) => score != -1); // Filter out invalid scores
-};
-
 export async function getServerSideProps() {
-    const { startDate, endDate } = getDateRange();
-
     // Fetch PageView data
     const pageViews = await prisma.pageView.findMany({
-        where: {
-            timestamp: {
-                gte: startDate,
-                lte: endDate,
-            },
-        },
         select: {
             timestamp: true,
             path: true,
@@ -735,12 +734,6 @@ export async function getServerSideProps() {
 
     // Fetch SearchQuery data
     const searchQueries = await prisma.searchQuery.findMany({
-        where: {
-            timestamp: {
-                gte: startDate,
-                lte: endDate,
-            },
-        },
         select: {
             timestamp: true,
             query: true,
@@ -754,40 +747,57 @@ export async function getServerSideProps() {
     });
 
     // Process PageView data with Lodash
-    const parser = new UAParser();
+    const parser = new UAParser(); // Updated visit calculation: sessionId + date = 1 visit
+    const calculateVisits = (groupingFn: (pv: any) => string) => {
+        const groupedData = _.groupBy(pageViews, groupingFn);
+        return _.map(groupedData, (pvs, key) => {
+            // Group by sessionId within each time period, then count unique sessions per day
+            const sessionsByDate = _.groupBy(
+                pvs,
+                (pv) => `${pv.sessionId}-${formatDate(pv.timestamp)}`
+            );
+            const visitCount = Object.keys(sessionsByDate).length;
+
+            if (groupingFn === ((pv: any) => formatDate(pv.timestamp))) {
+                return { date: key, pageViews: visitCount };
+            } else if (
+                groupingFn === ((pv: any) => getWeekNumber(pv.timestamp))
+            ) {
+                return { week: key, pageViews: visitCount };
+            } else {
+                return { month: key, pageViews: visitCount };
+            }
+        });
+    };
+
+    // Calculate total visits using session-based logic
+    const totalVisits = _.uniq(
+        _.map(pageViews, (pv) => `${pv.sessionId}-${formatDate(pv.timestamp)}`)
+    ).length;
 
     const pageViewsData = {
-        dailyTrend: _.map(
-            _.countBy(pageViews, (pv) => formatDate(pv.timestamp)),
-            (pageViews, date) => ({ date, pageViews })
-        ),
-        weeklyTrend: _.map(
-            _.countBy(pageViews, (pv) => getWeekNumber(pv.timestamp)),
-            (pageViews, week) => ({ week, pageViews })
-        ),
-        monthlyTrend: _.map(
-            _.countBy(pageViews, (pv) => getMonth(pv.timestamp)),
-            (pageViews, month) => ({ month, pageViews })
-        ),
+        dailyVisits: calculateVisits((pv) => formatDate(pv.timestamp)),
+        weeklyVisits: calculateVisits((pv) => getWeekNumber(pv.timestamp)),
+        monthlyVisits: calculateVisits((pv) => getMonth(pv.timestamp)),
         activeUsers: {
             daily: _.map(
                 _.groupBy(pageViews, (pv) => formatDate(pv.timestamp)),
                 (pvs, date) => ({
-                    date,
+                    date: date || "",
                     uniqueUsers: _.uniqBy(pvs, "userId").length,
                 })
             ),
             weekly: _.map(
                 _.groupBy(pageViews, (pv) => getWeekNumber(pv.timestamp)),
                 (pvs, week) => ({
-                    week,
+                    week: week || "",
                     uniqueUsers: _.uniqBy(pvs, "userId").length,
                 })
             ),
             monthly: _.map(
                 _.groupBy(pageViews, (pv) => getMonth(pv.timestamp)),
                 (pvs, month) => ({
-                    month,
+                    month: month || "",
                     uniqueUsers: _.uniqBy(pvs, "userId").length,
                 })
             ),
@@ -874,11 +884,9 @@ export async function getServerSideProps() {
             _.countBy(_.flatMap(searchQueries, (sq) => sq.top5Results || [])),
             (count, resultId) => ({ resultId, count })
         ),
-    };
-
-    // Single Metrics
+    }; // Single Metrics - Updated with new visit calculation
     const singleMetrics = {
-        totalPageViews: pageViews.length,
+        totalVisits: totalVisits, // Use session-based visit count
         totalUniqueUsers: _.uniqBy(pageViews, "userId").length,
         totalQueries: searchQueries.length,
         avgHitRate: searchQueries.length
