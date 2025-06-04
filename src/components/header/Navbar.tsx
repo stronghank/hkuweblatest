@@ -99,7 +99,7 @@ export default function Navbar() {
                     {isAdminUser(session?.user ?? null) && (
                         <li>
                             <Link
-                                className={`${isActivePage("/about") ? "active" : ""} link`}
+                                className={`${isActivePage("/analysis") ? "active" : ""} link`}
                                 href="/analysis"
                             >
                                 Analysis
