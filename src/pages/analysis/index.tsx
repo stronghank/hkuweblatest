@@ -1,12 +1,12 @@
 import { UAParser } from "ua-parser-js";
 import _ from "lodash";
 import prisma from "@/lib/prisma";
-import { useEffect, useRef, useState } from "react";
-import * as echarts from "echarts";
+import { useState } from "react";
 import PageHeader from "@/components/shared/PageHeader";
 import { AnalysisData } from "@/types/analysis";
 import MetricsSection from "@/components/analysis/MetricsSection";
 import { useCharts } from "@/hooks/useCharts";
+import ChartsGrid from "@/components/analysis/ChartsGrid";
 
 const AnalysisBoard = ({ data }: { data: AnalysisData }) => {
     console.log(data);
@@ -25,106 +25,11 @@ const AnalysisBoard = ({ data }: { data: AnalysisData }) => {
 
             <MetricsSection data={data} />
 
-            {/* Enhanced Chart Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Trend Chart with Tabs */}
-                <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6 flex flex-col">
-                    {/* Tab Buttons */}
-                    <div className="flex mb-6 bg-gray-50 rounded-lg p-1 flex-shrink-0">
-                        <button
-                            onClick={() => setTrendTab("daily")}
-                            className={`flex-1 px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                                trendTab === "daily"
-                                    ? "bg-white text-blue-600 shadow-sm"
-                                    : "text-gray-600 hover:text-blue-600 hover:bg-white/50"
-                            }`}
-                        >
-                            Daily
-                        </button>
-                        <button
-                            onClick={() => setTrendTab("weekly")}
-                            className={`flex-1 px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                                trendTab === "weekly"
-                                    ? "bg-white text-blue-600 shadow-sm"
-                                    : "text-gray-600 hover:text-blue-600 hover:bg-white/50"
-                            }`}
-                        >
-                            Weekly
-                        </button>
-                        <button
-                            onClick={() => setTrendTab("monthly")}
-                            className={`flex-1 px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                                trendTab === "monthly"
-                                    ? "bg-white text-blue-600 shadow-sm"
-                                    : "text-gray-600 hover:text-blue-600 hover:bg-white/50"
-                            }`}
-                        >
-                            Monthly
-                        </button>
-                    </div>
-                    {/* Chart Container */}
-                    <div
-                        ref={chartRefs.trendChartRef}
-                        className="w-full flex-1 min-h-[320px] rounded-lg"
-                    ></div>
-                </div>
-
-                {/* All other charts with enhanced card styling */}
-                <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6">
-                    <div
-                        ref={chartRefs.activeUsersRef}
-                        className="w-full h-80 rounded-lg"
-                    ></div>
-                </div>
-                <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6">
-                    <div
-                        ref={chartRefs.pageDistributionRef}
-                        className="w-full h-80 rounded-lg"
-                    ></div>
-                </div>
-                <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6">
-                    <div
-                        ref={chartRefs.deviceDistributionRef}
-                        className="w-full h-80 rounded-lg"
-                    ></div>
-                </div>
-                <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6">
-                    <div
-                        ref={chartRefs.sessionDurationRef}
-                        className="w-full h-80 rounded-lg"
-                    ></div>
-                </div>
-                <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6">
-                    <div
-                        ref={chartRefs.queryTrendRef}
-                        className="w-full h-80 rounded-lg"
-                    ></div>
-                </div>
-                <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6">
-                    <div
-                        ref={chartRefs.keywordDistributionRef}
-                        className="w-full h-80 rounded-lg"
-                    ></div>
-                </div>
-                <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6">
-                    <div
-                        ref={chartRefs.hitRateRef}
-                        className="w-full h-80 rounded-lg"
-                    ></div>
-                </div>
-                <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6">
-                    <div
-                        ref={chartRefs.resultQualityRef}
-                        className="w-full h-80 rounded-lg"
-                    ></div>
-                </div>
-                <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 p-6">
-                    <div
-                        ref={chartRefs.topResultsRef}
-                        className="w-full h-80 rounded-lg"
-                    ></div>
-                </div>
-            </div>
+            <ChartsGrid
+                trendTab={trendTab}
+                onTrendTabChange={setTrendTab}
+                chartRefs={chartRefs}
+            />
         </div>
     );
 };
