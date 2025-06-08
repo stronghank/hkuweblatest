@@ -1,13 +1,11 @@
 import "@/styles/global.css";
 import type { AppProps } from "next/app";
 import Layout from "@/components/layout/Layout";
-import { SessionProvider } from "next-auth/react";
+import { SessionProvider, useSession } from "next-auth/react";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
 
-const MyApp = ({
-    Component,
-    pageProps: { session, ...pageProps },
-}: AppProps) => {
+const MyApp = ({ Component, pageProps }: AppProps) => {
     const router = useRouter();
     const isAuthPage = router.pathname.startsWith("/auth/login");
     if (isAuthPage) {
@@ -15,7 +13,10 @@ const MyApp = ({
     }
 
     return (
-        <SessionProvider session={session} basePath="/hkuwebcatalog/api/auth">
+        <SessionProvider
+            session={pageProps.session}
+            basePath="/hkuwebcatalog/api/auth"
+        >
             <Layout>
                 <Component {...pageProps} />
             </Layout>

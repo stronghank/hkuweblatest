@@ -1,5 +1,6 @@
 import NextAuth, { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { v4 as uuidv4 } from "uuid";
 
 export enum Role {
     User = "Role_Webcatalog_HKUMed",
@@ -63,14 +64,18 @@ export const authOptions: NextAuthOptions = {
                 token.isAdmin =
                     user.roles.includes(Role.LibraryAdmin) ||
                     user.roles.includes(Role.SystemAdmin);
+                token.sessionId = uuidv4();
             }
             return token;
         },
         async session({ session, token }) {
-            if (session.user) {
-                (session.user as any).roles = token.roles as string[];
-                (session.user as any).isAdmin = token.isAdmin as boolean;
+            if (session.user && token.sub) {
+                session.user.roles = token.roles as string[];
+                session.user.isAdmin = token.isAdmin as boolean;
+                session.user.id = token.sub;
+                session.sessionId = token.sessionId as string;
             }
+
             return session;
         },
     },
