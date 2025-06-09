@@ -1,3 +1,4 @@
+import { isAdminUser } from "@/utils/utils";
 import { signIn, signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -110,6 +111,16 @@ export default function Navbar() {
               Contact Us
             </Link>
           </li>
+          {isAdminUser(session?.user ?? null) && (
+            <li>
+              <Link
+                className={`${isActivePage("/analysis") ? "active" : ""} link`}
+                href="/analysis"
+              >
+                Analysis
+              </Link>
+            </li>
+          )}
           <div className="min-[860px]:h-8 min-[860px]:w-px min-[860px]:bg-gray-300 min-[860px]:mx-4 min-[860px]:opacity-30" />
           <li className="md:ml-auto">
             {isLoggedIn ? (

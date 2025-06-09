@@ -1,28 +1,23 @@
 import { useFilteredData } from "@/hooks/useFilteredData";
-import ActiveFilters from "./ActiveFilters";
 import DeleteModal from "./DeleteModal";
-import Pagination from "./Pagination";
-import ResearchTableContent from "./ResearchTableContent";
-import ResearchTableHeader from "./ResearchTableHeader";
-import AdvancedFilters from "./AdvancedFilters";
 import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useEffect, useRef, useState } from "react";
-import config from "@/config";
-import { useRouter } from "next/router";
 import useResearchData from "@/hooks/useResearchData";
 import { Table, Button, Input, Space, InputRef, Select } from "antd";
+import Cookies from "js-cookie";
+import { v4 as uuidv4 } from "uuid";
+
 import {
   ColumnType,
   FilterConfirmProps,
   TableRowSelection,
 } from "antd/es/table/interface";
 import { useSession } from "next-auth/react";
-import { isAdminUser } from "@/utils/utils";
+import { extractKeywords, isAdminUser } from "@/utils/utils";
 import DetailLink from "./DetailLink";
-import { fetchData } from "next-auth/client/_utils";
-import { record } from "zod";
 import Highlighter from "react-highlight-words";
 import { columns } from "mssql";
+import { useRouter } from "next/router";
 
 // Add interface for scholar data
 interface Scholar {
@@ -105,14 +100,86 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 }) => {
   // === Original Data ===
   const { data, isLoaded, error, fetchData } = useResearchData();
-
+  const { data: session, status } = useSession();
   const { filteredData, scores } = useFilteredData(
     data,
     searchTerm,
     filters,
     column_configs
   );
+  console.log("Filtered Data:", filteredData.slice(0, 10));
+  console.log("scores:", scores.slice(0, 10));
 
+  useEffect(() => {
+    function getTop5AvgScore(scores: number[]): number {
+      if (!scores || scores.length <= 0) return -1;
+
+      let weightSum = 0;
+      for (const [index, _] of scores.entries()) {
+        weightSum += 1.0 / (index + 1);
+      }
+
+      let top5Avg = 0;
+      for (const [index, score] of scores.entries()) {
+        let weight = 1.0 / (index + 1);
+        weight = weight / weightSum; // Normalize weight
+        top5Avg += score * weight;
+      }
+
+      return top5Avg;
+    }
+
+    const trackSearchQuery = async () => {
+      if (!searchTerm.trim() || !session?.user?.email) return;
+
+      try {
+        const keywords = extractKeywords(searchTerm);
+        const resultsCount = filteredData.length;
+        const top5AvgScore = getTop5AvgScore(
+          scores.map((score) => score.score).slice(0, 5)
+        );
+        const top5Results = scores.map((score) => score.id).slice(0, 5);
+        const bestScore = scores[0]?.score || -1;
+
+        let userId = null;
+        if (status === "authenticated") {
+          userId = session.user.email;
+        } else if (Cookies.get("anonymousUserId")) {
+          userId = Cookies.get("anonymousUserId");
+        } else {
+          userId = "anonymous-" + uuidv4();
+          Cookies.set("anonymousUserId", userId, {
+            expires: 30 / (24 * 60), // 30 minutes
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "strict",
+          });
+        }
+
+        await fetch(
+          `${process.env.NEXT_PUBLIC_SUB_PATH}/api/track/searchquery`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              query: searchTerm,
+              keywords,
+              userId,
+              resultsCount,
+              top5AvgScore,
+              top5Results,
+              bestScore,
+            }),
+          }
+        );
+      } catch (error) {
+        console.error("Error tracking search query:", error);
+      }
+    };
+
+    trackSearchQuery();
+  }, [filteredData, scores, searchTerm, filters, status]);
   // ==== Delete Modal ====
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
@@ -161,21 +228,40 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     const displayText =
       text && text.toString().trim() !== "" ? text.toString() : "-";
 
-    let searchWords: string[] = [];
-    if (searchTerm.trim() != "") {
-      searchWords = searchTerm
-        .replace(/AND|OR|!|\^|'|"/, "")
-        .split(/\s+/)
-        .filter((word) => word.trim() !== "");
+    let keywords: string[] = [];
+    if (searchTerm.trim() !== "") {
+      keywords = extractKeywords(searchTerm);
     }
+
+    // remove empty filters and filters that are just "-"
+    filters = filters.filter(
+      (filter) => filter.trim() !== "" && filter.trim() !== "-"
+    );
+
+    const processedFilterKeywords: string[] = [];
     if (filters.length > 0) {
-      searchWords = searchWords.concat(filters.map((filter) => filter.trim()));
+      filters.forEach((filter) => {
+        const trimmedFilter = filter.trim();
+        if (trimmedFilter.includes("-")) {
+          const rangeValues = trimmedFilter.split("-");
+          rangeValues.forEach((value) => {
+            if (value.trim() !== "") {
+              processedFilterKeywords.push(value.trim());
+            }
+          });
+        } else {
+          processedFilterKeywords.push(trimmedFilter);
+        }
+      });
     }
-    if (searchWords.length > 0 && displayText !== "-") {
+
+    keywords = keywords.concat(processedFilterKeywords.filter(Boolean));
+
+    if (keywords.length > 0 && displayText !== "-") {
       return (
         <Highlighter
           highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
-          searchWords={searchWords}
+          searchWords={keywords}
           autoEscape
           textToHighlight={displayText}
         />
@@ -339,7 +425,6 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 
   const columns = allColumns.filter((col) => visibleColumns.includes(col.key));
 
-  const { data: session } = useSession();
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
   const isAdmin = isAdminUser(session?.user || null);

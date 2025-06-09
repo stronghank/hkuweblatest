@@ -2,6 +2,7 @@ import axios from "axios";
 import type { NextAuthOptions, Profile } from "next-auth";
 import NextAuth from "next-auth";
 import KeycloakProvider from "next-auth/providers/keycloak";
+import { v4 as uuidv4 } from "uuid";
 
 export enum Role {
   User = "Role_Webcatalog_HKUMed",
@@ -127,6 +128,7 @@ export const authOptions: NextAuthOptions = {
               token.isAdmin =
                 (token as any).roles.includes(ADMIN_ROLE) ||
                 (token as any).roles.includes(SYS_ADMIN_ROLE);
+              token.sessionId = uuidv4();
             }
           } else {
             console.error("Failed to obtain admin access token");
