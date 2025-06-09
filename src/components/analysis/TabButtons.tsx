@@ -31,12 +31,11 @@ const TabButtons: React.FC<TabButtonsProps> = ({
         lg: "px-4 py-2",
     };
 
-    // 极简风格 - 纯文字加下划线
     if (style === "underline") {
         return (
             <div className="absolute bottom-3 right-3 z-10">
                 <div className="flex items-center space-x-3">
-                    {tabs.map((tab, index) => (
+                    {tabs.map((tab, _) => (
                         <button
                             key={tab.key}
                             onClick={() => onTabChange(tab.key)}
@@ -84,12 +83,11 @@ const TabButtons: React.FC<TabButtonsProps> = ({
         );
     }
 
-    // 圆点风格 - 更加简洁
     if (style === "dot") {
         return (
             <div className="absolute bottom-3 right-3 z-10">
                 <div className="flex items-center space-x-4">
-                    {tabs.map((tab, index) => (
+                    {tabs.map((tab, _) => (
                         <button
                             key={tab.key}
                             onClick={() => onTabChange(tab.key)}
@@ -125,12 +123,11 @@ const TabButtons: React.FC<TabButtonsProps> = ({
         );
     }
 
-    // 紧凑风格 - 带轻微背景
     if (style === "compact") {
         return (
             <div className="absolute bottom-2 right-2 z-10">
                 <div className="flex bg-white/80 backdrop-blur-sm rounded-lg px-1 py-0.5 shadow-sm border border-gray-200/50">
-                    {tabs.map((tab, index) => (
+                    {tabs.map((tab, _) => (
                         <button
                             key={tab.key}
                             onClick={() => onTabChange(tab.key)}

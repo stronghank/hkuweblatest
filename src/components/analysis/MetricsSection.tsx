@@ -12,15 +12,6 @@ const MetricsSection: React.FC<MetricsSectionProps> = ({
     data,
     loading = false,
 }) => {
-    // 模拟趋势数据（实际项目中应从数据中计算）
-    const calculateTrend = (current: number, previous: number) => ({
-        value:
-            previous > 0
-                ? Math.round(((current - previous) / previous) * 100)
-                : 0,
-        isPositive: current >= previous,
-    });
-
     const metrics = [
         {
             title: "Total Visits",
@@ -28,7 +19,6 @@ const MetricsSection: React.FC<MetricsSectionProps> = ({
             subtitle: "Unique session visits",
             icon: EyeIcon,
             colorClass: "blue",
-            trend: calculateTrend(data?.singleMetrics?.totalVisits || 0, 8500), // 示例对比值
         },
         {
             title: "Active Users",
@@ -36,10 +26,6 @@ const MetricsSection: React.FC<MetricsSectionProps> = ({
             subtitle: "Individual users",
             icon: UsersIcon,
             colorClass: "emerald",
-            trend: calculateTrend(
-                data?.singleMetrics?.totalUniqueUsers || 0,
-                1200
-            ),
         },
         {
             title: "Search Queries",
@@ -47,7 +33,6 @@ const MetricsSection: React.FC<MetricsSectionProps> = ({
             subtitle: "Total search requests",
             icon: SearchIcon,
             colorClass: "purple",
-            trend: calculateTrend(data?.singleMetrics?.totalQueries || 0, 3400),
         },
         {
             title: "Success Rate",
@@ -55,10 +40,6 @@ const MetricsSection: React.FC<MetricsSectionProps> = ({
             subtitle: "Search hit rate",
             icon: ChartIcon,
             colorClass: "amber",
-            trend: calculateTrend(
-                (data?.singleMetrics?.avgHitRate || 0) * 100,
-                78.5
-            ),
         },
         {
             title: "Quality Score",
@@ -66,10 +47,6 @@ const MetricsSection: React.FC<MetricsSectionProps> = ({
             subtitle: "Average relevance",
             icon: StarIcon,
             colorClass: "rose",
-            trend: calculateTrend(
-                data?.singleMetrics?.avgSearchScore || 0,
-                4.2
-            ),
         },
     ];
 
@@ -116,7 +93,6 @@ const MetricsSection: React.FC<MetricsSectionProps> = ({
                         subtitle={metric.subtitle}
                         icon={metric.icon}
                         colorClass={metric.colorClass}
-                        trend={metric.trend}
                         loading={loading}
                     />
                 ))}

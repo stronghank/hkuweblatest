@@ -30,6 +30,7 @@ const TabbedChartContainer = forwardRef<
                     activeTab={activeTab}
                     onTabChange={onTabChange}
                     tabs={tabs}
+                    style="dot"
                 />
                 <div ref={ref} className={className}></div>
             </div>
