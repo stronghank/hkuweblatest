@@ -157,6 +157,7 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
 
         keywords = keywords.concat(processedFilterKeywords.filter(Boolean));
 
+        // console.log("renderField keywords:", keywords);
         if (keywords.length > 0 && displayText !== "-") {
             return (
                 <Highlighter
