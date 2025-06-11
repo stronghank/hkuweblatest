@@ -59,13 +59,13 @@ export function processFuseSearchQuery(
         let isExact = false;
         let isPrefix = false;
         let isNegation = false;
-        let isInclude = false;
+        let isFuzzy = false;
 
         // Handle modifiers
-        if (term.startsWith("'") && !term.startsWith("'=")) {
-            // 包含匹配（模糊搜索）- 'term
-            isInclude = true;
-            pattern = term; // Fuse.js直接使用带引号的字符串
+        if (term.startsWith("~") && !term.startsWith("'=")) {
+            // 模糊匹配 - term
+            isFuzzy = true;
+            pattern = term.substring(1); // Fuse.js直接使用原始字符串
         } else if (term.startsWith("=")) {
             // 精确匹配 - =term
             isExact = true;
@@ -78,6 +78,9 @@ export function processFuseSearchQuery(
             // 否定匹配 - !term
             isNegation = true;
             pattern = term; // Fuse.js直接使用!term格式
+        } else {
+            // 默认包含模式 - 'term
+            pattern = "'" + term; // Fuse.js使用'前缀表示包含匹配
         }
 
         // 对于所有特殊修饰符，直接使用原始格式
