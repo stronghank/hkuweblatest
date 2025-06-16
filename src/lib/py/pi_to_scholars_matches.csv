@@ -1,358 +1,472 @@
-PI Short Name,Matched Scholar Full Name,Matched Scholar URL,Match Score
-MG Irwin,"Irwin, Michael Garnet",https://hub.hku.hk/cris/rp/rp00390,160
-SW Choi,"Wong, Sau Ching Stanley",https://hub.hku.hk/cris/rp/rp01789,95
-CW Cheung,"Cheung, Chi Wai",https://hub.hku.hk/cris/rp/rp00244,160
-GTC Wong,"Wong, Gordon Tin Chun",https://hub.hku.hk/cris/rp/rp00523,160
-SSC Wong,"Wong, Sau Ching Stanley",https://hub.hku.hk/cris/rp/rp01789,160
-SS Wong,"Wong, Sau Ching Stanley",https://hub.hku.hk/cris/rp/rp01789,160
-DMH Lam,"Lam, Shuk Wan",https://hub.hku.hk/cris/rp/rp01837,120
-JA Liu,"Liu, Aijia Jessica",https://hub.hku.hk/cris/rp/rp02546,131
-M Cheung,"Cheung, Chi Wai",https://hub.hku.hk/cris/rp/rp00244,128
-J Liu,"Liu, Aijia Jessica",https://hub.hku.hk/cris/rp/rp02546,131
-WF Yu,"Lai, Wing Yee Winnie",https://hub.hku.hk/cris/rp/rp02937,89
-P Cao,"Cao, Peng",https://hub.hku.hk/cris/rp/rp02474,160
-PL Khong,"Cao, Peng",https://hub.hku.hk/cris/rp/rp02474,95
-MY Ng,"Ng, Ming Yen",https://hub.hku.hk/cris/rp/rp01976,160
-AWM Lee,"Lee, Elaine Yuen Phin",https://hub.hku.hk/cris/rp/rp01456,120
-BHH Lang,"Huang, Jianpan",https://hub.hku.hk/cris/rp/rp03125,87
-CS Wong,"Ng, Ming Yen",https://hub.hku.hk/cris/rp/rp01976,85
-ES Hui,"Lee, Elaine Yuen Phin",https://hub.hku.hk/cris/rp/rp01456,85
-HC Chang,"Huang, Jianpan",https://hub.hku.hk/cris/rp/rp03125,96
-HKF Mak,"Mak, Ka Fung Henry",https://hub.hku.hk/cris/rp/rp00533,132
-JCY Chan,"Huang, Jianpan",https://hub.hku.hk/cris/rp/rp03125,122
-KK Lau,"Bae, Kyongtae Tyler",https://hub.hku.hk/cris/rp/rp02953,105
-KT Bae,"Bae, Kyongtae Tyler",https://hub.hku.hk/cris/rp/rp02953,160
-KWH Chiu,"Chiu, Wan Hang Keith",https://hub.hku.hk/cris/rp/rp02074,133
-M Law,"Ng, Ming Yen",https://hub.hku.hk/cris/rp/rp01976,89
-MM Bornstein,"Ng, Ming Yen",https://hub.hku.hk/cris/rp/rp01976,85
-MP Anthony,"Ng, Ming Yen",https://hub.hku.hk/cris/rp/rp01976,91
-NJ Gong,"Ng, Ming Yen",https://hub.hku.hk/cris/rp/rp01976,85
-V Lai,"Ai, Qi Yong Hemis",https://hub.hku.hk/cris/rp/rp03444,92
-WH Ma,"Chiu, Wan Hang Keith",https://hub.hku.hk/cris/rp/rp02074,95
-WHK Chiu,"Chiu, Wan Hang Keith",https://hub.hku.hk/cris/rp/rp02074,160
-Y Li,"Ai, Qi Yong Hemis",https://hub.hku.hk/cris/rp/rp03444,92
-YL Edward Chu,"Cheung, Yi Wah Eva",https://hub.hku.hk/cris/rp/rp03389,95
-YL Li,"Ai, Qi Yong Hemis",https://hub.hku.hk/cris/rp/rp03444,92
-EYP Lee,"Lee, Elaine Yuen Phin",https://hub.hku.hk/cris/rp/rp01456,160
-ACK Cheung,"Cheung, Chi Kin Arthur",https://hub.hku.hk/cris/rp/rp02283,135
-RPK Lam,"Lam, Pui Kin",https://hub.hku.hk/cris/rp/rp02015,132
-TH Rainer,"Rainer, Timothy Hudson",https://hub.hku.hk/cris/rp/rp02754,160
-CKH Wong,"Woo, Chiu Yuen Jason",https://hub.hku.hk/cris/rp/rp03431,118
-LP Leung,"Cheung, Chi Kin Arthur",https://hub.hku.hk/cris/rp/rp02283,92
-CS Chim,"Chan, Chiu Wai Shirley",https://hub.hku.hk/cris/rp/rp02942,112
-CL Cheung,"Cheung, Bernard Man Yung",https://hub.hku.hk/cris/rp/rp01321,128
-KH Yiu,"Yiu, Kai Hang",https://hub.hku.hk/cris/rp/rp01490,160
-MSM Ip,"Ip, Mary Sau Man",https://hub.hku.hk/cris/rp/rp00347,160
-TC Chan,"Chan, Chiu Wai Shirley",https://hub.hku.hk/cris/rp/rp02942,132
-BMY Cheung,"Cheung, Bernard Man Yung",https://hub.hku.hk/cris/rp/rp01321,160
-MF Yuen,"Yuen, Richard Man Fung",https://hub.hku.hk/cris/rp/rp00479,133
-CP Lau,"Lai, Ching Lung",https://hub.hku.hk/cris/rp/rp00314,125
-W K Leung,"Leung, Anskar Yu Hung",https://hub.hku.hk/cris/rp/rp00265,115
-J C M Ho,"Ho, James Chung Man",https://hub.hku.hk/cris/rp/rp00258,127
-SCW Tang,"Tang, Sydney Chi Wai",https://hub.hku.hk/cris/rp/rp00480,160
-Y F Shea,"Chan, Yap Hang",https://hub.hku.hk/cris/rp/rp01313,102
-HF Tse,"Tse, Hung Fat",https://hub.hku.hk/cris/rp/rp00428,160
-E Tse,"Tse, Hung Fat",https://hub.hku.hk/cris/rp/rp00428,120
-YF Shea,"Chan, Yap Hang",https://hub.hku.hk/cris/rp/rp01313,112
-TM Chan,"Chan, Daniel Tak Mao",https://hub.hku.hk/cris/rp/rp00394,133
-JL Gao,"Ho, James Chung Man",https://hub.hku.hk/cris/rp/rp00258,112
-AWC Kung,"Leung, Anskar Yu Hung",https://hub.hku.hk/cris/rp/rp00265,122
-KCB Tan,"Tan, Kathryn Choon Beng",https://hub.hku.hk/cris/rp/rp00402,160
-JCM Ho,"Ho, James Chung Man",https://hub.hku.hk/cris/rp/rp00258,160
-CW Siu,"Lai, Ching Lung",https://hub.hku.hk/cris/rp/rp00314,105
-KH Chan,"Chan, Koon Ho",https://hub.hku.hk/cris/rp/rp00537,160
-B M Y Cheung,"Cheung, Bernard Man Yung",https://hub.hku.hk/cris/rp/rp01321,140
-GR Li,"Li, Xue",https://hub.hku.hk/cris/rp/rp02531,115
-WK Leung,"Leung, Anskar Yu Hung",https://hub.hku.hk/cris/rp/rp00265,126
-T Yau,"Lui, Tak Wai David",https://hub.hku.hk/cris/rp/rp02803,105
-DCL Lam,"Lam, Chi Leung David",https://hub.hku.hk/cris/rp/rp01345,132
-T M Chan,"Chan, Daniel Tak Mao",https://hub.hku.hk/cris/rp/rp00394,128
-JCK Leung,"Leung, Anskar Yu Hung",https://hub.hku.hk/cris/rp/rp00265,126
-K H Chan,"Chan, Koon Ho",https://hub.hku.hk/cris/rp/rp00537,146
-AYH Leung,"Leung, Anskar Yu Hung",https://hub.hku.hk/cris/rp/rp00265,160
-D C W Siu,"Chan, Daniel Tak Mao",https://hub.hku.hk/cris/rp/rp00394,85
-LW Chu,"Lee, Chi Ho Paul",https://hub.hku.hk/cris/rp/rp02043,98
-BM Cheung,"Cheung, Bernard Man Yung",https://hub.hku.hk/cris/rp/rp01321,160
-JSK Kwan,"Fung, James Yan Yue",https://hub.hku.hk/cris/rp/rp00518,95
-S Yung,"Yung, Susan Sou Ying",https://hub.hku.hk/cris/rp/rp00455,160
-YHL Anskar,"Chan, Yap Hang",https://hub.hku.hk/cris/rp/rp01313,107
-MY Mok,"Ma, Mingyao Becky",https://hub.hku.hk/cris/rp/rp03443,112
-GCW Chan,"Chan, Chiu Wai Shirley",https://hub.hku.hk/cris/rp/rp02942,133
-SC Chor,"Ho, Shu Leong",https://hub.hku.hk/cris/rp/rp00240,125
-PWL Ho,"Ho, James Chung Man",https://hub.hku.hk/cris/rp/rp00258,115
-DKH Wong,"Wong, Ka Ho",https://hub.hku.hk/cris/rp/rp00492,133
-MMY Mok,"Ma, Mingyao Becky",https://hub.hku.hk/cris/rp/rp03443,112
-MF Lam,"Lam, Chi Leung David",https://hub.hku.hk/cris/rp/rp01345,120
-A Xu,"Xu, Aimin",https://hub.hku.hk/cris/rp/rp00485,160
-DYH Yap,"Yap, Yat Hin Desmond",https://hub.hku.hk/cris/rp/rp01607,132
-YL Kwong,"Kwong, Yok Lam",https://hub.hku.hk/cris/rp/rp00358,160
-CL Lai,"Lai, Ching Lung",https://hub.hku.hk/cris/rp/rp00314,160
-P Pai,"Hai, Siu Han Jo Jo",https://hub.hku.hk/cris/rp/rp02047,85
-K Lam,"Lam, Karen Siu Ling",https://hub.hku.hk/cris/rp/rp00343,160
-HY Chung,"Cheung, Yu Yan",https://hub.hku.hk/cris/rp/rp02243,113
-PH Li,"Li, Xue",https://hub.hku.hk/cris/rp/rp02531,115
-PH Chan,"Chan, Koon Ho",https://hub.hku.hk/cris/rp/rp00537,126
-WS Chow,"Ho, Shu Leong",https://hub.hku.hk/cris/rp/rp00240,98
-CS Lau,"Lai, Ching Lung",https://hub.hku.hk/cris/rp/rp00314,125
-CR Shekkwan,"Chan, Chiu Wai Shirley",https://hub.hku.hk/cris/rp/rp02942,107
-KC Tan,"Tan, Kathryn Choon Beng",https://hub.hku.hk/cris/rp/rp00402,160
-Q Lian,"Liao, Songyan",https://hub.hku.hk/cris/rp/rp02244,92
-JKY Lam,"Lam, Karen Siu Ling",https://hub.hku.hk/cris/rp/rp00343,131
-JCW Mak,"Mak, Lung Yi",https://hub.hku.hk/cris/rp/rp02668,120
-HHL Chan,"Chan, Koon Ho",https://hub.hku.hk/cris/rp/rp00537,132
-JYY Fung,"Fung, James Yan Yue",https://hub.hku.hk/cris/rp/rp00518,160
-K Tan,"Tan, Kathryn Choon Beng",https://hub.hku.hk/cris/rp/rp00402,160
-JJ Hai,"Hai, Siu Han Jo Jo",https://hub.hku.hk/cris/rp/rp02047,126
-RTF Cheung,"Cheung, Raymond Tak Fai",https://hub.hku.hk/cris/rp/rp00434,160
-JSR Duque,"Yuen, Jacqueline Kwan Yuk",https://hub.hku.hk/cris/rp/rp02510,107
-MMS Lui,"Lui, Ka Luen",https://hub.hku.hk/cris/rp/rp03425,120
-WC Kwok,"Kwok, Wang Chun",https://hub.hku.hk/cris/rp/rp02966,160
-JK Yuen,"Yuen, Jacqueline Kwan Yuk",https://hub.hku.hk/cris/rp/rp02510,160
-CCF Tam,"Lam, Chi Leung David",https://hub.hku.hk/cris/rp/rp01345,125
-ACO Tsang,"Tang, Sydney Chi Wai",https://hub.hku.hk/cris/rp/rp00480,105
-Q Feng,"Fung, James Yan Yue",https://hub.hku.hk/cris/rp/rp00518,92
-YC Woo,"Kwong, Yok Lam",https://hub.hku.hk/cris/rp/rp00358,112
-CYY Cheung,"Cheung, Yu Yan",https://hub.hku.hk/cris/rp/rp02243,135
-KPF Chan,"Chan, Koon Ho",https://hub.hku.hk/cris/rp/rp00537,160
-TT Cheung,"Cheung, Raymond Tak Fai",https://hub.hku.hk/cris/rp/rp00434,134
-YQ Song,"Kwong, Yok Lam",https://hub.hku.hk/cris/rp/rp00358,122
-SKP Lau,"Lau, Gary Kui Kai",https://hub.hku.hk/cris/rp/rp01499,123
-S Law,"Liao, Songyan",https://hub.hku.hk/cris/rp/rp02244,118
-KW Chan,"Chan, Koon Ho",https://hub.hku.hk/cris/rp/rp00537,160
-SY Liao,"Liao, Songyan",https://hub.hku.hk/cris/rp/rp02244,160
-KY Yuen,"Yuen, Jacqueline Kwan Yuk",https://hub.hku.hk/cris/rp/rp02510,133
-J Wu,"Fung, James Yan Yue",https://hub.hku.hk/cris/rp/rp00518,105
-C Li,"Lai, Ching Lung",https://hub.hku.hk/cris/rp/rp00314,134
-JSL Wong,"Wong, Chun Ka",https://hub.hku.hk/cris/rp/rp03079,123
-CH Lee,"Lee, Chi Ho Paul",https://hub.hku.hk/cris/rp/rp02043,160
-IFN Hung,"Cheung, Bernard Man Yung",https://hub.hku.hk/cris/rp/rp01321,96
-VSF Chan,"Chan, Sau Fong",https://hub.hku.hk/cris/rp/rp01459,133
-X Li,"Li, Xue",https://hub.hku.hk/cris/rp/rp02531,160
-J Chiu,"Ho, James Chung Man",https://hub.hku.hk/cris/rp/rp00258,105
-RSK Chang,"Cheung, Raymond Tak Fai",https://hub.hku.hk/cris/rp/rp00434,125
-JW Chiu,"Ho, James Chung Man",https://hub.hku.hk/cris/rp/rp00258,105
-MA Esteban,"Ma, Mingyao Becky",https://hub.hku.hk/cris/rp/rp03443,91
-VT Wong,"Wong, Chun Ka",https://hub.hku.hk/cris/rp/rp03079,123
-JD Huang,"Fung, James Yan Yue",https://hub.hku.hk/cris/rp/rp00518,122
-G Tse,"Tse, Hung Fat",https://hub.hku.hk/cris/rp/rp00428,120
-DTW Lui,"Lui, Tak Wai David",https://hub.hku.hk/cris/rp/rp02803,132
-S Yan,"Chan, Sau Fong",https://hub.hku.hk/cris/rp/rp01459,118
-GS Ling,"Lau, Gary Kui Kai",https://hub.hku.hk/cris/rp/rp01499,100
-K Yiu,"Yiu, Kai Hang",https://hub.hku.hk/cris/rp/rp01490,160
-PY Ng,"Ng, Kwong Man",https://hub.hku.hk/cris/rp/rp01670,115
-TCC Tam,"Lam, Chi Leung David",https://hub.hku.hk/cris/rp/rp01345,98
-KM Chow,"Chan, Koon Ho",https://hub.hku.hk/cris/rp/rp00537,112
-KS Cheung,"Cheung, Ka Shing Michael",https://hub.hku.hk/cris/rp/rp02532,160
-AYM Wang,"Wang, Baile",https://hub.hku.hk/cris/rp/rp02797,123
-EW Chan,"Chan, Chiu Wai Shirley",https://hub.hku.hk/cris/rp/rp02942,126
-PL Ho,"Ho, Pak Leung",https://hub.hku.hk/cris/rp/rp00406,160
-PCY Woo,"Ho, Pak Leung",https://hub.hku.hk/cris/rp/rp00406,112
-S Sridhar,"Sridhar, Siddharth",https://hub.hku.hk/cris/rp/rp02249,160
-KH Kok,"Chow, Kin Hung",https://hub.hku.hk/cris/rp/rp00370,107
-W C Yam,"Chow, Wang Ngai",https://hub.hku.hk/cris/rp/rp02493,91
-Z Chen,"Chen, Zhiwei",https://hub.hku.hk/cris/rp/rp00243,160
-MY Zhang,"Zhang, Jinxia",https://hub.hku.hk/cris/rp/rp00413,126
-PY Woo,"Ho, Pak Leung",https://hub.hku.hk/cris/rp/rp00406,112
-BJ Zheng,"Zhang, Jinxia",https://hub.hku.hk/cris/rp/rp00413,105
-JFW Chan,"Chan, Jasper Fuk Woo",https://hub.hku.hk/cris/rp/rp01736,160
-L Liu,"Li, Cun",https://hub.hku.hk/cris/rp/rp02783,92
-H Chen,"Chen, Honglin",https://hub.hku.hk/cris/rp/rp00383,160
-DLL Hung,"Yeung, Man Lung",https://hub.hku.hk/cris/rp/rp01402,92
-J Zhou,"Zhou, Jie",https://hub.hku.hk/cris/rp/rp01412,160
-SSY Wong,"Yuan, Shuofeng",https://hub.hku.hk/cris/rp/rp02640,95
-KKW To,"Chow, Kin Hung",https://hub.hku.hk/cris/rp/rp00370,105
-JHK Chen,"Chen, Honglin",https://hub.hku.hk/cris/rp/rp00383,132
-H Sun,"Shuai, Huiping Vivian",https://hub.hku.hk/cris/rp/rp02964,112
-VCC Cheng,"Chen, Honglin",https://hub.hku.hk/cris/rp/rp00383,102
-H Chu,"Chu, Hin",https://hub.hku.hk/cris/rp/rp02125,160
-P Gao,"Ho, Pak Leung",https://hub.hku.hk/cris/rp/rp00406,112
-RYT Kao,"Zhou, Runhong",https://hub.hku.hk/cris/rp/rp03016,100
-Z Tan,"Tan, Zhiwu",https://hub.hku.hk/cris/rp/rp02817,160
-K Man,"Chan, Kwok Hung",https://hub.hku.hk/cris/rp/rp01921,118
-H Zhao,"Zhao, Hanjun",https://hub.hku.hk/cris/rp/rp02653,160
-R Zhou,"Zhou, Runhong",https://hub.hku.hk/cris/rp/rp03016,160
-AN Cheung,"Cheung, Annie Nga Yin",https://hub.hku.hk/cris/rp/rp00542,160
-ANY Cheung,"Cheung, Annie Nga Yin",https://hub.hku.hk/cris/rp/rp00542,160
-AOK Chan,"Cheung, Annie Nga Yin",https://hub.hku.hk/cris/rp/rp00542,116
-CC So,"So, Chi Chiu Jason",https://hub.hku.hk/cris/rp/rp00391,160
-CCL Wong,"Wong, Carmen Chak Lui",https://hub.hku.hk/cris/rp/rp01602,160
-CM Wong,"Wong, Carmen Chak Lui",https://hub.hku.hk/cris/rp/rp01602,160
-CW Lam,"Lam, Ching Wan",https://hub.hku.hk/cris/rp/rp00260,160
-DWH Ho,"Ho, Daniel Wai Hung",https://hub.hku.hk/cris/rp/rp02285,160
-EYL Au,"Lu, Liwei",https://hub.hku.hk/cris/rp/rp00477,85
-GSW Chan,"Tang, Hin Ning Alexander",https://hub.hku.hk/cris/rp/rp02468,92
-HHN Yan,"Yan, Helen Hoi Ning",https://hub.hku.hk/cris/rp/rp01994,160
-SY Leung,"Yeung, Chun Fai Maximus",https://hub.hku.hk/cris/rp/rp02989,96
-IOL Ng,"Tang, Hin Ning Alexander",https://hub.hku.hk/cris/rp/rp02468,85
-J Kwok,"Li, Jing Xi Joshua",https://hub.hku.hk/cris/rp/rp03303,85
-JCC Lai,"Li, Jing Xi Joshua",https://hub.hku.hk/cris/rp/rp03303,134
-JSY Kwok,"Li, Jing Xi Joshua",https://hub.hku.hk/cris/rp/rp03303,85
-JWH Wong,"Wong, Carmen Chak Lui",https://hub.hku.hk/cris/rp/rp01602,123
-JWP Yam,"Yam, Judy Wai Ping",https://hub.hku.hk/cris/rp/rp00468,160
-L Lu,"Lu, Liwei",https://hub.hku.hk/cris/rp/rp00477,160
-X Lin,"Li, Jing Xi Joshua",https://hub.hku.hk/cris/rp/rp03303,105
-LC Chan,"Lo, Cheuk Lam Regina",https://hub.hku.hk/cris/rp/rp01359,85
-LK Chan,"Lo, Cheuk Lam Regina",https://hub.hku.hk/cris/rp/rp01359,85
-MP Wong,"Wong, Chun Ming",https://hub.hku.hk/cris/rp/rp00231,132
-OGW Wong,"Wong, Carmen Chak Lui",https://hub.hku.hk/cris/rp/rp01602,123
-RC Lo,"Lo, Cheuk Lam Regina",https://hub.hku.hk/cris/rp/rp01359,129
-RCL Lo,"Lo, Cheuk Lam Regina",https://hub.hku.hk/cris/rp/rp01359,131
-TKW Lee,"Lee, Kin Wah",https://hub.hku.hk/cris/rp/rp00447,132
-US Khoo,"Khoo, Ui Soon",https://hub.hku.hk/cris/rp/rp00362,160
-Y Xu,"Tsui, Yu Man",https://hub.hku.hk/cris/rp/rp02940,105
-BJ Cowling,"Lau, Bik San Clara",https://hub.hku.hk/cris/rp/rp03300,88
-SHS Chan,"Chan, Esther Wai Yin",https://hub.hku.hk/cris/rp/rp01587,123
-BH Lang,"Lau, Bik San Clara",https://hub.hku.hk/cris/rp/rp03300,118
-GPH Leung,"Leung, George Pak Heng",https://hub.hku.hk/cris/rp/rp00234,160
-J Li,"Blais, Joseph Edgar",https://hub.hku.hk/cris/rp/rp03274,118
-Y Wang,"Wang, Yu",https://hub.hku.hk/cris/rp/rp00239,160
-JKW Lam,"Lam, Jenny Ka Wing",https://hub.hku.hk/cris/rp/rp01346,160
-KKC Man,"Al-Jamal, Khuloud Taysir Yousef",https://hub.hku.hk/cris/rp/rp03378,98
-EWY Chan,"Chan, Esther Wai Yin",https://hub.hku.hk/cris/rp/rp01587,160
-FTT Lai,"Lai, Tsz Tsun Francisco",https://hub.hku.hk/cris/rp/rp02802,132
-P lp,"Kwok, Philip Chi Lip",https://hub.hku.hk/cris/rp/rp01540,85
-JE Blais,"Blais, Joseph Edgar",https://hub.hku.hk/cris/rp/rp03274,160
-MPS Lam,"Lam, Jenny Ka Wing",https://hub.hku.hk/cris/rp/rp01346,120
-WCY Lau,"Lau, Bik San Clara",https://hub.hku.hk/cris/rp/rp03300,120
-W Wang,"Wang, Weiping",https://hub.hku.hk/cris/rp/rp02227,160
-AKK Chung,"Chung, Kar Kin Albert",https://hub.hku.hk/cris/rp/rp02341,134
-CLM Hui,"Hui, Christy Lai Ming",https://hub.hku.hk/cris/rp/rp01993,160
-C LaiMing Hui,"Hui, Christy Lai Ming",https://hub.hku.hk/cris/rp/rp01993,116
-WC Chang,"Chang, Wing Chung",https://hub.hku.hk/cris/rp/rp01465,160
-CPW Cheng,"Cheng, Pak Wing Calvin",https://hub.hku.hk/cris/rp/rp02333,134
-KF Chung,"Chung, Ka Fai",https://hub.hku.hk/cris/rp/rp00377,160
-WC Chan,"Chan, Wai Chi",https://hub.hku.hk/cris/rp/rp01687,160
-SKW Chan,"Chan, Kit Wa",https://hub.hku.hk/cris/rp/rp00539,133
-KWS Chan,"Chan, Kit Wa",https://hub.hku.hk/cris/rp/rp00539,160
-SSY Lui,"Lui, Sai Yu Simon",https://hub.hku.hk/cris/rp/rp02747,160
-PC Sham,"Sham, Pak Chung",https://hub.hku.hk/cris/rp/rp00459,160
-EHM Lee,"Lee, Ho Ming Edwin",https://hub.hku.hk/cris/rp/rp01575,132
-A Chan,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310,160
-A Kwong,"Kwong, Ava",https://hub.hku.hk/cris/rp/rp01734,160
-AC Chan,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310,160
-ACH Fung,"Fung, Chi Heng",https://hub.hku.hk/cris/rp/rp03278,133
-ACW Ho,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310,112
-ACY Chan,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310,160
-ADL Sihoe,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310,91
-AHK Cheung,"Cheung, Ho Hung",https://hub.hku.hk/cris/rp/rp03237,134
-BLY Cheuk,"Cheuk, Lai Yee Bernice",https://hub.hku.hk/cris/rp/rp01671,134
-C Lo,"Lo, Chung Mau",https://hub.hku.hk/cris/rp/rp00412,160
-CC Foo,"Foo, Chi Chung",https://hub.hku.hk/cris/rp/rp01899,160
-CH Fung,"Fung, Chi Heng",https://hub.hku.hk/cris/rp/rp03278,160
-CM Lo,"Lo, Chung Mau",https://hub.hku.hk/cris/rp/rp00412,160
-CSM Tang,"Fung, Chi Heng",https://hub.hku.hk/cris/rp/rp03278,112
-CT Lau,"Lui, Chi Hang",https://hub.hku.hk/cris/rp/rp00363,125
-CX Wu,"Lui, Chi Hang",https://hub.hku.hk/cris/rp/rp00363,112
-CYT Chan,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310,133
-E SauWai Ngan,"Ngan, Elly Sau Wai",https://hub.hku.hk/cris/rp/rp00422,123
-ESW Ngan,"Ngan, Elly Sau Wai",https://hub.hku.hk/cris/rp/rp00422,160
-F Yeung,"Cheung, Ho Hung",https://hub.hku.hk/cris/rp/rp03237,92
-FCL Chow,"Chok, Kenneth Siu Ho",https://hub.hku.hk/cris/rp/rp02110,92
-GKK Leung,"Cheung, Ho Hung",https://hub.hku.hk/cris/rp/rp03237,92
-HL Li,"Li, Hailei",https://hub.hku.hk/cris/rp/rp03320,160
-HL Liu,"Li, Hailei",https://hub.hku.hk/cris/rp/rp03320,134
-IHY Chan,"Chan, Yiu Che",https://hub.hku.hk/cris/rp/rp00530,126
-J Fung,"Fung, Chi Heng",https://hub.hku.hk/cris/rp/rp03278,123
-JCK Chung,"Cheung, Ho Hung",https://hub.hku.hk/cris/rp/rp03237,105
-JKM Fan,"Fan, Sheung Tat",https://hub.hku.hk/cris/rp/rp00355,120
-JMY Ko,"Liu, Jiang",https://hub.hku.hk/cris/rp/rp03290,89
-JS Tsang,"Lang, Brian Hung Hin",https://hub.hku.hk/cris/rp/rp01828,87
-JWC Ho,"Liu, Jiang",https://hub.hku.hk/cris/rp/rp03290,89
-JYW Chan,"Chan, Yiu Che",https://hub.hku.hk/cris/rp/rp00530,132
-K L Ho,"Chok, Kenneth Siu Ho",https://hub.hku.hk/cris/rp/rp02110,112
-KE Lee,"Au, Kin Kwok Dennis",https://hub.hku.hk/cris/rp/rp00385,89
-KK Ng,"Ng, Kevin Tak Pan",https://hub.hku.hk/cris/rp/rp01720,160
-KK Wong,"Wong, Kenneth Kak Yuen",https://hub.hku.hk/cris/rp/rp01392,160
-KKC Ng,"Ng, Kevin Tak Pan",https://hub.hku.hk/cris/rp/rp01720,160
-KKY Wong,"Wong, Kenneth Kak Yuen",https://hub.hku.hk/cris/rp/rp01392,160
-KL Ho,"Chok, Kenneth Siu Ho",https://hub.hku.hk/cris/rp/rp02110,125
-KM Chu,"Chu, Kent Man",https://hub.hku.hk/cris/rp/rp00435,160
-KP Wong,"Wong, Kenneth Kak Yuen",https://hub.hku.hk/cris/rp/rp01392,160
-KS Chok,"Chok, Kenneth Siu Ho",https://hub.hku.hk/cris/rp/rp02110,160
-KS Yeung,"Ng, Kevin Tak Pan",https://hub.hku.hk/cris/rp/rp01720,118
-KSH Chok,"Chok, Kenneth Siu Ho",https://hub.hku.hk/cris/rp/rp02110,160
-KTP Ng,"Ng, Kevin Tak Pan",https://hub.hku.hk/cris/rp/rp01720,160
-L Ng,"Ng, Lui",https://hub.hku.hk/cris/rp/rp02207,160
-WL Law,"Law, Simon Ying Kit",https://hub.hku.hk/cris/rp/rp00437,120
-LF Li,"Li, Hailei",https://hub.hku.hk/cris/rp/rp03320,115
-M Co,"Lo, Chung Mau",https://hub.hku.hk/cris/rp/rp00412,92
-M H Wong,"Wong, Yu Hong Ian",https://hub.hku.hk/cris/rp/rp02293,120
-M K Yiu,"Fung, Man Him Matrix",https://hub.hku.hk/cris/rp/rp03255,91
-MK Yiu,"Fung, Man Him Matrix",https://hub.hku.hk/cris/rp/rp03255,100
-ML Lung,"Fung, Man Him Matrix",https://hub.hku.hk/cris/rp/rp03255,128
-NP Lee,"Ng, Lui",https://hub.hku.hk/cris/rp/rp02207,92
-OSH Lo,"Lo, Chung Mau",https://hub.hku.hk/cris/rp/rp00412,115
-PHY Chung,"Chung Ho Yu, Patrick",https://hub.hku.hk/cris/rp/rp02002,115
-PKH Tam,"Lam, Pei Wayne",https://hub.hku.hk/cris/rp/rp02305,125
-R Na,"Na, Yung",https://hub.hku.hk/cris/rp/rp02959,115
-JHL Tsu,"Liu, Jiang",https://hub.hku.hk/cris/rp/rp03290,105
-R Pang,"Lang, Brian Hung Hin",https://hub.hku.hk/cris/rp/rp01828,92
-RCL Chan,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310,126
-RK Tsang,"Tong, King Hung Daniel",https://hub.hku.hk/cris/rp/rp02281,96
-RKY Tsang,"Tong, King Hung Daniel",https://hub.hku.hk/cris/rp/rp02281,96
-RWC Pang,"Lang, Brian Hung Hin",https://hub.hku.hk/cris/rp/rp01828,92
-S C Chan,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310,120
-S T Fan,"Fan, Sheung Tat",https://hub.hku.hk/cris/rp/rp00355,143
-SC Chan,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310,126
-SSY Pang,"Fan, Sheung Tat",https://hub.hku.hk/cris/rp/rp00355,118
-ST Cheung,"Cheng, Stephen Wing Keung",https://hub.hku.hk/cris/rp/rp00374,138
-ST Fan,"Fan, Sheung Tat",https://hub.hku.hk/cris/rp/rp00355,160
-SWK Cheng,"Cheng, Stephen Wing Keung",https://hub.hku.hk/cris/rp/rp00374,160
-SYK Law,"Law, Simon Ying Kit",https://hub.hku.hk/cris/rp/rp00437,160
-T T Cheung,"Cheung, Tan To",https://hub.hku.hk/cris/rp/rp02129,149
-TCL Wong,"Wong, Cho Lam Tiffany",https://hub.hku.hk/cris/rp/rp01679,133
-TKD SUEN,"Cheung, Tan To",https://hub.hku.hk/cris/rp/rp02129,102
-TS Wong,"Wong, Cho Lam Tiffany",https://hub.hku.hk/cris/rp/rp01679,126
-TTT Cheung,"Cheung, Tan To",https://hub.hku.hk/cris/rp/rp02129,160
-VCH Lui,"Lui, Chi Hang",https://hub.hku.hk/cris/rp/rp00363,132
-VL Chow,"Shin, Vivian Yvonne",https://hub.hku.hk/cris/rp/rp02000,95
-VLY Chow,"Shin, Vivian Yvonne",https://hub.hku.hk/cris/rp/rp02000,95
-VY Shin,"Shin, Vivian Yvonne",https://hub.hku.hk/cris/rp/rp02000,160
-W Gao,"Ngan, Elly Sau Wai",https://hub.hku.hk/cris/rp/rp00422,87
-W Lam,"Lam, Pei Wayne",https://hub.hku.hk/cris/rp/rp02305,131
-WH She,"Cheng, Stephen Wing Keung",https://hub.hku.hk/cris/rp/rp00374,87
-WK Ma,"Man, Kwan",https://hub.hku.hk/cris/rp/rp00417,105
-WWC Cheng,"Cheng, Stephen Wing Keung",https://hub.hku.hk/cris/rp/rp00374,133
-XB Cheng,"Cheng, Stephen Wing Keung",https://hub.hku.hk/cris/rp/rp00374,126
-XQ Wang,"Lang, Brian Hung Hin",https://hub.hku.hk/cris/rp/rp01828,92
-Y C Chan,"Chan, Yiu Che",https://hub.hku.hk/cris/rp/rp00530,146
-Y Chan,"Chan, Yiu Che",https://hub.hku.hk/cris/rp/rp00530,160
-Y Chen,"Chen, Yan",https://hub.hku.hk/cris/rp/rp01318,160
-Y Chung,"Chan, Yiu Che",https://hub.hku.hk/cris/rp/rp00530,122
-Y Law,"Law, Simon Ying Kit",https://hub.hku.hk/cris/rp/rp00437,131
-YC Chan,"Chan, Yiu Che",https://hub.hku.hk/cris/rp/rp00530,160
-Z Zhu,"Chu, Kent Man",https://hub.hku.hk/cris/rp/rp00435,85
-ZHJ Li,"Li, Hailei",https://hub.hku.hk/cris/rp/rp03320,129
-SK Chung,"Chung, Yik Sham Clive",https://hub.hku.hk/cris/rp/rp02672,133
-SW Tsao,"Ti, Shih Chieh",https://hub.hku.hk/cris/rp/rp02617,105
-D Chan,"Chan, Chi Ping",https://hub.hku.hk/cris/rp/rp02031,123
-ALM Cheung,"Cheung, Annie",https://hub.hku.hk/cris/rp/rp00332,160
-S Ma,"Wang, Shoutang",https://hub.hku.hk/cris/rp/rp03201,105
-RCC Chang,"Chang, Raymond Chuen Chung",https://hub.hku.hk/cris/rp/rp00470,160
-YS Chan,"Chan, Ying Shing",https://hub.hku.hk/cris/rp/rp00318,160
-RK Ng,"Chang, Raymond Chuen Chung",https://hub.hku.hk/cris/rp/rp00470,118
-KM Yao,"Yao, Kwok Ming",https://hub.hku.hk/cris/rp/rp00344,160
-CH Yu,"Yu, Cheng-Han",https://hub.hku.hk/cris/rp/rp01930,160
-CP Chan,"Chan, Chi Ping",https://hub.hku.hk/cris/rp/rp02031,160
-A Javed,"Javed, Asif",https://hub.hku.hk/cris/rp/rp02386,160
-B Gao,"Wong, Brian Choi Wah",https://hub.hku.hk/cris/rp/rp00369,100
-AC Koon,"Kinghorn, Andrew Brian",https://hub.hku.hk/cris/rp/rp03186,107
-YP Ching,"Chung, Yik Sham Clive",https://hub.hku.hk/cris/rp/rp02672,131
-CM Tsang,"Chan, Chi Ping",https://hub.hku.hk/cris/rp/rp02031,107
-GL Tipoe,"Ling, Guang Sheng Heidi",https://hub.hku.hk/cris/rp/rp02629,91
-SKY Ma,"Wang, Shoutang",https://hub.hku.hk/cris/rp/rp03201,105
-M Tong,"Fung, Man Lung",https://hub.hku.hk/cris/rp/rp00433,112
-ASL Wong,"Wong, Siu Lun",https://hub.hku.hk/cris/rp/rp02139,133
-SH Chan,"Chan, Ying Shing",https://hub.hku.hk/cris/rp/rp00318,132
-Y Feng,"Feng, Yibin",https://hub.hku.hk/cris/rp/rp00466,160
-Y Tong,"Feng, Yibin",https://hub.hku.hk/cris/rp/rp00466,112
-ZJ Zhang,"Zhang, Zhang-Jin",https://hub.hku.hk/cris/rp/rp01297,160
-J Shen,"Shen, Jiangang",https://hub.hku.hk/cris/rp/rp00487,160
-JP Chen,"Chen, Jianping",https://hub.hku.hk/cris/rp/rp01316,160
-L Li,"Li, Lei",https://hub.hku.hk/cris/rp/rp01353,160
-X Xie,"Lin, Xiang",https://hub.hku.hk/cris/rp/rp02623,105
-L Lao,"Li, Lei",https://hub.hku.hk/cris/rp/rp01353,112
-KY Zhang,"Zhang, Zhang-Jin",https://hub.hku.hk/cris/rp/rp01297,126
-KYB Zhang,"Zhang, Zhang-Jin",https://hub.hku.hk/cris/rp/rp01297,126
-N Wang,"Wang, Ning",https://hub.hku.hk/cris/rp/rp02075,160
-CC Lin,"Lin, Chia-Chin",https://hub.hku.hk/cris/rp/rp02265,160
+PI Short Name,Matched Scholar Full Name,Matched Scholar URL
+MG Irwin,"Irwin, Michael Garnet",https://hub.hku.hk/cris/rp/rp00390
+SW Choi,"Choi, Siu Wai",https://hub.hku.hk/cris/rp/rp02552
+CW Cheung,"Cheung, Chi Wai",https://hub.hku.hk/cris/rp/rp00244
+GTC Wong,"Wong, Gordon Tin Chun",https://hub.hku.hk/cris/rp/rp00523
+VM Yuen,,
+SSC Wong,"Wong, Sau Ching Stanley",https://hub.hku.hk/cris/rp/rp01789
+SS Wong,"Wong, Sook San",https://hub.hku.hk/cris/rp/rp02932
+DMH Lam,,
+X Xu,,
+HC Ho,"Ho, Derrick Hung Chak",https://hub.hku.hk/cris/rp/rp02482
+C Webster,,
+JA Liu,"Liu, Aijia Jessica",https://hub.hku.hk/cris/rp/rp02546
+M Cheung,"Cheung, Man Hong Steve",https://hub.hku.hk/cris/rp/rp02253
+H Jiang,,
+J Liu,"Liu, Jiang",https://hub.hku.hk/cris/rp/rp03290
+WF Yu,,
+P Cao,"Cao, Peng",https://hub.hku.hk/cris/rp/rp02474
+PL Khong,"Khong, Pek Lan",https://hub.hku.hk/cris/rp/rp00467
+MY Ng,"Ng, Ming Yen",https://hub.hku.hk/cris/rp/rp01976
+V Vardhanabhuti,Vince Vardhanabhuti,https://hub.hku.hk/cris/rp/rp01900
+ACS Lam,,
+AWM Lee,"Lee, Wing Mui Anne",https://hub.hku.hk/cris/rp/rp02056
+BHH Lang,"Lang, Brian Hung Hin",https://hub.hku.hk/cris/rp/rp01828
+CS Wong,"Wong, Corine Sau Man",https://hub.hku.hk/cris/rp/rp02625
+ES Hui,,
+HC Chang,,
+HKF Mak,"Mak, Ka Fung Henry",https://hub.hku.hk/cris/rp/rp00533
+JCY Chan,"Chan, Chun Yin Johnny",https://hub.hku.hk/cris/rp/rp01737
+KK Lau,"Lau, Gary Kui Kai",https://hub.hku.hk/cris/rp/rp01499
+KT Bae,"Bae, Kyongtae Tyler",https://hub.hku.hk/cris/rp/rp02953
+KWH Chiu,"Chiu, Wan Hang Keith",https://hub.hku.hk/cris/rp/rp02074
+M Law,,
+MM Bornstein,"Bornstein, Michael Marc",https://hub.hku.hk/cris/rp/rp02217
+MP Anthony,,
+NJ Gong,"Gong, Lanqi",https://hub.hku.hk/cris/rp/rp03396
+V Lai,"Lai, Tsz Tsun Francisco",https://hub.hku.hk/cris/rp/rp02802
+WH Ma,"Mak, Tak Wah",https://hub.hku.hk/cris/rp/rp02746
+WHK Chiu,"Chiu, Wan Hang Keith",https://hub.hku.hk/cris/rp/rp02074
+Y Li,"Lai, Yuen Kwan Agnes",https://hub.hku.hk/cris/rp/rp02579
+YL Edward Chu,"Chung, Yik Sham Clive",https://hub.hku.hk/cris/rp/rp02672
+YL Li,"Lai, Yuen Kwan Agnes",https://hub.hku.hk/cris/rp/rp02579
+EYP Lee,"Lee, Elaine Yuen Phin",https://hub.hku.hk/cris/rp/rp01456
+ACK Cheung,"Cheung, Annie",https://hub.hku.hk/cris/rp/rp00332
+AKC Wai,,
+RPK Lam,"Lam, Pui Kin",https://hub.hku.hk/cris/rp/rp02015
+TH Rainer,"Rainer, Timothy Hudson",https://hub.hku.hk/cris/rp/rp02754
+CKH Wong,"Wong, Carlos King Ho",https://hub.hku.hk/cris/rp/rp01931
+RTM Wong,"Wong, Tak Man",https://hub.hku.hk/cris/rp/rp01689
+LP Leung,"Leung, Frankie Ka Li",https://hub.hku.hk/cris/rp/rp00297
+M Fan,"Fan, Sheung Tat",https://hub.hku.hk/cris/rp/rp00355
+YT Wun,"Wu, Yi-Jui Harry",https://hub.hku.hk/cris/rp/rp02071
+CK Wong,"Wong, Carlos King Ho",https://hub.hku.hk/cris/rp/rp01931
+TP Lam,"Lam, Tai Pong",https://hub.hku.hk/cris/rp/rp00386
+CS Fung,"Fung, Chi Heng",https://hub.hku.hk/cris/rp/rp03278
+WWY Yuen,"Yuen, Bun Ho Bonny",https://hub.hku.hk/cris/rp/rp02943
+W Wong,"Wong, William Chi Wai",https://hub.hku.hk/cris/rp/rp01457
+CSC Fung,"Fung, Chi Heng",https://hub.hku.hk/cris/rp/rp03278
+EPH Choi,"Choi, Siu Wai",https://hub.hku.hk/cris/rp/rp02552
+WY Chin,"Chin, Weng Yee",https://hub.hku.hk/cris/rp/rp00290
+WCW Wong,"Wong, William Chi Wai",https://hub.hku.hk/cris/rp/rp01457
+JY Chen,"Chen, Julie Yun",https://hub.hku.hk/cris/rp/rp00526
+EYT Yu,"Yu, Yee Tak Esther",https://hub.hku.hk/cris/rp/rp01693
+CLK Lam,"Lam, Chi Leung David",https://hub.hku.hk/cris/rp/rp01345
+K Kung,"Ng, Kevin Tak Pan",https://hub.hku.hk/cris/rp/rp01720
+EYF Wan,,
+VY Guo,,
+J Chen,"Chen, Jianping",https://hub.hku.hk/cris/rp/rp01316
+Q Zhang,"Zhang, Qingqing",https://hub.hku.hk/cris/rp/rp03375
+F Jiao,,
+CS Cheung Fung,"Fung, Chi Heng",https://hub.hku.hk/cris/rp/rp03278
+JPY Cheung,"Cheung, Jason Pui Yin",https://hub.hku.hk/cris/rp/rp01685
+LE Bedford,,
+ETY Tse,"Tse, Tsui Yee Emily",https://hub.hku.hk/cris/rp/rp02382
+C Lam,"Lam, Chi Leung David",https://hub.hku.hk/cris/rp/rp01345
+BHY Chung,"Chung, Brian Hon Yin",https://hub.hku.hk/cris/rp/rp00473
+KSL Lam,"Lam, Karen Siu Ling",https://hub.hku.hk/cris/rp/rp00343
+WK Seto,"Seto, Wai Kay Walter",https://hub.hku.hk/cris/rp/rp01659
+H Wong,"Wong, Ka Ho",https://hub.hku.hk/cris/rp/rp00492
+ICK Wong,"Wong, Ian Chi Kei",https://hub.hku.hk/cris/rp/rp01480
+CS Chim,"Choi, Cheuk Wai",https://hub.hku.hk/cris/rp/rp02815
+CL Cheung,"Cheung, Ching Lung",https://hub.hku.hk/cris/rp/rp01749
+KH Yiu,"Yiu, Kai Hang",https://hub.hku.hk/cris/rp/rp01490
+MSM Ip,"Ip, Mary Sau Man",https://hub.hku.hk/cris/rp/rp00347
+TC Chan,"Chan, Daniel Tak Mao",https://hub.hku.hk/cris/rp/rp00394
+BMY Cheung,"Cheung, Bernard Man Yung",https://hub.hku.hk/cris/rp/rp01321
+MF Yuen,"Yuen, Richard Man Fung",https://hub.hku.hk/cris/rp/rp00479
+CP Lau,"Lau, Chun Man Lawrence",https://hub.hku.hk/cris/rp/rp03213
+W K Leung,"Leung, Wai Keung",https://hub.hku.hk/cris/rp/rp01479
+J C M Ho,"Ho, James Chung Man",https://hub.hku.hk/cris/rp/rp00258
+SCW Tang,"Tang, Sydney Chi Wai",https://hub.hku.hk/cris/rp/rp00480
+Y F Shea,"Shea, Graham Ka Hon",https://hub.hku.hk/cris/rp/rp01781
+HF Tse,"Tse, Hung Fat",https://hub.hku.hk/cris/rp/rp00428
+E Tse,"Tse, Eric Wai Choi",https://hub.hku.hk/cris/rp/rp00471
+YF Shea,,
+TM Chan,"Chan, Daniel Tak Mao",https://hub.hku.hk/cris/rp/rp00394
+JL Gao,"Ho, James Chung Man",https://hub.hku.hk/cris/rp/rp00258
+AWC Kung,"Ng, Amy Pui Pui",https://hub.hku.hk/cris/rp/rp02763
+KCB Tan,"Tan, Kathryn Choon Beng",https://hub.hku.hk/cris/rp/rp00402
+JCM Ho,"Ho, James Chung Man",https://hub.hku.hk/cris/rp/rp00258
+CW Siu,"Sin, Chun Fung",https://hub.hku.hk/cris/rp/rp02290
+KH Chan,"Chan, Koon Ho",https://hub.hku.hk/cris/rp/rp00537
+B M Y Cheung,"Cheung, Bernard Man Yung",https://hub.hku.hk/cris/rp/rp01321
+GR Li,"Ling, Guang Sheng Heidi",https://hub.hku.hk/cris/rp/rp02629
+WK Leung,"Leung, Wai Keung",https://hub.hku.hk/cris/rp/rp01479
+T Yau,"Yau, Chung Cheung Thomas",https://hub.hku.hk/cris/rp/rp01466
+DCL Lam,"Lam, Chi Leung David",https://hub.hku.hk/cris/rp/rp01345
+T M Chan,"Chan, Daniel Tak Mao",https://hub.hku.hk/cris/rp/rp00394
+JCK Leung,"Leung, Anskar Yu Hung",https://hub.hku.hk/cris/rp/rp00265
+K H Chan,"Chan, Karen Kar Loen",https://hub.hku.hk/cris/rp/rp00499
+AYH Leung,"Leung, Anskar Yu Hung",https://hub.hku.hk/cris/rp/rp00265
+D C W Siu,"Siu, Ka Ka",https://hub.hku.hk/cris/rp/rp03423
+LW Chu,"Chiu, Wan Hang Keith",https://hub.hku.hk/cris/rp/rp02074
+BM Cheung,"Cheung, Bernard Man Yung",https://hub.hku.hk/cris/rp/rp01321
+JSK Kwan,"Kwan, Kenny Yat Hong",https://hub.hku.hk/cris/rp/rp02014
+S Yung,"Yung, Shuk Fei Sofie",https://hub.hku.hk/cris/rp/rp00287
+YHL Anskar,"Chan, Yap Hang",https://hub.hku.hk/cris/rp/rp01313
+MY Mok,"Mok, Ka Pun",https://hub.hku.hk/cris/rp/rp01805
+GCW Chan,"Chan, Chiu Wai Shirley",https://hub.hku.hk/cris/rp/rp02942
+SC Chor,"Choi, Siu Wai",https://hub.hku.hk/cris/rp/rp02552
+PWL Ho,"Ho, Pak Chung",https://hub.hku.hk/cris/rp/rp00325
+DKH Wong,"Wong, Ka Ho",https://hub.hku.hk/cris/rp/rp00492
+MMY Mok,"Mok, Ka Pun",https://hub.hku.hk/cris/rp/rp01805
+MF Lam,"Lam, Suk Fun",https://hub.hku.hk/cris/rp/rp00261
+A Xu,"Xu, Aimin",https://hub.hku.hk/cris/rp/rp00485
+DYH Yap,"Yap, Yat Hin Desmond",https://hub.hku.hk/cris/rp/rp01607
+YL Kwong,"Kwong, Yok Lam",https://hub.hku.hk/cris/rp/rp00358
+CL Lai,"Lai, Ching Lung",https://hub.hku.hk/cris/rp/rp00314
+P Pai,,
+K Lam,"Lam, Ka On",https://hub.hku.hk/cris/rp/rp01501
+HY Chung,"Chung Ho Yu, Patrick",https://hub.hku.hk/cris/rp/rp02002
+PH Li,"Li, Raymond Hang Wun",https://hub.hku.hk/cris/rp/rp01649
+PH Chan,"Chan, Ping Keung",https://hub.hku.hk/cris/rp/rp02911
+WS Chow,"Chow, Wang Ngai",https://hub.hku.hk/cris/rp/rp02493
+CS Lau,"Lau, Wallace Chak Sing",https://hub.hku.hk/cris/rp/rp01348
+CR Shekkwan,,
+KC Tan,"Tan, Kathryn Choon Beng",https://hub.hku.hk/cris/rp/rp00402
+Q Lian,"Liao, Qiuyan",https://hub.hku.hk/cris/rp/rp02100
+JKY Lam,"Lam, Jenny Ka Wing",https://hub.hku.hk/cris/rp/rp01346
+JCW Mak,"Mak, Ivy Lynn",https://hub.hku.hk/cris/rp/rp03323
+HHL Chan,"Chan, Hoi Shan Sophelia",https://hub.hku.hk/cris/rp/rp02210
+JYY Fung,"Fung, James Yan Yue",https://hub.hku.hk/cris/rp/rp00518
+K Tan,"Tan, Kathryn Choon Beng",https://hub.hku.hk/cris/rp/rp00402
+JJ Hai,"Hai, Siu Han Jo Jo",https://hub.hku.hk/cris/rp/rp02047
+RTF Cheung,"Cheung, Raymond Tak Fai",https://hub.hku.hk/cris/rp/rp00434
+JSR Duque,"Sou Da Rosa Duque, Jaime",https://hub.hku.hk/cris/rp/rp02340
+MMS Lui,"Lui, Sai Yu Simon",https://hub.hku.hk/cris/rp/rp02747
+WC Kwok,"Kwok, Wang Chun",https://hub.hku.hk/cris/rp/rp02966
+JK Yuen,"Yuen, Jacqueline Kwan Yuk",https://hub.hku.hk/cris/rp/rp02510
+CCF Tam,"Tam, Siu Chung",https://hub.hku.hk/cris/rp/rp03302
+ACO Tsang,"Tang, Sydney Chi Wai",https://hub.hku.hk/cris/rp/rp00480
+Q Feng,"Feng, Yibin",https://hub.hku.hk/cris/rp/rp00466
+YC Woo,,
+CYY Cheung,"Cheung, Yu Yan",https://hub.hku.hk/cris/rp/rp02243
+KPF Chan,"Chan, Karen Kar Loen",https://hub.hku.hk/cris/rp/rp00499
+TT Cheung,"Cheung, Tan To",https://hub.hku.hk/cris/rp/rp02129
+YQ Song,"Song, You-qiang",https://hub.hku.hk/cris/rp/rp00488
+SKP Lau,"Lau, Wallace Chak Sing",https://hub.hku.hk/cris/rp/rp01348
+S Law,"Law, Simon Ying Kit",https://hub.hku.hk/cris/rp/rp00437
+KW Chan,"Chan, Karen Kar Loen",https://hub.hku.hk/cris/rp/rp00499
+SY Liao,"Liao, Songyan",https://hub.hku.hk/cris/rp/rp02244
+KY Yuen,"Yuen, Kwok Yung",https://hub.hku.hk/cris/rp/rp00366
+J Wu,"Wu, Joseph Tsz Kei",https://hub.hku.hk/cris/rp/rp00517
+C Li,"Li, Cho Wing Bryan",https://hub.hku.hk/cris/rp/rp03420
+JSL Wong,"Wong, Janet Yuen Ha",https://hub.hku.hk/cris/rp/rp01561
+CH Lee,"Lee, Chi Ho Paul",https://hub.hku.hk/cris/rp/rp02043
+IFN Hung,"Hung, Fan Ngai Ivan",https://hub.hku.hk/cris/rp/rp00508
+VSF Chan,"Chan, Sau Fong",https://hub.hku.hk/cris/rp/rp01459
+X Li,"Li, Xin",https://hub.hku.hk/cris/rp/rp02808
+J Chiu,"Chiu, Matthew Kin Liang",https://hub.hku.hk/cris/rp/rp03197
+H Gill,,
+RSK Chang,"Chang, Raymond Chuen Chung",https://hub.hku.hk/cris/rp/rp00470
+JW Chiu,"Chiu, Wan Hang Keith",https://hub.hku.hk/cris/rp/rp02074
+MA Esteban,,
+VT Wong,"Wong, Tak Man",https://hub.hku.hk/cris/rp/rp01689
+JD Huang,"Huang, Jiandong",https://hub.hku.hk/cris/rp/rp00451
+G Tse,"Tse, Eric Wai Choi",https://hub.hku.hk/cris/rp/rp00471
+DTW Lui,"Lui, Chi Hang",https://hub.hku.hk/cris/rp/rp00363
+S Yan,"Yuan, Shuofeng",https://hub.hku.hk/cris/rp/rp02640
+GS Ling,"Ling, Guang Sheng Heidi",https://hub.hku.hk/cris/rp/rp02629
+K Yiu,"Yiu, Kai Hang",https://hub.hku.hk/cris/rp/rp01490
+PY Ng,"Ng, Yee Man Alina",https://hub.hku.hk/cris/rp/rp02611
+TCC Tam,"Tam, Paul Kwong Hang",https://hub.hku.hk/cris/rp/rp00060
+KM Chow,"Chow, Kin Hung",https://hub.hku.hk/cris/rp/rp00370
+KS Cheung,"Cheung, Ka Shing Michael",https://hub.hku.hk/cris/rp/rp02532
+AYM Wang,"Wang, Baile",https://hub.hku.hk/cris/rp/rp02797
+EW Chan,"Chan, Esther Wai Yin",https://hub.hku.hk/cris/rp/rp01587
+PL Ho,"Ho, Pak Leung",https://hub.hku.hk/cris/rp/rp00406
+PCY Woo,"Woo, Chiu Yuen Jason",https://hub.hku.hk/cris/rp/rp03431
+S Sridhar,"Sridhar, Siddharth",https://hub.hku.hk/cris/rp/rp02249
+KH Kok,Raven Kok,https://hub.hku.hk/cris/rp/rp01455
+W C Yam,"Yam, Judy Wai Ping",https://hub.hku.hk/cris/rp/rp00468
+WC Yam,"Yam, Judy Wai Ping",https://hub.hku.hk/cris/rp/rp00468
+Z Chen,"Chen, Zhiwei",https://hub.hku.hk/cris/rp/rp00243
+MY Zhang,"Zhang, Jinxia",https://hub.hku.hk/cris/rp/rp00413
+PY Woo,"Woo, Chiu Yuen Jason",https://hub.hku.hk/cris/rp/rp03431
+BJ Zheng,"Zhang, Jinxia",https://hub.hku.hk/cris/rp/rp00413
+JFW Chan,"Chan, Jasper Fuk Woo",https://hub.hku.hk/cris/rp/rp01736
+L Liu,"Li, Lei",https://hub.hku.hk/cris/rp/rp01353
+H Chen,"Chen, Haiyong",https://hub.hku.hk/cris/rp/rp01923
+DLL Hung,,
+J Zhou,"Zhou, Jiandong",https://hub.hku.hk/cris/rp/rp03266
+SSY Wong,"Wong, Sau Ching Stanley",https://hub.hku.hk/cris/rp/rp01789
+KKW To,"To, Kelvin Kai Wang",https://hub.hku.hk/cris/rp/rp01384
+JHK Chen,"Chen, Jianping",https://hub.hku.hk/cris/rp/rp01316
+H Sun,"Tun, Hein Min",https://hub.hku.hk/cris/rp/rp02389
+VCC Cheng,"Cheung, Vincent Yuk Tong",https://hub.hku.hk/cris/rp/rp01323
+H Chu,"Chu, Hin",https://hub.hku.hk/cris/rp/rp02125
+P Gao,"Cao, Peng",https://hub.hku.hk/cris/rp/rp02474
+RYT Kao,,
+Z Tan,"Tan, Zhiwu",https://hub.hku.hk/cris/rp/rp02817
+K Man,"Man, Kwan",https://hub.hku.hk/cris/rp/rp00417
+H Zhao,"Zhao, Hanjun",https://hub.hku.hk/cris/rp/rp02653
+R Zhou,"Zhou, Runhong",https://hub.hku.hk/cris/rp/rp03016
+ASY Kan,,
+PCN Chiu,"Chiu, Peter Kwong Yuen",https://hub.hku.hk/cris/rp/rp00379
+Ernest Ng,,
+SF Ngu,"Ngu, Siew Fei",https://hub.hku.hk/cris/rp/rp01367
+Mingo Yung,,
+Raymond Li,,
+EHY Ng,"Ng, Ernest Hung Yu",https://hub.hku.hk/cris/rp/rp00426
+HWR Li,"Li, Hailei",https://hub.hku.hk/cris/rp/rp03320
+Anita Kan,,
+Michelle Siu,,
+JKY Ko,"Ko, Josephine Mun Yee",https://hub.hku.hk/cris/rp/rp02011
+K W Cheung,"Cheung, Ka Shing Michael",https://hub.hku.hk/cris/rp/rp02532
+KF Lee,"Lee, Kin Wah",https://hub.hku.hk/cris/rp/rp00447
+KKW Lam,"Lam, Ka On",https://hub.hku.hk/cris/rp/rp01501
+KW Cheung,"Cheung, Ka Wang",https://hub.hku.hk/cris/rp/rp03057
+KY Leung,"Leung, Kai Shun",https://hub.hku.hk/cris/rp/rp02798
+KY Tse,"Tse, Ka Yu",https://hub.hku.hk/cris/rp/rp02391
+PPC Ip,"Ip, Patrick",https://hub.hku.hk/cris/rp/rp01337
+MMH Yung,"Yeung, Man Lung",https://hub.hku.hk/cris/rp/rp01402
+KKL Chan,"Chan, Karen Kar Loen",https://hub.hku.hk/cris/rp/rp00499
+MMY Chu,"Chiu, Matthew Kin Liang",https://hub.hku.hk/cris/rp/rp03197
+MTY Seto,"To, Michael Kai Tsun",https://hub.hku.hk/cris/rp/rp00302
+Vincent Cheung,,
+NWM Shek,,
+PW Hui,"Hui, Pui Yan",https://hub.hku.hk/cris/rp/rp02149
+RHW Li,"Li, Raymond Hang Wun",https://hub.hku.hk/cris/rp/rp01649
+RWS Chan,"Chan, Wai Chi",https://hub.hku.hk/cris/rp/rp01687
+S F Ngu,"Ngu, Siew Fei",https://hub.hku.hk/cris/rp/rp01367
+SSF Yung,"Yung, Shuk Fei Sofie",https://hub.hku.hk/cris/rp/rp00287
+VYT Cheung,"Cheung, Vincent Yuk Tong",https://hub.hku.hk/cris/rp/rp01323
+William Yueng,,
+WSB Yeung,"Yeung, William Shu Biu",https://hub.hku.hk/cris/rp/rp00331
+P Liu,"Liu, Pengtao",https://hub.hku.hk/cris/rp/rp02328
+YL Lee,"Lee, Pamela Pui Wah",https://hub.hku.hk/cris/rp/rp00462
+YK Mok ( Sophia Mok),,
+"Jin Y, Zhang T*",,
+a Yang,,
+W Yang,"Yang, Wanling",https://hub.hku.hk/cris/rp/rp00524
+YF Wang,"Wang, Yu",https://hub.hku.hk/cris/rp/rp00239
+AN Cheung,"Cheung, Annie Nga Yin",https://hub.hku.hk/cris/rp/rp00542
+ANY Cheung,"Cheung, Annie Nga Yin",https://hub.hku.hk/cris/rp/rp00542
+AOK Chan,"Chan, Agnes Sze Wah",https://hub.hku.hk/cris/rp/rp00288
+CC So,"So, Chi Chiu Jason",https://hub.hku.hk/cris/rp/rp00391
+CCL Wong,"Wong, Carmen Chak Lui",https://hub.hku.hk/cris/rp/rp01602
+CM Wong,"Wong, Chun Ming",https://hub.hku.hk/cris/rp/rp00231
+CW Lam,"Lam, Ching Wan",https://hub.hku.hk/cris/rp/rp00260
+DWH Ho,"Ho, Daniel Wai Hung",https://hub.hku.hk/cris/rp/rp02285
+E Chan,"Chan, Esther Wai Yin",https://hub.hku.hk/cris/rp/rp01587
+EYL Au,"Au, Kin Kwok Dennis",https://hub.hku.hk/cris/rp/rp00385
+G S W Chan,"Chan, Godfrey Chi Fung",https://hub.hku.hk/cris/rp/rp00431
+G Srivastava,,
+GSW Chan,"Chan, Godfrey Chi Fung",https://hub.hku.hk/cris/rp/rp00431
+HHN Yan,"Yan, Helen Hoi Ning",https://hub.hku.hk/cris/rp/rp01994
+SY Leung,"Leung, Suet Yi",https://hub.hku.hk/cris/rp/rp00359
+IOL Ng,"Ng, Lui",https://hub.hku.hk/cris/rp/rp02207
+J Kwok,"Ko, Josephine Mun Yee",https://hub.hku.hk/cris/rp/rp02011
+JCC Lai,"Li, Jing Xi Joshua",https://hub.hku.hk/cris/rp/rp03303
+JSY Kwok,"Ko, Josephine Mun Yee",https://hub.hku.hk/cris/rp/rp02011
+JWH Wong,"Wong, Janet Yuen Ha",https://hub.hku.hk/cris/rp/rp01561
+JWP Yam,"Yam, Judy Wai Ping",https://hub.hku.hk/cris/rp/rp00468
+KK Chan,"Chan, Karen Kar Loen",https://hub.hku.hk/cris/rp/rp00499
+L Lu,"Lu, Liwei",https://hub.hku.hk/cris/rp/rp00477
+X Lin,"Lin, Xiang",https://hub.hku.hk/cris/rp/rp02623
+LC Chan,"Chan, Linda",https://hub.hku.hk/cris/rp/rp02650
+LK Chan,"Chan, Linda",https://hub.hku.hk/cris/rp/rp02650
+MP Wong,"Wong, Michael Tak Hing",https://hub.hku.hk/cris/rp/rp02464
+OGW Wong,"Wong, Oi Ling",https://hub.hku.hk/cris/rp/rp01806
+PP Ip,"Ip, Patrick",https://hub.hku.hk/cris/rp/rp01337
+RC Lo,,
+RCL Lo,,
+TKW Lee,"Lee, Wing Mui Anne",https://hub.hku.hk/cris/rp/rp02056
+US Khoo,"Khoo, Ui Soon",https://hub.hku.hk/cris/rp/rp00362
+Y Xu,"Xue, Yan",https://hub.hku.hk/cris/rp/rp03407
+BJ Cowling,"Cowling, Benjamin John",https://hub.hku.hk/cris/rp/rp01326
+SHS Chan,"Chan, Sau Fong",https://hub.hku.hk/cris/rp/rp01459
+BH Lang,"Lang, Brian Hung Hin",https://hub.hku.hk/cris/rp/rp01828
+GPH Leung,"Leung, George Pak Heng",https://hub.hku.hk/cris/rp/rp00234
+J Li,"Li, Jing Xi Joshua",https://hub.hku.hk/cris/rp/rp03303
+Y Wang,"Wang, Yu",https://hub.hku.hk/cris/rp/rp00239
+JKW Lam,"Lam, Jenny Ka Wing",https://hub.hku.hk/cris/rp/rp01346
+KKC Man,"Man, Kwan",https://hub.hku.hk/cris/rp/rp00417
+PM Vanhoutte,,
+EWY Chan,"Chan, Esther Wai Yin",https://hub.hku.hk/cris/rp/rp01587
+FTT Lai,"Lai, Ching Lung",https://hub.hku.hk/cris/rp/rp00314
+P lp,,
+JE Blais,"Blais, Joseph Edgar",https://hub.hku.hk/cris/rp/rp03274
+MPS Lam,"Lam, Pei Wayne",https://hub.hku.hk/cris/rp/rp02305
+WCY Lau,"Lau, Wallace Chak Sing",https://hub.hku.hk/cris/rp/rp01348
+W Wang,"Wang, Weiping",https://hub.hku.hk/cris/rp/rp02227
+AKK Chung,"Cheung, Annie",https://hub.hku.hk/cris/rp/rp00332
+CLM Hui,"Hui, Christy Lai Ming",https://hub.hku.hk/cris/rp/rp01993
+C LaiMing Hui,"Hui, Christy Lai Ming",https://hub.hku.hk/cris/rp/rp01993
+WC Chang,"Chang, Wing Chung",https://hub.hku.hk/cris/rp/rp01465
+CPW Cheng,"Cheng, Pak Wing Calvin",https://hub.hku.hk/cris/rp/rp02333
+KF Chung,"Chung, Ka Fai",https://hub.hku.hk/cris/rp/rp00377
+WC Chan,"Chan, Wai Chi",https://hub.hku.hk/cris/rp/rp01687
+SKW Chan,"Chan, Kit Wa",https://hub.hku.hk/cris/rp/rp00539
+KWS Chan,"Chan, Kit Wa",https://hub.hku.hk/cris/rp/rp00539
+SSY Lui,"Lui, Sai Yu Simon",https://hub.hku.hk/cris/rp/rp02747
+PC Sham,"Sham, Pak Chung",https://hub.hku.hk/cris/rp/rp00459
+D Samartzis,,
+EHM Lee,"Lee, Ho Ming Edwin",https://hub.hku.hk/cris/rp/rp01575
+A Chan,"Chan, Agnes Sze Wah",https://hub.hku.hk/cris/rp/rp00288
+A Kwong,"Kwong, Ava",https://hub.hku.hk/cris/rp/rp01734
+AC Chan,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310
+ACH Fung,"Fung, Chi Heng",https://hub.hku.hk/cris/rp/rp03278
+ACW Ho,"Ho, Daniel Sai Yin",https://hub.hku.hk/cris/rp/rp00427
+ACY Chan,"Chan, Albert Chi Yan",https://hub.hku.hk/cris/rp/rp00310
+ADL Sihoe,,
+AHK Cheung,"Cheung, Annie",https://hub.hku.hk/cris/rp/rp00332
+BLY Cheuk,"Cheung, Bernard Man Yung",https://hub.hku.hk/cris/rp/rp01321
+C Lo,"Lo, Cheuk Lam Regina",https://hub.hku.hk/cris/rp/rp01359
+CC Foo,"Foo, Chi Chung",https://hub.hku.hk/cris/rp/rp01899
+CH Fung,"Fung, Chi Heng",https://hub.hku.hk/cris/rp/rp03278
+CM Lo,"Lo, Chung Mau",https://hub.hku.hk/cris/rp/rp00412
+CSM Tang,"Tang, Sydney Chi Wai",https://hub.hku.hk/cris/rp/rp00480
+CT Lau,"Lau, Chun Man Lawrence",https://hub.hku.hk/cris/rp/rp03213
+CX Wu,"Wu, Joseph Tsz Kei",https://hub.hku.hk/cris/rp/rp00517
+CYT Chan,"Chan, Chi Ping",https://hub.hku.hk/cris/rp/rp02031
+D Suen,,
+E SauWai Ngan,"Ngan, Elly Sau Wai",https://hub.hku.hk/cris/rp/rp00422
+ESW Ngan,"Ngan, Elly Sau Wai",https://hub.hku.hk/cris/rp/rp00422
+F Yeung,"Yeung, Chun Fai Maximus",https://hub.hku.hk/cris/rp/rp02989
+FCL Chow,"Chow, Shing Fung",https://hub.hku.hk/cris/rp/rp02296
+G K K Leung,"Leung, Gilberto Ka Kit",https://hub.hku.hk/cris/rp/rp00522
+GKK Leung,"Leung, Gilberto Ka Kit",https://hub.hku.hk/cris/rp/rp00522
+HL Li,"Li, Hailei",https://hub.hku.hk/cris/rp/rp03320
+HL Liu,"Li, Hailei",https://hub.hku.hk/cris/rp/rp03320
+IHY Chan,"Chan, Hoi Shan Sophelia",https://hub.hku.hk/cris/rp/rp02210
+J Fung,"Fung, James Yan Yue",https://hub.hku.hk/cris/rp/rp00518
+JCK Chung,"Cheung, Jason Pui Yin",https://hub.hku.hk/cris/rp/rp01685
+JKM Fan,"Fan, Sheung Tat",https://hub.hku.hk/cris/rp/rp00355
+JMY Ko,"Ko, Josephine Mun Yee",https://hub.hku.hk/cris/rp/rp02011
+JS Tsang,"Tsang, Kam Lun Tim",https://hub.hku.hk/cris/rp/rp02571
+JWC Ho,"Ho, James Chung Man",https://hub.hku.hk/cris/rp/rp00258
+JYW Chan,"Chan, Jasper Fuk Woo",https://hub.hku.hk/cris/rp/rp01736
+K L Ho,"Chok, Kenneth Siu Ho",https://hub.hku.hk/cris/rp/rp02110
+KE Lee,"Lee, Kin Wah",https://hub.hku.hk/cris/rp/rp00447
+KK Ng,"Ng, Kevin Tak Pan",https://hub.hku.hk/cris/rp/rp01720
+KK Wong,"Wong, Ka Ki David",https://hub.hku.hk/cris/rp/rp02154
+KKC Ng,"Ng, Kevin Tak Pan",https://hub.hku.hk/cris/rp/rp01720
+KKY Wong,"Wong, Kenneth Kak Yuen",https://hub.hku.hk/cris/rp/rp01392
+KL Ho,"Chok, Kenneth Siu Ho",https://hub.hku.hk/cris/rp/rp02110
+KM Chu,"Chu, Kent Man",https://hub.hku.hk/cris/rp/rp00435
+KP Wong,"Wong, Ka Ho",https://hub.hku.hk/cris/rp/rp00492
+KS Chok,"Chok, Kenneth Siu Ho",https://hub.hku.hk/cris/rp/rp02110
+KS Yeung,"Yeung, Kelvin Wai Kwok",https://hub.hku.hk/cris/rp/rp00309
+KSH Chok,"Chok, Kenneth Siu Ho",https://hub.hku.hk/cris/rp/rp02110
+KTP Ng,"Ng, Kevin Tak Pan",https://hub.hku.hk/cris/rp/rp01720
+L Ng,"Ng, Lui",https://hub.hku.hk/cris/rp/rp02207
+WL Law,"Lai, Wing Yee Winnie",https://hub.hku.hk/cris/rp/rp02937
+LF Li,"Li, Lei",https://hub.hku.hk/cris/rp/rp01353
+M Co,,
+M GarciaBarcelo,,
+M H Wong,"Wong, Michael Tak Hing",https://hub.hku.hk/cris/rp/rp02464
+M K Yiu,"Yiu, Kai Hang",https://hub.hku.hk/cris/rp/rp01490
+MK Yiu,"Yiu, Kai Hang",https://hub.hku.hk/cris/rp/rp01490
+ML Lung,"Lung, Maria Li",https://hub.hku.hk/cris/rp/rp00300
+MM GarciaBarcelo,,
+MM GarciaBarcel¨®,,
+NP Lee,"Lee, Pamela Pui Wah",https://hub.hku.hk/cris/rp/rp00462
+OSH Lo,"Lo, Cheuk Lam Regina",https://hub.hku.hk/cris/rp/rp01359
+PHY Chung,"Chung Ho Yu, Patrick",https://hub.hku.hk/cris/rp/rp02002
+PKH Tam,"Tam, Paul Kwong Hang",https://hub.hku.hk/cris/rp/rp00060
+R Na,"Na, Yung",https://hub.hku.hk/cris/rp/rp02959
+JHL Tsu,,
+R Pang,,
+RCL Chan,"Chang, Raymond Chuen Chung",https://hub.hku.hk/cris/rp/rp00470
+RK Tsang,"Tsang, Kam Lun Tim",https://hub.hku.hk/cris/rp/rp02571
+RKY Tsang,"Tsang, Kam Lun Tim",https://hub.hku.hk/cris/rp/rp02571
+RT Poon,"Poon, Wai Sang",https://hub.hku.hk/cris/rp/rp03070
+RTP Poon,"Poon, Wai Sang",https://hub.hku.hk/cris/rp/rp03070
+RWC Pang,,
+S C Chan,"Chan, Sau Fong",https://hub.hku.hk/cris/rp/rp01459
+S T Fan,"Fan, Sheung Tat",https://hub.hku.hk/cris/rp/rp00355
+SC Chan,"Chan, Sau Fong",https://hub.hku.hk/cris/rp/rp01459
+SSY Pang,,
+ST Cheung,"Cheung, Shuk Ting",https://hub.hku.hk/cris/rp/rp02526
+ST Fan,"Fan, Sheung Tat",https://hub.hku.hk/cris/rp/rp00355
+SWK Cheng,"Cheng, Stephen Wing Keung",https://hub.hku.hk/cris/rp/rp00374
+SYK Law,"Law, Simon Ying Kit",https://hub.hku.hk/cris/rp/rp00437
+T T Cheung,"Cheung, Tan To",https://hub.hku.hk/cris/rp/rp02129
+TCL Wong,"Wong, Cho Lam Tiffany",https://hub.hku.hk/cris/rp/rp01679
+TKD SUEN,"Suen, Yi Nam",https://hub.hku.hk/cris/rp/rp02481
+TS Wong,"Wong, Tak Man",https://hub.hku.hk/cris/rp/rp01689
+TTT Cheung,"Cheung, Tan To",https://hub.hku.hk/cris/rp/rp02129
+VCH Lui,"Lin, Vivian Kwang-wen",https://hub.hku.hk/cris/rp/rp02528
+VL Chow,"Chow, Lok Wan Loraine",https://hub.hku.hk/cris/rp/rp02683
+VLY Chow,"Chow, Lok Wan Loraine",https://hub.hku.hk/cris/rp/rp02683
+VY Shin,"Shin, Vivian Yvonne",https://hub.hku.hk/cris/rp/rp02000
+W Gao,,
+W Lam,"Lam, Wai Ching",https://hub.hku.hk/cris/rp/rp02162
+WC Dai,"Dai, Wei",https://hub.hku.hk/cris/rp/rp02146
+WH She,"See, Wing Shan Queenie",https://hub.hku.hk/cris/rp/rp03422
+WK Ma,"Mak, Tak Wah",https://hub.hku.hk/cris/rp/rp02746
+WWC Cheng,"Cheng, Pak Wing Calvin",https://hub.hku.hk/cris/rp/rp02333
+XB Cheng,"Cheng, Lydia Yuk Luen",https://hub.hku.hk/cris/rp/rp00317
+XQ Wang,"Wang, Xiwei",https://hub.hku.hk/cris/rp/rp03296
+Y C Chan,"Chan, Yap Hang",https://hub.hku.hk/cris/rp/rp01313
+Y Chan,"Chan, Yap Hang",https://hub.hku.hk/cris/rp/rp01313
+Y Chen,"Chen, Yan",https://hub.hku.hk/cris/rp/rp01318
+Y Chung,"Chung, Yik Sham Clive",https://hub.hku.hk/cris/rp/rp02672
+Y Law,"Law, Simon Ying Kit",https://hub.hku.hk/cris/rp/rp00437
+YC Chan,"Chan, Yiu Che",https://hub.hku.hk/cris/rp/rp00530
+Z Zhu,"Zhou, Zhongjun",https://hub.hku.hk/cris/rp/rp00503
+ZHJ Li,"Li, Raymond Hang Wun",https://hub.hku.hk/cris/rp/rp01649
+SK Chung,"Chung, Ka Fai",https://hub.hku.hk/cris/rp/rp00377
+SW Tsao,"Tsao, Sabrina Siu Ling",https://hub.hku.hk/cris/rp/rp02530
+D Chan,"Chan, Danny",https://hub.hku.hk/cris/rp/rp00540
+ALM Cheung,"Cheung, Annie",https://hub.hku.hk/cris/rp/rp00332
+DY Jin,"Jin, DY",https://hub.hku.hk/cris/rp/rp00452
+S Ma,,
+RCC Chang,"Chang, Raymond Chuen Chung",https://hub.hku.hk/cris/rp/rp00470
+YS Chan,"Chan, Ying Shing",https://hub.hku.hk/cris/rp/rp00318
+RK Ng,"Chang, Raymond Chuen Chung",https://hub.hku.hk/cris/rp/rp00470
+KM Yao,"Yao, Kwok Ming",https://hub.hku.hk/cris/rp/rp00344
+CH Yu,"Yu, Cheng-Han",https://hub.hku.hk/cris/rp/rp01930
+CP Chan,"Chan, Chi Ping",https://hub.hku.hk/cris/rp/rp02031
+A Javed,"Javed, Asif",https://hub.hku.hk/cris/rp/rp02386
+B Gao,,
+AC Koon,,
+YP Ching,"Chin, Weng Yee",https://hub.hku.hk/cris/rp/rp00290
+CM Tsang,"Tang, Sydney Chi Wai",https://hub.hku.hk/cris/rp/rp00480
+FA Ganotice,"Ganotice, Fraide Jr. Agustin",https://hub.hku.hk/cris/rp/rp02806
+GL Tipoe,"Tipoe, George Lim",https://hub.hku.hk/cris/rp/rp00371
+SKY Ma,,
+L Aquili,,
+M Tong,"Tong, King Hung Daniel",https://hub.hku.hk/cris/rp/rp02281
+ASL Wong,"Wong, Siu Lun",https://hub.hku.hk/cris/rp/rp02139
+DYJin,,
+SH Chan,"Chan, Sau Fong",https://hub.hku.hk/cris/rp/rp01459
+EX Wu,"Wu, Joseph Tsz Kei",https://hub.hku.hk/cris/rp/rp00517
+Y Feng,"Feng, Yibin",https://hub.hku.hk/cris/rp/rp00466
+Y Tong,"Song, You-qiang",https://hub.hku.hk/cris/rp/rp00488
+ZJ Zhang,"Zhang, Zhang-Jin",https://hub.hku.hk/cris/rp/rp01297
+J Shen,"Shen, Jiangang",https://hub.hku.hk/cris/rp/rp00487
+JP Chen,"Chen, Jianping",https://hub.hku.hk/cris/rp/rp01316
+L Li,"Li, Lei",https://hub.hku.hk/cris/rp/rp01353
+X Xie,,
+L Lao,"Lau, Lai Ning Lydia",https://hub.hku.hk/cris/rp/rp03430
+KY Zhang,"Zhang, Jinxia",https://hub.hku.hk/cris/rp/rp00413
+KYB Zhang,"Zhang, Jinxia",https://hub.hku.hk/cris/rp/rp00413
+N Wang,"Wang, Ning",https://hub.hku.hk/cris/rp/rp02075
+Angie Lam,,
+Daniel Fong,"Fong, Daniel Yee Tak",https://hub.hku.hk/cris/rp/rp00253
+Denise Cheung,,
+Derek Cheung,,
+Edmond Choi,,
+Jay Lee,,
+Jojo Kwok,,
+Kevin Luk,,
+Kris Lok,,
+Mandy Ho,,
+Patsy Chau,,
+Polly Li,,
+CC Lin,"Lin, Chia-Chin",https://hub.hku.hk/cris/rp/rp02265
+Doris Yu,,
+Kelvin Wang,"Wang, Man Ping",https://hub.hku.hk/cris/rp/rp01863
