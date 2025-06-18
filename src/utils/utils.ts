@@ -1,5 +1,6 @@
 import { Role } from "@/pages/api/auth/[...nextauth]";
-import { ResearchData } from "@/types/collection";
+import nlp from "compromise";
+import _ from "lodash";
 import { User } from "next-auth";
 
 export function capitalizeTitle(title: string) {
@@ -27,7 +28,7 @@ export function extractKeywords(query: string): string[] {
     query = query.trim().replace(/\s+/g, " ");
 
     // 用于存储最终的关键词
-    const keywords: string[] = [];
+    let keywords: string[] = [];
 
     // 先提取双引号内的内容
     const quotedMatches = query.match(/"([^"]+)"/g);
@@ -51,5 +52,38 @@ export function extractKeywords(query: string): string[] {
     }
 
     // 过滤掉空字符串并返回
-    return keywords.filter((keyword) => keyword.trim().length > 0);
+    keywords = keywords.filter((keyword) => keyword.trim().length > 0);
+
+    let extended_keywords: Array<string[]> = [];
+
+    keywords.forEach((keyword) => {
+        const forms = new Set<string>();
+        forms.add(keyword); // Original form
+
+        try {
+            const plural = nlp(keyword).nouns().toPlural().text();
+            const singular = nlp(keyword).nouns().toSingular().text();
+
+            if (plural && plural.trim() !== keyword && plural.trim() !== "") {
+                forms.add(plural.trim());
+            }
+            if (
+                singular &&
+                singular.trim() !== keyword &&
+                singular.trim() !== ""
+            ) {
+                forms.add(singular.trim());
+            }
+        } catch (error) {
+            // If compromise.js fails, just use the original keyword
+            console.warn(
+                `Failed to process keyword forms for "${keyword}":`,
+                error
+            );
+        }
+
+        return extended_keywords.push(Array.from(forms));
+    });
+
+    return _.flatten(extended_keywords);
 }

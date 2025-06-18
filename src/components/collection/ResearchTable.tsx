@@ -41,8 +41,8 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         column_configs
     );
 
-    console.log("Filtered Data:", filteredData.slice(0, 10));
-    console.log("scores:", scores.slice(0, 10));
+    // console.log("Filtered Data:", filteredData.slice(0, 10));
+    // console.log("scores:", scores.slice(0, 10));
 
     useEffect(() => {
         function getTop5AvgScore(scores: number[]): number {

@@ -48,5 +48,5 @@
         "**/*.tsx",
         ".next/types/**/*.ts",
         "extractKeywords.test.js"
-    ]
+, "test.js"    ]
 }
