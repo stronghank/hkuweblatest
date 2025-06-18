@@ -1,15 +1,9 @@
 import nlp from "compromise";
 
-// TypeScript 类型定义
+// TypeScript 类型定义 (已统一为单一递归类型)
 interface FuseQuery {
-    $or?: FuseQueryItem[];
-    $and?: FuseQueryItem[];
-    [key: string]: any;
-}
-
-interface FuseQueryItem {
-    $or?: FuseQueryItem[];
-    $and?: FuseQueryItem[];
+    $or?: FuseQuery[];
+    $and?: FuseQuery[];
     $path?: string;
     $val?: string;
     $exact?: boolean;
@@ -81,7 +75,7 @@ export function processFuseSearchQuery(
     }
 
     // Helper to process a single term with modifiers and generate all word forms
-    function processTerm(term: string, key: string): FuseQueryItem[] {
+    function processTerm(term: string, key: string): FuseQuery[] {
         if (typeof term !== "string") return [{ [key]: term }];
 
         let pattern = term;
@@ -121,7 +115,7 @@ export function processFuseSearchQuery(
 
     // Create a term that can match in any of the specified keys
     function createMultiKeyTerm(term: string): FuseQuery {
-        const allTerms: FuseQueryItem[] = [];
+        const allTerms: FuseQuery[] = [];
 
         keys.forEach((key) => {
             const termVariations = processTerm(term, key);
@@ -136,8 +130,8 @@ export function processFuseSearchQuery(
     // Flatten nested $or and $and operations where possible
     function flattenQuery(query: FuseQuery): FuseQuery {
         if (query.$or) {
-            const flattenedOr: FuseQueryItem[] = [];
-            query.$or.forEach((item: FuseQueryItem) => {
+            const flattenedOr: FuseQuery[] = [];
+            query.$or.forEach((item: FuseQuery) => {
                 if (item.$or) {
                     // Flatten nested $or
                     flattenedOr.push(...item.$or);
@@ -147,8 +141,8 @@ export function processFuseSearchQuery(
             });
             return { $or: flattenedOr };
         } else if (query.$and) {
-            const flattenedAnd: FuseQueryItem[] = [];
-            query.$and.forEach((item: FuseQueryItem) => {
+            const flattenedAnd: FuseQuery[] = [];
+            query.$and.forEach((item: FuseQuery) => {
                 if (item.$and) {
                     // Flatten nested $and
                     flattenedAnd.push(...item.$and);
@@ -213,6 +207,11 @@ export function processFuseSearchQuery(
 
         while (i < tokens.length) {
             const token = tokens[i];
+            if (!token) {
+                i++;
+                continue;
+            }
+
             const upperToken = token.toUpperCase();
 
             if (upperToken === "AND" || upperToken === "OR") {
@@ -291,10 +290,10 @@ export function processFuseSearchQuery(
     }
 
     // Process $or clause - now handles word forms for all terms
-    function processOrClause(orClause: FuseQueryItem[]): FuseQuery {
-        const allOrTerms: FuseQueryItem[] = [];
+    function processOrClause(orClause: FuseQuery[]): FuseQuery {
+        const allOrTerms: FuseQuery[] = [];
 
-        orClause.forEach((item: FuseQueryItem) => {
+        orClause.forEach((item: FuseQuery) => {
             if (item.$and || item.$or) {
                 // Handle nested queries
                 const nestedResult = processQuery(item);
@@ -317,10 +316,10 @@ export function processFuseSearchQuery(
     }
 
     // Process $and clause - now handles word forms for all terms
-    function processAndClause(andClause: FuseQueryItem[]): FuseQuery {
-        const andTerms: FuseQueryItem[] = [];
+    function processAndClause(andClause: FuseQuery[]): FuseQuery {
+        const andTerms: FuseQuery[] = [];
 
-        andClause.forEach((item: FuseQueryItem) => {
+        andClause.forEach((item: FuseQuery) => {
             if (item.$and || item.$or) {
                 // Handle nested queries
                 const nestedResult = processQuery(item);
@@ -329,7 +328,7 @@ export function processFuseSearchQuery(
                 // Handle simple key-value pairs
                 // For AND operations, each term gets expanded to include all word forms
                 // but we need to create separate OR groups for each original term
-                const termOrGroups: FuseQueryItem[] = [];
+                const termOrGroups: FuseQuery[] = [];
 
                 Object.keys(item).forEach((key) => {
                     const term = item[key];
@@ -360,7 +359,7 @@ export function processFuseSearchQuery(
             return processAndClause(query.$and);
         } else {
             // Handle simple key-value query
-            const allTerms: FuseQueryItem[] = [];
+            const allTerms: FuseQuery[] = [];
             Object.keys(query).forEach((key) => {
                 const term = query[key];
                 if (typeof term === "string") {
