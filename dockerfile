@@ -10,11 +10,13 @@ RUN chown -R node:node /app
 COPY package.json package-lock.json ./
 
 # Install dependencies
-RUN npm ci --omit=dev
+RUN npm ci 
 
-RUN npx prisma migrate dev --name init
+
 # Copy the entire project to the working directory
 COPY . .
+
+RUN npx prisma migrate dev --name init
 
 # Build the Next.js application
 RUN npm run build
