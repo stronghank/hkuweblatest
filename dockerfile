@@ -10,7 +10,7 @@ RUN chown -R node:node /app
 COPY package.json package-lock.json ./
 
 # Install dependencies
-RUN npm install
+RUN npm ci --omit=dev
 
 RUN npx prisma migrate dev --name init
 # Copy the entire project to the working directory
