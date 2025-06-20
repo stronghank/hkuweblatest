@@ -22,7 +22,7 @@ export const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/{`${router.basePath}/assets/user-guide.pdf`}"
+                  href={`${router.basePath}/assets/user-guide.pdf`}
                   target="_blank"
                   className="text-gray-300 hover:text-white transition duration-200"
                 >
