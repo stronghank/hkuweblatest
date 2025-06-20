@@ -29,12 +29,9 @@ importers:
       classnames:
         specifier: ^2.5.1
         version: 2.5.1
-<<<<<<< HEAD
-=======
       compromise:
         specifier: ^14.14.4
         version: 14.14.4
->>>>>>> origin/feature
       echarts:
         specifier: ^5.6.0
         version: 5.6.0
@@ -2439,13 +2436,10 @@ packages:
   echarts@5.6.0:
     resolution: {integrity: sha512-oTbVTsXfKuEhxftHqL5xprgLoc0k7uScAwtryCgWF6hPYFLRwOUHiFmHGCBKP5NPFNkDVopOieyUqYGH8Fa3kA==}
 
-<<<<<<< HEAD
-=======
   efrt@2.7.0:
     resolution: {integrity: sha512-/RInbCy1d4P6Zdfa+TMVsf/ufZVotat5hCw3QXmWtjU+3pFEOvOQ7ibo3aIxyCJw2leIeAMjmPj+1SLJiCpdrQ==}
     engines: {node: '>=12.0.0'}
 
->>>>>>> origin/feature
   electron-to-chromium@1.5.103:
     resolution: {integrity: sha512-P6+XzIkfndgsrjROJWfSvVEgNHtPgbhVyTkwLjUM2HU/h7pZRORgaTlHqfAikqxKmdJMLW8fftrdGWbd/Ds0FA==}
 
@@ -8562,11 +8556,8 @@ snapshots:
       tslib: 2.3.0
       zrender: 5.6.1
 
-<<<<<<< HEAD
-=======
   efrt@2.7.0: {}
 
->>>>>>> origin/feature
   electron-to-chromium@1.5.103: {}
 
   emittery@0.13.1: {}
