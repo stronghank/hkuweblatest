@@ -9,10 +9,6 @@ interface MetricCardProps {
     className?: string;
   }>;
   colorClass: string;
-  trend?: {
-    value: number;
-    isPositive: boolean;
-  };
   loading?: boolean;
 }
 
@@ -22,7 +18,6 @@ const MetricCard: React.FC<MetricCardProps> = ({
   subtitle,
   icon: Icon,
   colorClass,
-  trend,
   loading = false,
 }) => {
   if (loading) {
@@ -62,26 +57,6 @@ const MetricCard: React.FC<MetricCardProps> = ({
         >
           <Icon size="xl" />
         </div>
-
-        {/* {trend && (
-                    <div
-                        className={`
-                        flex items-center px-2 py-1 rounded-full text-xs font-medium
-                        ${
-                            trend.isPositive
-                                ? "bg-green-50 text-green-700"
-                                : "bg-red-50 text-red-700"
-                        }
-                    `}
-                    >
-                        <span
-                            className={`mr-1 ${trend.isPositive ? "↗" : "↘"}`}
-                        >
-                            {trend.isPositive ? "↗" : "↘"}
-                        </span>
-                        {Math.abs(trend.value)}%
-                    </div>
-                )} */}
       </div>
 
       {/* Content */}
