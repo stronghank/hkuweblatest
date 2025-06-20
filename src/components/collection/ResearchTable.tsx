@@ -1,23 +1,16 @@
 import { useFilteredData } from "@/hooks/useFilteredData";
 import DeleteModal from "./DeleteModal";
 import { ColumnConfig, ResearchData } from "@/types/collection";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import useResearchData from "@/hooks/useResearchData";
-import { Table, Button, Input, Space, InputRef, Select } from "antd";
+import { Table, Button, Select } from "antd";
 import Cookies from "js-cookie";
 import { v4 as uuidv4 } from "uuid";
-
-import {
-    ColumnType,
-    FilterConfirmProps,
-    TableRowSelection,
-} from "antd/es/table/interface";
+import { TableRowSelection } from "antd/es/table/interface";
 import { useSession } from "next-auth/react";
 import { extractKeywords, isAdminUser } from "@/utils/utils";
 import DetailLink from "./DetailLink";
 import Highlighter from "react-highlight-words";
-import { columns } from "mssql";
-import { useRouter } from "next/router";
 
 // Add interface for scholar data
 interface Scholar {
@@ -25,6 +18,42 @@ interface Scholar {
     Name: string;
     ShortName: string;
     Link: string;
+}
+
+const FeasibilityCategoryMapping: any = {
+    "Data Available": 1,
+    "Restrictions Apply": 2,
+    "No Primary Data Collected/Data Collection In Progress": 3,
+    "Data Sharing Currently Not Possible": 4,
+    "Contact Pi For Details": 5,
+};
+
+const ALL_COLUMNS = [
+    { key: "Title", title: "Title" },
+    { key: "Journal", title: "Journal" },
+    { key: "SampleSize", title: "Sample Size" },
+    { key: "Population", title: "Population" },
+    { key: "Year", title: "Year" },
+    { key: "PrincipalInvestigator", title: "Principal Investigator" },
+    { key: "PIDepartment", title: "PI Department" },
+    { key: "DataSource", title: "Data Source" },
+    { key: "StudyType", title: "Study Type" },
+    { key: "FeasibilityCategory", title: "Feasibility of Data Sharing" },
+    { key: "Detail", title: "Detail" },
+];
+
+const DEFAULT_VISIBLE_COLUMNS = [
+    "Title",
+    "Journal",
+    "Year",
+    "PrincipalInvestigator",
+    "Detail",
+];
+
+interface ResearchTableProps {
+    column_configs: ColumnConfig[];
+    searchTerm: string;
+    filters: Record<string, string>;
 }
 
 // Add component for PI links
@@ -35,12 +64,6 @@ const PILink: React.FC<{
     filters: string[];
 }> = ({ piName, scholars, searchTerm, filters }) => {
     const scholar = scholars.find((s) => s.ShortName === piName.trim());
-
-    // Log if a scholar is found or not
-    console.log(
-        `PILink: Looking for PI "${piName.trim()}". Found scholar:`,
-        scholar
-    );
 
     let keywords: string[] = [];
     if (searchTerm.trim() !== "") {
@@ -80,7 +103,7 @@ const PILink: React.FC<{
     );
 
     if (!scholar) {
-        return <span>{piName}</span>;
+        return <span>{highlightedName}</span>;
     }
 
     return (
@@ -124,19 +147,71 @@ const MultiplePILinks: React.FC<{
     );
 };
 
-const FeasibilityCategoryMapping: any = {
-    "Data Available": 1,
-    "Restrictions Apply": 2,
-    "No Primary Data Collected/Data Collection In Progress": 3,
-    "Data Sharing Currently Not Possible": 4,
-    "Contact Pi For Details": 5,
+const renderField = (text: any, searchTerm: string, filters: string[] = []) => {
+    const displayText =
+        text && text.toString().trim() !== "" ? text.toString() : "-";
+
+    let keywords: string[] = [];
+    if (searchTerm.trim() !== "") {
+        keywords = extractKeywords(searchTerm);
+    }
+
+    // remove empty filters and filters that are just "-"
+    filters = filters.filter(
+        (filter) => filter.trim() !== "" && filter.trim() !== "-"
+    );
+
+    const processedFilterKeywords: string[] = [];
+    if (filters.length > 0) {
+        filters.forEach((filter) => {
+            const trimmedFilter = filter.trim();
+            if (trimmedFilter.includes("-")) {
+                const rangeValues = trimmedFilter.split("-");
+                rangeValues.forEach((value) => {
+                    if (value.trim() !== "") {
+                        processedFilterKeywords.push(value.trim());
+                    }
+                });
+            } else {
+                processedFilterKeywords.push(trimmedFilter);
+            }
+        });
+    }
+
+    keywords = keywords.concat(processedFilterKeywords.filter(Boolean));
+
+    if (keywords.length > 0 && displayText !== "-") {
+        return (
+            <Highlighter
+                highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
+                searchWords={keywords}
+                autoEscape
+                textToHighlight={displayText}
+            />
+        );
+    }
+
+    return (
+        <span className={displayText === "-" ? "text-gray-800 italic" : ""}>
+            {displayText}
+        </span>
+    );
 };
 
-interface ResearchTableProps {
-    column_configs: ColumnConfig[];
-    searchTerm: string;
-    filters: Record<string, string>;
-}
+const getSorter = (column: keyof ResearchData) => {
+    return {
+        sorter: (a: ResearchData, b: ResearchData) => {
+            if (column === "FeasibilityCategory") {
+                return (
+                    FeasibilityCategoryMapping[a.FeasibilityCategory] -
+                    FeasibilityCategoryMapping[b.FeasibilityCategory]
+                );
+            } else {
+                return String(a[column]).localeCompare(String(b[column]));
+            }
+        },
+    };
+};
 
 const ResearchTable: React.FC<ResearchTableProps> = ({
     column_configs,
@@ -152,8 +227,6 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         filters,
         column_configs
     );
-    console.log("Filtered Data:", filteredData.slice(0, 10));
-    console.log("scores:", scores.slice(0, 10));
 
     useEffect(() => {
         function getTop5AvgScore(scores: number[]): number {
@@ -265,98 +338,6 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
         fetchScholars();
     }, []); // Empty dependency array means this runs once on mount
 
-    const renderField = (
-        text: any,
-        searchTerm: string,
-        filters: string[] = []
-    ) => {
-        const displayText =
-            text && text.toString().trim() !== "" ? text.toString() : "-";
-
-        let keywords: string[] = [];
-        if (searchTerm.trim() !== "") {
-            keywords = extractKeywords(searchTerm);
-        }
-
-        // remove empty filters and filters that are just "-"
-        filters = filters.filter(
-            (filter) => filter.trim() !== "" && filter.trim() !== "-"
-        );
-
-        const processedFilterKeywords: string[] = [];
-        if (filters.length > 0) {
-            filters.forEach((filter) => {
-                const trimmedFilter = filter.trim();
-                if (trimmedFilter.includes("-")) {
-                    const rangeValues = trimmedFilter.split("-");
-                    rangeValues.forEach((value) => {
-                        if (value.trim() !== "") {
-                            processedFilterKeywords.push(value.trim());
-                        }
-                    });
-                } else {
-                    processedFilterKeywords.push(trimmedFilter);
-                }
-            });
-        }
-
-        keywords = keywords.concat(processedFilterKeywords.filter(Boolean));
-
-        if (keywords.length > 0 && displayText !== "-") {
-            return (
-                <Highlighter
-                    highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
-                    searchWords={keywords}
-                    autoEscape
-                    textToHighlight={displayText}
-                />
-            );
-        }
-
-        return (
-            <span className={displayText === "-" ? "text-gray-800 italic" : ""}>
-                {displayText}
-            </span>
-        );
-    };
-
-    const getSorter = (column: keyof ResearchData) => {
-        return {
-            sorter: (a: ResearchData, b: ResearchData) => {
-                if (column === "FeasibilityCategory") {
-                    return (
-                        FeasibilityCategoryMapping[a.FeasibilityCategory] -
-                        FeasibilityCategoryMapping[b.FeasibilityCategory]
-                    );
-                } else {
-                    return String(a[column]).localeCompare(String(b[column]));
-                }
-            },
-        };
-    };
-
-    const ALL_COLUMNS = [
-        { key: "Title", title: "Title" },
-        { key: "Journal", title: "Journal" },
-        { key: "SampleSize", title: "Sample Size" },
-        { key: "Population", title: "Population" },
-        { key: "Year", title: "Year" },
-        { key: "PrincipalInvestigator", title: "Principal Investigator" },
-        { key: "PIDepartment", title: "PI Department" },
-        { key: "DataSource", title: "Data Source" },
-        { key: "StudyType", title: "Study Type" },
-        { key: "FeasibilityCategory", title: "Feasibility of Data Sharing" },
-        { key: "Detail", title: "Detail" },
-    ];
-
-    const DEFAULT_VISIBLE_COLUMNS = [
-        "Title",
-        "Journal",
-        "Year",
-        "PrincipalInvestigator",
-        "Detail",
-    ];
-
     const [visibleColumns, setVisibleColumns] = useState<string[]>(() => {
         const saved = localStorage.getItem("researchTable_visibleColumns");
         if (saved) {
@@ -378,102 +359,107 @@ const ResearchTable: React.FC<ResearchTableProps> = ({
     }, [visibleColumns]);
 
     // ==== Delete operation ====
-    const allColumns = [
-        {
-            title: "Title",
-            dataIndex: "Title",
-            key: "Title",
-            ...getSorter("Title"),
-            render: (text: any) =>
-                renderField(text, searchTerm, Object.values(filters)),
-        },
-        {
-            dataIndex: "Journal",
-            title: "Journal",
-            key: "Journal",
-            ...getSorter("Journal"),
-            render: (text: any) =>
-                renderField(text, searchTerm, Object.values(filters)),
-        },
-        {
-            dataIndex: "SampleSize",
-            title: "Sample Size",
-            key: "SampleSize",
-            ...getSorter("SampleSize"),
-            render: (text: any) =>
-                renderField(text, searchTerm, Object.values(filters)),
-        },
-        {
-            dataIndex: "Population",
-            title: "Population",
-            key: "Population",
-            ...getSorter("Population"),
-            render: (text: any) =>
-                renderField(text, searchTerm, Object.values(filters)),
-        },
-        {
-            dataIndex: "Year",
-            title: "Year",
-            key: "Year",
-            ...getSorter("Year"),
-            render: (text: any) =>
-                renderField(text, searchTerm, Object.values(filters)),
-        },
-        {
-            dataIndex: "PrincipalInvestigator",
-            title: "Principal Investigator",
-            key: "PrincipalInvestigator",
-            ...getSorter("PrincipalInvestigator"),
-            render: (text: any) => {
-                if (!text) return "-";
-                return (
-                    <MultiplePILinks
-                        piString={text}
-                        scholars={scholars}
-                        searchTerm={searchTerm}
-                        filters={Object.values(filters)}
-                    />
-                );
+    const allColumns = useMemo(
+        () => [
+            {
+                title: "Title",
+                dataIndex: "Title",
+                key: "Title",
+                ...getSorter("Title"),
+                render: (text: any) =>
+                    renderField(text, searchTerm, Object.values(filters)),
             },
-        },
-        {
-            dataIndex: "PIDepartment",
-            title: "PI Department",
-            key: "PIDepartment",
-            ...getSorter("PIDepartment"),
-            render: (text: any) =>
-                renderField(text, searchTerm, Object.values(filters)),
-        },
-        {
-            dataIndex: "DataSource",
-            title: "Data Source",
-            key: "DataSource",
-            ...getSorter("DataSource"),
-            render: (text: any) =>
-                renderField(text, searchTerm, Object.values(filters)),
-        },
-        {
-            dataIndex: "StudyType",
-            title: "Study Type",
-            key: "StudyType",
-            ...getSorter("StudyType"),
-            render: (text: any) =>
-                renderField(text, searchTerm, Object.values(filters)),
-        },
-        {
-            dataIndex: "FeasibilityCategory",
-            title: "Feasibility of Data Sharing",
-            key: "FeasibilityCategory",
-            ...getSorter("FeasibilityCategory"),
-            render: (text: any) =>
-                renderField(text, searchTerm, Object.values(filters)),
-        },
-        {
-            title: "Detail",
-            key: "Detail",
-            render: (_: any, item: ResearchData) => <DetailLink item={item} />,
-        },
-    ];
+            {
+                dataIndex: "Journal",
+                title: "Journal",
+                key: "Journal",
+                ...getSorter("Journal"),
+                render: (text: any) =>
+                    renderField(text, searchTerm, Object.values(filters)),
+            },
+            {
+                dataIndex: "SampleSize",
+                title: "Sample Size",
+                key: "SampleSize",
+                ...getSorter("SampleSize"),
+                render: (text: any) =>
+                    renderField(text, searchTerm, Object.values(filters)),
+            },
+            {
+                dataIndex: "Population",
+                title: "Population",
+                key: "Population",
+                ...getSorter("Population"),
+                render: (text: any) =>
+                    renderField(text, searchTerm, Object.values(filters)),
+            },
+            {
+                dataIndex: "Year",
+                title: "Year",
+                key: "Year",
+                ...getSorter("Year"),
+                render: (text: any) =>
+                    renderField(text, searchTerm, Object.values(filters)),
+            },
+            {
+                dataIndex: "PrincipalInvestigator",
+                title: "Principal Investigator",
+                key: "PrincipalInvestigator",
+                ...getSorter("PrincipalInvestigator"),
+                render: (text: any) => {
+                    if (!text) return "-";
+                    return (
+                        <MultiplePILinks
+                            piString={text}
+                            scholars={scholars}
+                            searchTerm={searchTerm}
+                            filters={Object.values(filters)}
+                        />
+                    );
+                },
+            },
+            {
+                dataIndex: "PIDepartment",
+                title: "PI Department",
+                key: "PIDepartment",
+                ...getSorter("PIDepartment"),
+                render: (text: any) =>
+                    renderField(text, searchTerm, Object.values(filters)),
+            },
+            {
+                dataIndex: "DataSource",
+                title: "Data Source",
+                key: "DataSource",
+                ...getSorter("DataSource"),
+                render: (text: any) =>
+                    renderField(text, searchTerm, Object.values(filters)),
+            },
+            {
+                dataIndex: "StudyType",
+                title: "Study Type",
+                key: "StudyType",
+                ...getSorter("StudyType"),
+                render: (text: any) =>
+                    renderField(text, searchTerm, Object.values(filters)),
+            },
+            {
+                dataIndex: "FeasibilityCategory",
+                title: "Feasibility of Data Sharing",
+                key: "FeasibilityCategory",
+                ...getSorter("FeasibilityCategory"),
+                render: (text: any) =>
+                    renderField(text, searchTerm, Object.values(filters)),
+            },
+            {
+                title: "Detail",
+                key: "Detail",
+                render: (_: any, item: ResearchData) => (
+                    <DetailLink item={item} />
+                ),
+            },
+        ],
+        [searchTerm, filters, scholars]
+    );
 
     const columns = allColumns.filter((col) =>
         visibleColumns.includes(col.key)
