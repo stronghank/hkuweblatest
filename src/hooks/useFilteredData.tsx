@@ -2,6 +2,7 @@ import { ColumnConfig, ResearchData } from "@/types/collection";
 import { useMemo, useRef } from "react";
 import Fuse from "fuse.js";
 import { processFuseSearchQuery } from "@/utils/searchQueryProcessor";
+import { columns } from "mssql";
 
 // Check if a field uses range-based filtering based on inputType
 const isRangeBasedFilter = (columns: ColumnConfig[], field: string): boolean =>
@@ -84,11 +85,22 @@ export function useFilteredData(
         // 5. If no search term, return filtered data
         if (!searchTerm) return { filteredData: filterResults, scores: [] };
 
+        console.log("Filters: ", filters);
+        console.log("Column Configs: ", columns);
+
         // 6. Apply Search on filtered data
         const fuseOptions = {
             includeScore: true,
-            // keys: Object.keys(filters),
-            keys: ["Title", "PrincipalInvestigator", "Journal"],
+            keys: [
+                "Title",
+                "Journal",
+                "PrincipalInvestigator",
+                "SampleSize",
+                "Year",
+                "Population",
+                "PIDepartment",
+                "DataSource",
+            ],
             threshold: threshold,
             distance: distance,
             useExtendedSearch: true,
