@@ -205,7 +205,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* SERACH SECTION */}
+      {/* SERACH SECTION 
       <section className="py-16 bg-white px-4">
         <div className="container mx-auto max-w-4xl">
           <SearchBar
@@ -214,7 +214,6 @@ const Index = () => {
             className="mb-8"
           />
 
-          {/* TODO: 添加标签搜索功能 */}
           <div className="text-center">
             <h3 className="font-medium text-gray-700 mb-4">Popular Tags:</h3>
             <div className="flex flex-wrap justify-center gap-2">
@@ -241,7 +240,7 @@ const Index = () => {
           </div>
         </div>
       </section>
-
+      */}
       {/* STATISTIC SECTION */}
       <section className="py-16 bg-teal-50 px-4">
         <div className="container mx-auto max-w-6xl">

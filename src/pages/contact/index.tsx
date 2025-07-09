@@ -179,7 +179,7 @@ const Contact = () => {
                   </div>
                 </div>
 
-                {/* Social Media Links */}
+                {/* Social Media Links 
                 <div className="bg-gray-50 px-6 py-4">
                   <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-3">
                     Connect with us
@@ -227,7 +227,7 @@ const Contact = () => {
                       </svg>
                     </a>
                   </div>
-                </div>
+                </div>*/}
               </div>
 
               {/* Map */}

@@ -12,6 +12,7 @@ export const Footer = () => {
           <div>
             <h3 className="text-lg font-bold mb-4">Quick Links</h3>
             <ul className="space-y-2">
+              {/*
               <li>
                 <Link
                   href="/privacy-policy"
@@ -20,6 +21,7 @@ export const Footer = () => {
                   Privacy Policy
                 </Link>
               </li>
+              */}
               <li>
                 <a
                   href={`${router.basePath}/assets/user-guide.pdf`}
